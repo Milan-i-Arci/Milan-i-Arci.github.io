@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Glasno">
+<title>Katalog — GLASNO</title>
+<meta name="description" content="Demo sajt: katalog ulične odeće GLASNO sa filterima i sortiranjem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="gromko.css">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+<div class="topbar">Besplatna dostava od 7.000 din · Probaš pre plaćanja</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">GLASNO</a>
+    <nav class="menu" aria-label="Sekcije" id="menu">
+      <a href="index.html">Početna</a>
+      <a href="katalog.html" data-cat="">Ceo katalog</a>
+      <a href="katalog.html?cat=top" data-cat="top">Gornji deo</a>
+      <a href="katalog.html?cat=bottom" data-cat="bottom">Donji deo</a>
+      <a href="katalog.html?cat=acc" data-cat="acc">Dodaci</a>
+    </nav>
+    <a class="cart-link" href="korzina.html">Korpa <b data-cart-count>0</b></a>
+  </div>
+</header>
+
+<main>
+  <div class="page-head"><div class="wrap"><span class="sticker">Drop br. 7</span><h1 style="margin-top:16px" id="title">Katalog</h1></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Šijemo u malim serijama</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span><span>Šijemo u malim serijama</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span></div></div>
+  <section>
+    <div class="wrap">
+      <div class="filters">
+        <div class="chips" id="chips" role="group" aria-label="Kategorija"></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="count" id="count"></span>
+          <label for="sort" class="count">Sortiranje</label>
+          <select class="sel" id="sort"><option value="pop">Popularno</option><option value="cheap">Prvo jeftinije</option><option value="exp">Prvo skuplje</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<script src="gromko.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),cat=q.get('cat')||'',sort='pop';
+  if(!G.CATS[cat])cat='';
+  function render(){
+    var list=G.P.filter(function(p){return !cat||p.cat===cat}).sort(function(a,b){return sort==='cheap'?a.price-b.price:sort==='exp'?b.price-a.price:b.pop-a.pop});
+    var g=document.getElementById('grid');g.innerHTML='';list.forEach(function(p){g.appendChild(G.card(p))});
+    var n=list.length;document.getElementById('count').textContent=n+' '+(n===1?'proizvod':n<5?'proizvoda':'proizvoda');
+    document.getElementById('title').textContent=cat?G.CATS[cat]:'Ceo katalog';
+    var ch=document.getElementById('chips');ch.innerHTML='';[['','Sve']].concat(Object.keys(G.CATS).map(function(k){return[k,G.CATS[k]]})).forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[1];b.setAttribute('aria-pressed',c[0]===cat);b.onclick=function(){cat=c[0];history.replaceState(null,'',cat?'?cat='+cat:location.pathname);render()};ch.appendChild(b)});
+    [].forEach.call(document.querySelectorAll('#menu [data-cat]'),function(a){if(a.dataset.cat===cat)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  }
+  document.getElementById('sort').onchange=function(e){sort=e.target.value;render()};
+  render();
+})();
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<a id="mia-back" href="../../index.html#radovi" aria-label="Nazad na Milan i Arči — svi radovi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="mia-t">Svi radovi</span><span class="mia-m" aria-hidden="true">Milan i Arči</span></a>
+<style>
+#mia-back{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;background:rgba(18,18,18,.78);color:#fff;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 30px -10px rgba(0,0,0,.55);font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-decoration:none;text-transform:none;transition:padding .3s cubic-bezier(.2,.7,.2,1),transform .2s,background-color .2s;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap;max-width:calc(100vw - 28px)}
+#mia-back:hover{background:rgba(0,0,0,.9)}
+#mia-back:active{transform:scale(.96)}
+#mia-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#mia-back svg{flex:none;transition:transform .2s}
+#mia-back:hover svg{transform:translateX(-3px)}
+#mia-back .mia-m{font-weight:800;letter-spacing:-.01em;padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#8d8d8d 0%,#fff 45%,#bdbdbd 55%,#fafafa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mia-back .mia-t,#mia-back .mia-m{transition:opacity .2s,max-width .3s cubic-bezier(.2,.7,.2,1);max-width:140px;display:inline-block}
+#mia-back.mia-s{padding:0 14px 0 13px}
+#mia-back.mia-s .mia-t,#mia-back.mia-s .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
+@media print{#mia-back{display:none}}
+@media (prefers-reduced-motion:reduce){#mia-back,#mia-back *{transition:none}}
+</style>
+<script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
+
+</body>
+</html>
