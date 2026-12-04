@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efebe4">
+<title>Vrste i cene — NEBO</title>
+<meta name="description" content="Demo sajt: devet vrsta rastegljivih plafona sa cenama i živim 3D prikazom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="nebo.css?v=12">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<style>.sm{display:none}@media(max-width:520px){.lg{display:none}.sm{display:inline}}</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="index.html"><i></i>NEBO</a>
+    <nav class="nav" aria-label="Sekcije">
+      <a href="index.html">Početna</a>
+      <a href="vidy.html" aria-current="page">Vrste i cene</a>
+      <a href="kalkulator.html">Kalkulator</a>
+      <a href="kontakty.html">Kontakt</a>
+    </nav>
+    <div class="hdr__end">
+      <a class="tel" href="kontakty.html">+381 64 777 0011</a>
+      <a class="btn btn-ink btn-sm" href="kontakty.html#zamer"><span class="lg">Pozovi merača</span><span class="sm">Merenje</span></a>
+      <button class="burger" type="button" aria-label="Meni" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="phead">
+    <div class="wrap">
+      <p class="kicker">Vrste i cene</p>
+      <h1>Devet vrsta neba</h1>
+      <p class="lead">Cena po kvadratnom metru zajedno sa platnom, profilom i montažom. Listajte spisak: soba desno pokazuje svaki plafon. Svetiljke i osvetljenje računaju se posebno u kalkulatoru.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap types">
+      <div class="types__view">
+        <div class="types__stick">
+          <canvas id="room" aria-hidden="true"></canvas>
+          <div class="types__now"><b id="nowName">Mat</b><span id="nowPrice">15 €/m²</span></div>
+        </div>
+      </div>
+      <div class="types__list">
+        <article class="type" id="matte" data-type="matte">
+          <h2>Mat</h2>
+          <p>Izgleda kao savršeno ravno krečenje. Odgovara svakoj sobi i ne odsjajuje.</p>
+          <div class="tags"><span>Bez sjaja</span><span>Bilo koja soba</span><span>Bela i 40 boja</span></div>
+          <div class="type__foot"><span class="type__price">15 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=matte">Izračunaj mat <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="satin" data-type="satin">
+          <h2>Satenski</h2>
+          <p>Blagi sedefasti odsjaj. Zlatna sredina između mat i sjaja.</p>
+          <div class="tags"><span>Blagi sjaj</span><span>Spavaće i dečije sobe</span></div>
+          <div class="type__foot"><span class="type__price">17 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=satin">Izračunaj saten <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="gloss" data-type="gloss">
+          <h2>Sjajni</h2>
+          <p>Odražava sobu kao ogledalo i vizuelno podiže plafon za 20–30 cm.</p>
+          <div class="tags"><span>Sjaj ogledala</span><span>Niski plafoni</span><span>Kuhinje i hodnici</span></div>
+          <div class="type__foot"><span class="type__price">19 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=gloss">Izračunaj sjajni <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="color" data-type="color">
+          <h2>Sjajni u boji</h2>
+          <p>Hrabar akcenat: bordo, smaragdna, grafit ili bilo koja od 200 nijansi.</p>
+          <div class="tags"><span>200 nijansi</span><span>Akcentne zone</span></div>
+          <div class="type__foot"><span class="type__price">22 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=color">Izračunaj u boji <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="stars" data-type="stars">
+          <h2>Zvezdano nebo</h2>
+          <p>Zvezde od optičkih vlakana različite jačine, maglina i zvezde padalice. Upravljanje daljinskim.</p>
+          <div class="tags"><span>Do 600 zvezda</span><span>Daljinski i tajmer</span><span>Spavaće sobe</span></div>
+          <div class="type__foot"><span class="type__price">85 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=stars">Izračunaj zvezde <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="twolevel" data-type="twolevel">
+          <h2>Dvonivojski</h2>
+          <p>Kaseta po obodu, niša sa umetkom u boji i skrivena LED rasveta.</p>
+          <div class="tags"><span>Zoniranje</span><span>RGB rasveta</span><span>Dnevne sobe</span></div>
+          <div class="type__foot"><span class="type__price">55 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=twolevel">Izračunaj dvonivojski <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="lines" data-type="lines">
+          <h2>Svetlosne linije</h2>
+          <p>Svetlosne linije ugrađene su pravo u platno i zamenjuju luster. Bilo koji raspored: paralelno, mreža, ugao.</p>
+          <div class="tags"><span>Bez lustera</span><span>Bilo koji crtež</span><span>Moderan stil</span></div>
+          <div class="type__foot"><span class="type__price">42 € <small>po m², linije posebno</small></span><a class="more" href="kalkulator.html?type=lines">Izračunaj linije <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="soaring" data-type="soaring">
+          <h2>Lebdeći</h2>
+          <p>Osvetljenje po obodu daje utisak da plafon lebdi u vazduhu.</p>
+          <div class="tags"><span>Rasveta po obodu</span><span>Toplo ili hladno svetlo</span></div>
+          <div class="type__foot"><span class="type__price">27 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=soaring">Izračunaj lebdeći <span class="arrow">→</span></a></div>
+        </article>
+        <article class="type" id="clouds" data-type="clouds">
+          <h2>Foto štampa</h2>
+          <p>Oblaci, cveće, mapa sveta ili vaša fotografija. Štampamo na platnu širine do 5 metara bez spojeva.</p>
+          <div class="tags"><span>Bilo koja slika</span><span>Dečije sobe</span><span>Bez spojeva do 5 m</span></div>
+          <div class="type__foot"><span class="type__price">45 € <small>po m² sa montažom</small></span><a class="more" href="kalkulator.html?type=clouds">Izračunaj foto štampu <span class="arrow">→</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta rv">
+        <div>
+          <h2>Ne možete da odlučite? Donosimo uzorke</h2>
+          <p>Merač donosi platna svih vrsta, prisloni ih uz vaš plafon i odmah kaže cenu.</p>
+        </div>
+        <a class="btn btn-light" href="kontakty.html#zamer">Besplatno merenje <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ftr"><div class="wrap"><span>NEBO · rastegljivi plafoni</span><span>Demo projekat · firma je izmišljena · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<script src="room.js?v=11"></script>
+<script src="nebo.js?v=11"></script>
+<script>
+(function(){
+  var COL={color:'#9b2c4a',twolevel:'#4f8fd9'},T=window.NEBO_TYPES;
+  var room=new NeboRoom(document.getElementById('room'),{type:'matte',wall:'#e6ddd0',spots:4,lines:3});
+  var items=[].slice.call(document.querySelectorAll('.type')),nm=document.getElementById('nowName'),pr=document.getElementById('nowPrice'),cur;
+  function pick(el){if(el===cur)return;cur=el;items.forEach(function(i){i.classList.toggle('on',i===el)});var k=el.dataset.type;
+    room.set({type:k,color:COL[k]||'#9b2c4a'});nm.textContent=el.querySelector('h2').textContent;pr.textContent=T[k].price.toLocaleString('de-DE')+' €/m²'}
+  function upd(){var mid=innerWidth<860?innerHeight*.62:innerHeight*.5,best=items[0],bd=1e9;
+    items.forEach(function(i){var r=i.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=i}});pick(best)}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<a id="mia-back" href="../../index.html#radovi" aria-label="Nazad na Milan i Arči — svi radovi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="mia-t">Svi radovi</span><span class="mia-m" aria-hidden="true">Milan i Arči</span></a>
+<style>
+#mia-back{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;background:rgba(18,18,18,.78);color:#fff;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 30px -10px rgba(0,0,0,.55);font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-decoration:none;text-transform:none;transition:padding .3s cubic-bezier(.2,.7,.2,1),transform .2s,background-color .2s;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap;max-width:calc(100vw - 28px)}
+#mia-back:hover{background:rgba(0,0,0,.9)}
+#mia-back:active{transform:scale(.96)}
+#mia-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#mia-back svg{flex:none;transition:transform .2s}
+#mia-back:hover svg{transform:translateX(-3px)}
+#mia-back .mia-m{font-weight:800;letter-spacing:-.01em;padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#8d8d8d 0%,#fff 45%,#bdbdbd 55%,#fafafa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mia-back .mia-t,#mia-back .mia-m{transition:opacity .2s,max-width .3s cubic-bezier(.2,.7,.2,1);max-width:140px;display:inline-block}
+#mia-back.mia-s{padding:0 14px 0 13px}
+#mia-back.mia-s .mia-t,#mia-back.mia-s .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
+@media print{#mia-back{display:none}}
+@media (prefers-reduced-motion:reduce){#mia-back,#mia-back *{transition:none}}
+</style>
+<script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
+
+</body>
+</html>
