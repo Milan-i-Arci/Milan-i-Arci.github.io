@@ -255,6 +255,17 @@ body{overflow-x:clip}
 .pkc__r{font-size:14px;color:var(--muted)}
 .pkc .btn{justify-content:center}
 .pk__n{margin-top:18px}
+@media(min-width:900px){.pk--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px}}
+.stbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;margin:0 0 16px}
+.stbar .seg label{background:transparent}
+.stbar .seg label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stbar .seg input{position:absolute;opacity:0;pointer-events:none}
+.stbar .seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font:500 clamp(24px,3vw,30px)/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.price span{color:var(--muted);font-size:15px}
+.ord__sum{margin:0;font-size:16px}
+.ord__sum b{font:500 18px/1 Unbounded,sans-serif}
 /* narudzbina */
 .ord{margin-top:28px;background:var(--paper);border-radius:24px;padding:clamp(22px,4vw,36px);display:grid;gap:20px}
 @media(min-width:900px){.ord{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
@@ -737,15 +748,25 @@ body{overflow-x:clip}
         <div class="ba__scene"><svg viewBox="0 0 600 330" role="img" aria-label="Pun kafić: gosti za stolovima"><rect width="600" height="330" fill="#F2DFC6"></rect><rect y="238" width="600" height="92" fill="#C9A57E"></rect><rect x="60" y="48" width="170" height="130" rx="6" fill="#FFE7B0" stroke="#FFFFFF" stroke-width="8"></rect><path d="M145 48 V178 M60 113 H230" stroke="#FFFFFF" stroke-width="6"></path><rect x="300" y="58" width="230" height="16" rx="4" fill="#8A5A3B"></rect><rect x="330" y="74" width="34" height="46" rx="4" fill="#D98E5F"></rect><rect x="400" y="74" width="34" height="46" rx="4" fill="#7FA37A"></rect><rect x="470" y="74" width="34" height="46" rx="4" fill="#E5C07B"></rect><path d="M150 0 V22" stroke="#6B6660" stroke-width="2"></path><path d="M134 34 a16 12 0 0 1 32 0z" fill="#3A3A3A"></path><circle cx="150" cy="40" r="22" fill="#FFE29A" opacity=".55"></circle><path d="M450 0 V22" stroke="#6B6660" stroke-width="2"></path><path d="M434 34 a16 12 0 0 1 32 0z" fill="#3A3A3A"></path><circle cx="450" cy="40" r="22" fill="#FFE29A" opacity=".55"></circle><path d="M57 258 q0-38 17-38 q17 0 17 38z" fill="#3F6CB4"></path><circle cx="74" cy="208" r="13" fill="#F0C9A6"></circle><path d="M149 258 q0-38 17-38 q17 0 17 38z" fill="#C2522A"></path><circle cx="166" cy="208" r="13" fill="#8D5A3B"></circle><rect x="60" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="62" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="82" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="152" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="154" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="174" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="86" y="244" width="68" height="8" rx="3" fill="#7B5236"></rect><rect x="117" y="252" width="6" height="48" fill="#7B5236"></rect><rect x="102" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><rect x="128" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><path d="M107 230 q3-5 0-9 M133 230 q3-5 0-9" stroke="#B9A894" stroke-width="1.6" fill="none"></path><path d="M237 270 q0-38 17-38 q17 0 17 38z" fill="#2F8F6A"></path><circle cx="254" cy="220" r="13" fill="#F3D2B4"></circle><path d="M329 270 q0-38 17-38 q17 0 17 38z" fill="#8E5BB0"></path><circle cx="346" cy="220" r="13" fill="#E9B98F"></circle><rect x="240" y="268" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="242" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="262" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="332" y="268" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="334" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="354" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="266" y="256" width="68" height="8" rx="3" fill="#7B5236"></rect><rect x="297" y="264" width="6" height="48" fill="#7B5236"></rect><rect x="282" y="246" width="11" height="10" rx="2" fill="#FFFFFF"></rect><rect x="308" y="246" width="11" height="10" rx="2" fill="#FFFFFF"></rect><path d="M287 242 q3-5 0-9 M313 242 q3-5 0-9" stroke="#B9A894" stroke-width="1.6" fill="none"></path><path d="M417 258 q0-38 17-38 q17 0 17 38z" fill="#D9A440"></path><circle cx="434" cy="208" r="13" fill="#7A4B2E"></circle><path d="M509 258 q0-38 17-38 q17 0 17 38z" fill="#3B3B3B"></path><circle cx="526" cy="208" r="13" fill="#F0C9A6"></circle><rect x="420" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="422" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="442" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="512" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="514" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="534" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="446" y="244" width="68" height="8" rx="3" fill="#7B5236"></rect><rect x="477" y="252" width="6" height="48" fill="#7B5236"></rect><rect x="462" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><rect x="488" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><path d="M467 230 q3-5 0-9 M493 230 q3-5 0-9" stroke="#B9A894" stroke-width="1.6" fill="none"></path><g transform="translate(560 214)"><path d="M-17 54 q0-40 17-40 q17 0 17 40z" fill="#1A73E8"></path><circle cx="0" cy="0" r="13" fill="#E9B98F"></circle><rect x="-24" y="18" width="12" height="20" rx="2.5" fill="#222"></rect></g></svg></div>
       </figure>
     </div>
-    <ul class="mlist">
-      <li><b>Prave fotografije</b><span>Slikamo lokal, jela i piće i stavljamo ih na karticu. Gost vidi gde dolazi.</span></li>
-      <li><b>Meni i cene</b><span>Meni na kartici i na sajtu, da gost zna šta ga čeka i koliko košta.</span></li>
-      <li><b>Tačno radno vreme</b><span>I za praznike, da niko ne dođe pred zatvorena vrata.</span></li>
-      <li><b>Kategorije i opis</b><span>Da vas mapa pokaže kad neko u blizini traži „kafić“, „doručak“ ili „picu“.</span></li>
-      <li><b>Odgovori na recenzije</b><span>Pomažemo vam da odgovarate gostima, i na pohvale i na kritike.</span></li>
-      <li><b>Apple mape</b><span>Isti podaci i na Apple mapama, za goste sa iPhone-om.</span></li>
-    </ul>
-    <div class="cta" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"><a class="btn btn--ink" href="https://wa.me/381621892689?text=Zdravo%21%20%C5%BDelim%20da%20sredite%20karticu%20mog%20lokala%20na%20Google%20i%20Apple%20mapama.">Sredite moju karticu</a><a class="btn btn--line" href="#kontakt">Pišite nam</a></div>
+    <div class="pk pk--2" style="margin-top:28px">
+      <article class="pkc">
+        <div class="pkc__h"><h3>Osnovna</h3></div>
+        <div class="pkc__p">6.000<small>din</small></div>
+        <p class="pkc__d"><b style="color:var(--ink)">Sređena kartica.</b> Za lokal koji ima dobre fotografije, a kartica mu je prazna ili zastarela.</p>
+        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Kategorije i opis, da vas mapa pokaže kad neko traži „kafić“ ili „doručak“</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Tačno radno vreme, i za praznike</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Meni i cene na kartici</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Linkovi: telefon, sajt, Wolt i Instagram</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Do 15 fotografija koje nam pošaljete</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Isti podaci i na Apple mapama</span></li></ul>
+        <span class="pkc__r">Rok: 2–3 dana</span>
+        <a class="btn btn--line" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20Osnovna%20kartica%20na%20Google%20i%20Apple%20mapama%20%286.000%20din%29.">Izaberite Osnovnu</a>
+      </article>
+      <article class="pkc pkc--top">
+        <div class="pkc__h"><h3>Puna</h3><span class="pkc__b">Sa fotografisanjem</span></div>
+        <div class="pkc__p">10.000<small>din</small></div>
+        <p class="pkc__d"><b style="color:var(--ink)">Kartica koja prodaje.</b> Dolazimo u lokal, slikamo i sređujemo sve, da gost odmah vidi zašto da uđe.</p>
+        <ul><li class="all"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sve iz Osnovne</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Fotografisanje lokala, jela i pića na licu mesta, 20–30 fotografija</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Prve tri objave na kartici: meni, ponuda, događaj</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Gotovi odgovori na recenzije koje već imate</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Link i QR kod koji vode pravo na ocenu</span></li></ul>
+        <span class="pkc__r">Rok: oko 7 dana</span>
+        <a class="btn btn--ink" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20Puna%20kartica%20na%20Google%20i%20Apple%20mapama%20%2810.000%20din%29.">Izaberite Punu</a>
+      </article>
+    </div>
+    <p class="note pk__n"><b>Kartica ostaje vaša.</b> Vodi se na vaš Google nalog, a mi je uređujemo kao upravnici. Google sam proverava vlasništvo, što traje od nekoliko dana do par nedelja i ne zavisi od nas. Mesto u pretrazi ne garantujemo: niko ga ne može garantovati.</p>
     <p class="note"><b>Ilustracija.</b> Kafić Ugao, ocena i broj recenzija su primer, ne pravi podaci. Recenzije ne kupujemo i ne pišemo umesto gostiju: ostavljaju ih vaši gosti.</p>
   </section>
   </div>
@@ -755,6 +776,10 @@ body{overflow-x:clip}
       <span class="eyebrow">Stalci za recenzije</span>
       <h2>Gost prisloni telefon i ostavi ocenu</h2>
       <p>Akrilni stalak za šank ili sto, sa NFC čipom i QR kodom. Gost prisloni telefon na pin i otvara mu se stranica za ocenu vašeg lokala na Google mapama. Pravimo ga sa vašim logotipom, u dnevnoj ili noćnoj verziji.</p>
+    </div>
+    <div class="stbar">
+      <div class="seg" role="radiogroup" aria-label="Oblik stalka"><label><input type="radio" name="vOblik" value="l" checked>L, za šank</label><label><input type="radio" name="vOblik" value="t">T, za sto</label></div>
+      <div class="price"><b>2.500 din</b><span>po stalku, sa dizajnom, NFC čipom i QR kodom</span></div>
     </div>
     <div class="stands">
       <figure class="stand">
@@ -766,7 +791,7 @@ body{overflow-x:clip}
         <figcaption><b>Noćna verzija</b><span>Tamna mapa, za barove i večernje lokale.</span></figcaption>
       </figure>
     </div>
-    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.</p>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 2v4h-4M6 22v-4h4"/></svg><span id="stHint">Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.</span></p>
     <ul class="mlist">
       <li><b>Radi na svakom telefonu</b><span>NFC za novije telefone, QR kod za sve ostale. Bez aplikacije.</span></li>
       <li><b>Vaš logo i boje</b><span>Mapa vašeg grada, vaš logotip na vrhu, dnevna ili noćna verzija.</span></li>
@@ -776,13 +801,14 @@ body{overflow-x:clip}
     <div class="ord" id="naruci">
       <div>
         <h3>Naručite stalak</h3>
-        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. Cenu javljamo odmah, zavisi od broja stalaka. U paketu Maks jedan stalak je uključen.</p>
+        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. Cena je 2.500 din po stalku, L ili T, sa dizajnom, NFC čipom i QR kodom. U paketu Maks jedan stalak je uključen.</p>
       </div>
       <form id="ordForm" novalidate>
         <label for="oLokal">Naziv lokala<input type="text" id="oLokal" name="lokal" autocomplete="organization" placeholder="npr. Kafić Ugao"></label>
         <fieldset><legend>Verzija</legend><div class="seg"><label><input type="radio" name="verzija" id="oDan" value="dnevna" checked>Dnevna</label><label><input type="radio" name="verzija" id="oNoc" value="noćna">Noćna</label></div></fieldset>
         <fieldset><legend>Oblik</legend><div class="seg"><label><input type="radio" name="oblik" id="oL" value="L (za šank)" checked>L, za šank</label><label><input type="radio" name="oblik" id="oT" value="T (za sto)">T, za sto</label></div></fieldset>
         <label for="oKom">Broj stalaka<input type="number" id="oKom" name="kom" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+        <p class="ord__sum" id="ordSum" aria-live="polite">Ukupno: <b>2.500 din</b></p>
         <p class="ord__err" id="ordErr" aria-live="polite" aria-atomic="true"></p>
         <button class="btn btn--ink" type="submit">Pošaljite upit na WhatsApp</button>
         <span class="pkc__r">Viber ili poziv: +381 62 189 2689</span>
@@ -922,9 +948,23 @@ if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=document.
 if(!n){err.textContent='Upišite naziv lokala.';document.getElementById('oLokal').focus();return}
 if(!(q>=1&&q<=50)){err.textContent='Broj stalaka mora biti od 1 do 50.';document.getElementById('oKom').focus();return}
 err.textContent='';var v=f.querySelector('input[name=verzija]:checked').value,o=f.querySelector('input[name=oblik]:checked').value;
-var txt='Zdravo! Želim stalak za recenzije.\nLokal: '+n+'\nVerzija: '+v+'\nOblik: '+o+'\nBroj stalaka: '+q;
+var txt='Zdravo! Želim stalak za recenzije.\nLokal: '+n+'\nVerzija: '+v+'\nOblik: '+o+'\nBroj stalaka: '+q+'\nUkupno: '+din(q*2500);
 location.href='https://wa.me/381621892689?text='+encodeURIComponent(txt)});
 ['oLokal','oKom'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){document.getElementById('ordErr').textContent=''})})}
+function din(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' din'}
+var sum=document.getElementById('ordSum'),kom=document.getElementById('oKom');
+function upSum(){var q=parseInt(kom.value,10);sum.innerHTML=q>=1&&q<=50?'Ukupno: <b>'+din(q*2500)+'</b>':'Ukupno: <b>—</b>'}
+if(kom&&sum){kom.addEventListener('input',upSum);upSum()}
+var shape='l',frames=document.querySelectorAll('.stand iframe'),hint=document.getElementById('stHint');
+function setShape(sh,from){shape=sh==='t'?'t':'l';
+ [].forEach.call(frames,function(fr){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}});
+ if(hint)hint.textContent=shape==='t'?'Prevucite stalak da ga okrenete. T stalak se vidi sa obe strane, a NFC čip je između dve ploče.':'Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.';
+ [].forEach.call(frames,function(fr){fr.title=fr.title.replace(/^3D model (L |T )?stalka/,'3D model '+shape.toUpperCase()+' stalka')});
+ if(from!=='v'){var r=document.querySelector('input[name=vOblik][value='+shape+']');if(r)r.checked=true}
+ if(from!=='o'){var o=document.getElementById(shape==='t'?'oT':'oL');if(o)o.checked=true}}
+[].forEach.call(frames,function(fr){fr.addEventListener('load',function(){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}})});
+[].forEach.call(document.querySelectorAll('input[name=vOblik]'),function(r){r.addEventListener('change',function(){if(r.checked)setShape(r.value,'v')})});
+['oL','oT'].forEach(function(id){var o=document.getElementById(id);if(o)o.addEventListener('change',function(){if(o.checked)setShape(id==='oT'?'t':'l','o')})});
 })();
 </script>
 </body>
