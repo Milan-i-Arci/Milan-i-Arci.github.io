@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Milan i Arči — sajtovi za lokale u Somboru</title>
-<meta name="description" content="Pravimo sajtove za kafiće, restorane, salone, radnje i advokate u Somboru. Pogledajte naše radove.">
+<meta name="description" content="Pravimo sajtove za kafiće, restorane, salone, radnje i advokate u Somboru, sređujemo kartice na Google i Apple mapama i pravimo NFC stalke za recenzije.">
 <meta property="og:title" content="Milan i Arči — sajtovi za lokale u Somboru">
-<meta property="og:description" content="Sedamnaest sajtova za probu iz osam oblasti: kafići i restorani, saloni, radnje, cvećare, optike, majstori i advokati. Sajt koji se otvara na telefonu i vodi ljude do vas.">
+<meta property="og:description" content="Šesnaest sajtova za probu iz osam oblasti: kafići i restorani, saloni, radnje, cvećare, optike, majstori i advokati. Sajt koji se otvara na telefonu i vodi ljude do vas.">
 <meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#ECEBE7">
 <meta name="twitter:card" content="summary_large_image">
@@ -56,7 +56,7 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 .mpause svg{width:14px;height:14px}
 
 /* hero */
-.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding:8px 0 48px}
+.hero{min-height:calc(100svh - 64px - 64px);display:flex;flex-direction:column;justify-content:center;padding:8px 0 48px}
 .logo{position:relative;width:100%;aspect-ratio:4.4/1;margin:4px 0 30px}
 .logo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .logo .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(34px,10.4vw,128px)/1 Unbounded,sans-serif;letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(180deg,#2a2a2a 0%,#9a9a9a 42%,#f4f4f4 50%,#5a5a5a 58%,#1c1c1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -176,14 +176,110 @@ body{overflow-x:clip}
 .contact p{text-shadow:0 0 14px #0b0b0c,0 0 6px #0b0b0c,0 0 2px #0b0b0c}
 .contact.nogl{background:#0b0b0c url(img/silk.jpg) center/cover}
 .contact .links a{background:rgba(11,11,12,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* mape i stalci */
+.ba{display:grid;gap:14px}
+@media(min-width:860px){.ba{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ba figure{margin:0;background:var(--paper);border-radius:24px;overflow:hidden;display:grid;align-content:start}
+.ba__scene svg{display:block;width:100%;height:auto}
+.ba__cap{display:flex;gap:10px;align-items:center;padding:18px 22px 0;font:500 18px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
+.ba__cap .tag{font-family:Onest,sans-serif}
+.lst{margin:16px 22px 24px;background:#fff;border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 30px -24px rgba(0,0,0,.5);overflow:hidden;font-size:15px;line-height:1.35}
+.lst__map svg{display:block;width:100%;height:auto}
+.lst__body{padding:14px 16px 16px;display:grid;gap:10px}
+.lst__name{font:600 18px/1.2 Onest,sans-serif}
+.lst__cat{color:#5F5D58;font-size:14px}
+.lst__rate{display:flex;gap:6px;align-items:center;font-weight:600}
+.lst__rate i{font-style:normal;color:#F2A900;letter-spacing:1px}
+.lst__rate small{color:#5F5D58;font-weight:400;font-size:14px}
+.lst__ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lst__ph span{aspect-ratio:4/3;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#EEEDEA;color:#8B8983;font-size:12px;text-align:center}
+.lst__ph svg{width:100%;height:100%;display:block}
+.lst__row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #EEEDEA;padding-top:9px}
+.lst__row span:first-child{color:#5F5D58}
+.lst__btns{display:flex;gap:8px;flex-wrap:wrap}
+.lst__btns span{padding:8px 14px;border-radius:999px;border:1px solid #D3D1CB;font-weight:600;font-size:14px}
+.lst__btns span.on{background:#1A73E8;border-color:#1A73E8;color:#fff}
+.lst--pre{color:#8B8983}.lst--pre .lst__name{color:#5F5D58}.lst--pre .lst__btns span{color:#A9A7A2;border-color:#E2E0DB}
+.open{color:#1E7E34;font-weight:600}
+.mlist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:760px){.mlist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+@media(min-width:1100px){.mlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mlist li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.mlist b{font:500 17px/1.25 Unbounded,sans-serif}
+.mlist span{color:var(--muted);font-size:16px}
+.stands{display:grid;gap:14px}
+@media(min-width:800px){.stands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stand{margin:0;background:var(--paper);border-radius:24px;overflow:hidden;display:grid}
+.stand iframe{width:100%;height:clamp(430px,52vw,560px);border:0;display:block;background:transparent}
+.stand figcaption{padding:0 24px 22px;display:grid;gap:4px}
+.stand figcaption b{font:500 18px/1.2 Unbounded,sans-serif}
+.stand figcaption span{color:var(--muted);font-size:15px}
+.stand--dark{background:#17191D;color:#ECEBE7}
+.stand--dark figcaption span{color:#A9A6A0}
+.hint{margin:16px 0 0;color:var(--muted);font-size:15px;display:flex;gap:8px;align-items:center}
+.hint svg{width:18px;height:18px;flex:none}
+
+/* tabovi */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.tab{display:grid;gap:10px;align-content:start;text-align:left;padding:18px 18px 20px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:background-color .2s,border-color .2s,transform .15s}
+.tab:hover{border-color:var(--ink)}.tab:active{transform:scale(.98)}
+.tab svg{width:28px;height:28px}
+.tab b{font:500 clamp(15px,2vw,20px)/1.15 Unbounded,sans-serif;letter-spacing:-.01em}
+.tab small{color:var(--muted);font-size:14px;line-height:1.3}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab[aria-selected="true"] small{color:#B9B7B1}
+.tab:focus-visible,.tb2 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:620px){.tab{padding:14px 12px 16px;gap:8px}.tab small{display:none}.tab svg{width:24px;height:24px}}
+.tb2{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tb2 button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1 Onest,sans-serif;cursor:pointer}
+.tb2 button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tb2{transition:opacity .2s,visibility .2s}.tb2.off{opacity:0;visibility:hidden}
+.panel[hidden]{display:none}
+.panel>.sec:first-child{border-top:0}
+/* paketi */
+.pk{display:grid;gap:14px}
+@media(min-width:900px){.pk{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.pkc{background:var(--paper);border-radius:24px;padding:26px 24px 24px;display:grid;gap:16px;border:1.5px solid transparent}
+.pkc--top{border-color:var(--ink)}
+.pkc__h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pkc__h h3{font-size:24px}
+.pkc__b{font:600 12px/1 Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:999px}
+.pkc__p{font:500 clamp(30px,4vw,40px)/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.pkc__p small{font:500 16px/1 Onest,sans-serif;color:var(--muted);margin-left:6px;letter-spacing:0}
+.pkc__d{margin:0;color:var(--muted);font-size:16px}
+.pkc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.pkc li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.4}
+.pkc li svg{width:20px;height:20px;margin-top:1px}
+.pkc li.all{font-weight:600}
+.pkc__r{font-size:14px;color:var(--muted)}
+.pkc .btn{justify-content:center}
+.pk__n{margin-top:18px}
+/* narudzbina */
+.ord{margin-top:28px;background:var(--paper);border-radius:24px;padding:clamp(22px,4vw,36px);display:grid;gap:20px}
+@media(min-width:900px){.ord{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.ord h3{font-size:clamp(22px,3vw,30px)}
+.ord p{margin:8px 0 0;color:var(--muted)}
+.ord form{display:grid;gap:14px}
+.ord label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.ord input[type=text],.ord input[type=number]{min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:400 16px Onest,sans-serif;color:var(--ink)}
+.ord input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.ord fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ord legend{font-weight:600;font-size:15px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;cursor:pointer}
+.seg input{accent-color:#141414;width:18px;height:18px;margin:0}
+.seg label:has(input:checked){border-color:var(--ink)}
+.ord__err{color:#B3261E;font-size:14px;min-height:1em;margin:0}
+.ord .btn{justify-content:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="skip" href="#radovi">Preskoči na radove</a>
+  <a class="skip" href="#sajtovi">Preskoči na sadržaj</a>
   <header class="top">
     <a class="top__name" href="#top">Milan i Arči</a>
-    <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#radovi">Radovi</a><a class="k" href="#kontakt">Pišite nam</a></nav>
+    <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#sajtovi">Sajtovi</a><a class="k nav-o" href="#mape">Mape</a><a class="k nav-o" href="#stalci">Stalci</a><a class="k" href="#kontakt">Pišite nam</a></nav>
   </header>
 
   <section class="hero" id="top">
@@ -413,22 +509,22 @@ body{overflow-x:clip}
       <button class="mpause" id="mpause" type="button" aria-label="Zaustavi animaciju" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
     </div>
     <div class="hero__grid">
-      <h1 class="in in2">Sajtovi za lokale i firme u Somboru.</h1>
+      <h1 class="in in2">Sajtovi, mape i recenzije za lokale u Somboru.</h1>
       <div class="side in in3">
-        <p>Kafić, restoran, salon ili radnja: pravimo sajt koji se lepo otvara na telefonu, pokazuje meni, cene i radno vreme i vodi ljude pravo do vas.</p>
-        <div class="cta">
-          <a class="btn btn--ink" href="#radovi">Pogledajte radove</a>
-          <a class="btn btn--line" href="#kontakt">Pišite nam</a>
-        </div>
-        <ul class="facts"><li><b>17</b>sajtova za probu</li><li><b>8</b>oblasti</li></ul>
+        <p>Pravimo sajt koji se lepo otvara na telefonu, sređujemo vašu karticu na Google i Apple mapama i pravimo NFC stalke za recenzije. Izaberite šta vas zanima.</p>
+
+        <ul class="facts"><li><b>16</b>sajtova za probu</li><li><b>3</b>paketa</li><li><b>8</b>oblasti</li></ul>
       </div>
     </div>
+    <div class="tabs in in4" role="tablist" aria-label="Čime se bavimo"><button class="tab" type="button" role="tab" id="t-sajtovi" aria-controls="p-sajtovi" aria-selected="true" data-t="sajtovi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/></svg><b>Sajtovi</b><small>Tri paketa, od 15.000 din</small></button><button class="tab" type="button" role="tab" id="t-mape" aria-controls="p-mape" aria-selected="false" data-t="mape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Promocija na mapama</b><small>Google i Apple mape</small></button><button class="tab" type="button" role="tab" id="t-stalci" aria-controls="p-stalci" aria-selected="false" data-t="stalci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.5 15h-7z"/><path d="M5 21h14"/><path d="M10.5 9.5a2.5 2.5 0 0 1 3 0M9.3 7.6a4.6 4.6 0 0 1 5.4 0"/></svg><b>Naručite stalak</b><small>NFC stalak za recenzije</small></button></div>
   </section>
 
+  <nav class="tb2" role="tablist" aria-label="Odeljci"><button type="button" role="tab" aria-selected="true" aria-controls="p-sajtovi" data-t="sajtovi">Sajtovi</button><button type="button" role="tab" aria-selected="false" aria-controls="p-mape" data-t="mape">Promocija na mapama</button><button type="button" role="tab" aria-selected="false" aria-controls="p-stalci" data-t="stalci">Naručite stalak</button></nav>
+  <div class="panel" id="p-sajtovi" role="tabpanel" aria-labelledby="t-sajtovi">
   <section class="sec" id="radovi">
     <div class="sec__head">
       <span class="eyebrow">Radovi</span>
-      <h2>Sedamnaest sajtova iz osam oblasti</h2>
+      <h2>Šesnaest sajtova iz osam oblasti</h2>
       <p>Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Najbolje se vidi na telefonu.</p>
     </div>
     <div class="filter" role="group" aria-label="Oblast">
@@ -533,22 +629,50 @@ body{overflow-x:clip}
         <h3>Kancelarija Miškov</h3>
         <p>Oblasti rada, predstavljanje kancelarije, radno vreme po danima i zakazivanje sastanka.</p>
       </a>
-      <a class="work" href="radovi/budovalcev/index.html" data-g="pravo">
-        <div class="phone"><img src="img/budovalcev.webp" alt="Sajt advokata Aleksandra Budovalčeva na telefonu" loading="lazy" width="450" height="974"></div>
-        <div class="work__meta"><span class="tag">Advokat</span><span class="tag">Srpski i engleski</span></div>
-        <h3>Aleksandar Budovalčev</h3>
-        <p>Krivična odbrana i pomoć strancima. Poziv jednim dodirom, oznaka „otvoreno sada“ i verzija na engleskom.</p>
-      </a>
-      <a class="work" href="radovi/mitrovic/index.html" data-g="pravo">
-        <div class="phone"><img src="img/mitrovic.webp" alt="Sajt advokata Branimira i Pavla Mitrovića na telefonu" loading="lazy" width="450" height="974"></div>
-        <div class="work__meta"><span class="tag">Dva advokata</span><span class="tag">Vizitkarta</span></div>
-        <h3>Branimir i Pavle Mitrović</h3>
-        <p>Dva advokata na jednoj adresi: telefoni, radno vreme svakog od njih i kontakt koji se čuva u imeniku.</p>
+      <a class="work" href="radovi/joza/index.html" data-g="pravo">
+        <div class="phone"><img src="img/joza.webp" alt="Sajt advokata Lasla Jože na telefonu" loading="lazy" width="450" height="974"></div>
+        <div class="work__meta"><span class="tag">Advokat</span><span class="tag">Tri jezika</span></div>
+        <h3>Laslo Joža</h3>
+        <p>Advokat u Subotici: sajt na srpskom, mađarskom i engleskom, poziv i SMS jednim dodirom.</p>
       </a>
     </div>
     <p class="note"><b>Koncept</b> je sajt koji smo sami napravili za postojeći lokal u Somboru, da pokažemo kako bi mogao da izgleda. <b>Demo</b> je sajt za izmišljenu firmu, da se vidi šta sve sajt može.</p>
   </section>
 
+  <section class="sec" id="paketi">
+    <div class="sec__head">
+      <span class="eyebrow">Paketi i cene</span>
+      <h2>Tri paketa, jedna cena bez iznenađenja</h2>
+      <p>Plaćate jednom, sajt je vaš. Izaberite paket ili nam pišite, pa ćemo zajedno videti šta vam treba.</p>
+    </div>
+    <div class="pk">
+      <article class="pkc">
+        <div class="pkc__h"><h3>Osnovni</h3></div>
+        <div class="pkc__p">15.000<small>din</small></div>
+        <p class="pkc__d"><b style="color:var(--ink)">Jedna stranica.</b> Za kafić, salon ili majstora kome treba uredna vizitkarta na internetu.</p>
+        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Jedna stranica, pravljena prvo za telefon</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Meni ili cenovnik i radno vreme sa oznakom „otvoreno sada“</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Dugmad za poziv, Viber i mapu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Vaše fotografije i tekstovi na srpskom</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Osnovno podešavanje za Google pretragu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Jedan krug izmena pre objave</span></li></ul>
+        <span class="pkc__r">Rok: oko 7 dana</span>
+        <a class="btn btn--line" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Osnovni%20%2815.000%20din%29%20za%20sajt.">Izaberite Osnovni</a>
+      </article>
+      <article class="pkc pkc--top">
+        <div class="pkc__h"><h3>Pro</h3><span class="pkc__b">Najčešći izbor</span></div>
+        <div class="pkc__p">27.000<small>din</small></div>
+        <p class="pkc__d"><b style="color:var(--ink)">Više stranica.</b> Za lokal ili firmu koja želi da pokaže više: ponudu, prostor, tim i način rada.</p>
+        <ul><li class="all"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sve iz paketa Osnovni</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Do 5 stranica: početna, meni ili usluge, o nama, galerija, kontakt</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Forma za rezervaciju ili upit, stiže vam na Viber ili email</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Animacije pri skrolovanju</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Drugi jezik: engleski ili mađarski</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Podešavanje za Google za svaku stranicu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Dva kruga izmena</span></li></ul>
+        <span class="pkc__r">Rok: oko 2 nedelje</span>
+        <a class="btn btn--ink" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Pro%20%2827.000%20din%29%20za%20sajt.">Izaberite Pro</a>
+      </article>
+      <article class="pkc">
+        <div class="pkc__h"><h3>Maks</h3></div>
+        <div class="pkc__p">45.000<small>din</small></div>
+        <p class="pkc__d"><b style="color:var(--ink)">Sajt koji se pamti.</b> Za one koji žele da se izdvoje: 3D, video i sve što dovodi goste, na jednom mestu.</p>
+        <ul><li class="all"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sve iz paketa Pro</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>3D prikazi i animacije, kao na sajtovima Nebo i Kvadrat</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Video u zaglavlju sajta</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Korpa za porudžbinu, kalkulator ili zakazivanje termina</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sređena kartica na Google i Apple mapama</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>NFC stalak za recenzije sa vašim logom</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Mesec dana izmena posle objave</span></li></ul>
+        <span class="pkc__r">Rok: oko 3 nedelje</span>
+        <a class="btn btn--line" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Maks%20%2845.000%20din%29%20za%20sajt.">Izaberite Maks</a>
+      </article>
+    </div>
+    <p class="note pk__n"><b>Domen</b> (na primer vaslokal.rs) plaća se posebno, jednom godišnje, po ceni registra. Sve ostalo je u ceni paketa.</p>
+  </section>
   <section class="sec" id="sta">
     <div class="sec__head">
       <span class="eyebrow">Šta dobijate</span>
@@ -572,6 +696,102 @@ body{overflow-x:clip}
       <li><b>Sajt ide online</b><span>Kad se dogovorimo, sajt je na internetu. Cene i meni menjamo kad zatreba.</span></li>
     </ol>
   </section>
+
+  </div>
+  <div class="panel" id="p-mape" role="tabpanel" aria-labelledby="t-mape" hidden>
+  <section class="sec" id="mape">
+    <div class="sec__head">
+      <span class="eyebrow">Google i Apple mape</span>
+      <h2>Gost vas nađe na mapi pre nego što prođe pored</h2>
+      <p>Sređujemo karticu vašeg lokala na Google mapama i Apple mapama: prave fotografije, meni, radno vreme i odgovori na recenzije. Kad neko u blizini traži „kafić“ ili „doručak“, vaš lokal izgleda kao mesto u koje vredi ući.</p>
+    </div>
+    <div class="ba">
+      <figure>
+        <div class="ba__cap"><span class="tag">Pre</span>Kartica koju niko ne sređuje</div>
+        <div class="lst lst--pre" aria-label="Primer kartice pre sređivanja">
+          <div class="lst__map"><svg viewBox="0 0 400 110" aria-hidden="true"><rect width="400" height="110" fill="#ECEEF0"></rect><path d="M-10 92 C 90 70 170 112 260 84 S 360 58 410 66" fill="none" stroke="#B9D3F5" stroke-width="16"></path><rect x="22" y="14" width="70" height="40" rx="6" fill="#CFE8D2"></rect><rect x="300" y="12" width="60" height="30" rx="6" fill="#CFE8D2"></rect><g stroke="#FFFFFF" stroke-width="6" fill="none"><path d="M0 62 H400"></path><path d="M130 0 V110"></path><path d="M250 0 L 230 110"></path><path d="M0 26 H400"></path><path d="M330 0 V110"></path><path d="M60 0 L 80 110"></path></g><path d="M-10 46 C 120 40 260 52 410 38" stroke="#FCE29A" stroke-width="7" fill="none"></path><path d="M200 66 c-6-8-15-13-15-23a15 15 0 0 1 30 0c0 10-9 15-15 23z" fill="#EA4335" stroke="#fff" stroke-width="2.5"></path><circle cx="200" cy="43" r="5" fill="#fff"></circle></svg></div>
+          <div class="lst__body">
+            <div><div class="lst__name">Kafić Ugao</div><div class="lst__cat">Kafić · Sombor</div></div>
+            <div class="lst__rate">Nema recenzija</div>
+            <div class="lst__ph"><span>Nema fotografija</span><span></span><span></span></div>
+            <div class="lst__row"><span>Radno vreme</span><span>nije uneto</span></div>
+            <div class="lst__row"><span>Meni</span><span>nema</span></div>
+            <div class="lst__btns"><span>Ruta</span><span>Pozovi</span></div>
+          </div>
+        </div>
+        <div class="ba__scene"><svg viewBox="0 0 600 330" role="img" aria-label="Prazan kafić bez gostiju"><rect width="600" height="330" fill="#E4E1DB"></rect><rect y="238" width="600" height="92" fill="#CFCBC3"></rect><rect x="60" y="48" width="170" height="130" rx="6" fill="#D5DBE0" stroke="#FFFFFF" stroke-width="8"></rect><path d="M145 48 V178 M60 113 H230" stroke="#FFFFFF" stroke-width="6"></path><rect x="300" y="58" width="230" height="16" rx="4" fill="#A9A59D"></rect><rect x="330" y="74" width="34" height="46" rx="4" fill="#C4C0B8"></rect><rect x="400" y="74" width="34" height="46" rx="4" fill="#C4C0B8"></rect><rect x="470" y="74" width="34" height="46" rx="4" fill="#C4C0B8"></rect><path d="M150 0 V22" stroke="#6B6660" stroke-width="2"></path><path d="M134 34 a16 12 0 0 1 32 0z" fill="#8E8A84"></path><path d="M450 0 V22" stroke="#6B6660" stroke-width="2"></path><path d="M434 34 a16 12 0 0 1 32 0z" fill="#8E8A84"></path><rect x="60" y="256" width="28" height="6" rx="2" fill="#9C978F"></rect><rect x="62" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="82" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="152" y="256" width="28" height="6" rx="2" fill="#9C978F"></rect><rect x="154" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="174" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="86" y="244" width="68" height="8" rx="3" fill="#A9A49B"></rect><rect x="117" y="252" width="6" height="48" fill="#A9A49B"></rect><rect x="240" y="268" width="28" height="6" rx="2" fill="#9C978F"></rect><rect x="242" y="274" width="4" height="30" fill="#9C978F"></rect><rect x="262" y="274" width="4" height="30" fill="#9C978F"></rect><rect x="332" y="268" width="28" height="6" rx="2" fill="#9C978F"></rect><rect x="334" y="274" width="4" height="30" fill="#9C978F"></rect><rect x="354" y="274" width="4" height="30" fill="#9C978F"></rect><rect x="266" y="256" width="68" height="8" rx="3" fill="#A9A49B"></rect><rect x="297" y="264" width="6" height="48" fill="#A9A49B"></rect><rect x="420" y="256" width="28" height="6" rx="2" fill="#9C978F"></rect><rect x="422" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="442" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="512" y="256" width="28" height="6" rx="2" fill="#9C978F"></rect><rect x="514" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="534" y="262" width="4" height="30" fill="#9C978F"></rect><rect x="446" y="244" width="68" height="8" rx="3" fill="#A9A49B"></rect><rect x="477" y="252" width="6" height="48" fill="#A9A49B"></rect></svg></div>
+      </figure>
+      <figure>
+        <div class="ba__cap"><span class="tag tag--k">Posle</span>Kartica koja dovodi goste</div>
+        <div class="lst" aria-label="Primer kartice posle sređivanja">
+          <div class="lst__map"><svg viewBox="0 0 400 110" aria-hidden="true"><rect width="400" height="110" fill="#ECEEF0"></rect><path d="M-10 92 C 90 70 170 112 260 84 S 360 58 410 66" fill="none" stroke="#B9D3F5" stroke-width="16"></path><rect x="22" y="14" width="70" height="40" rx="6" fill="#CFE8D2"></rect><rect x="300" y="12" width="60" height="30" rx="6" fill="#CFE8D2"></rect><g stroke="#FFFFFF" stroke-width="6" fill="none"><path d="M0 62 H400"></path><path d="M130 0 V110"></path><path d="M250 0 L 230 110"></path><path d="M0 26 H400"></path><path d="M330 0 V110"></path><path d="M60 0 L 80 110"></path></g><path d="M-10 46 C 120 40 260 52 410 38" stroke="#FCE29A" stroke-width="7" fill="none"></path><path d="M200 66 c-6-8-15-13-15-23a15 15 0 0 1 30 0c0 10-9 15-15 23z" fill="#EA4335" stroke="#fff" stroke-width="2.5"></path><circle cx="200" cy="43" r="5" fill="#fff"></circle></svg></div>
+          <div class="lst__body">
+            <div><div class="lst__name">Kafić Ugao</div><div class="lst__cat">Kafić · doručak · bašta · Sombor</div></div>
+            <div class="lst__rate">4,8 <i aria-hidden="true">★★★★★</i><small>126 recenzija</small></div>
+            <div class="lst__ph"><span><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#E9D3B6"></rect><ellipse cx="60" cy="58" rx="38" ry="12" fill="#FFFFFF"></ellipse><path d="M38 34 h44 v18 a22 14 0 0 1 -44 0z" fill="#FFFFFF"></path><ellipse cx="60" cy="34" rx="22" ry="6" fill="#7A4B2E"></ellipse><path d="M82 38 a7 7 0 0 1 0 12" stroke="#FFFFFF" stroke-width="4" fill="none"></path></svg></span><span><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#F2DFC6"></rect><rect y="62" width="120" height="28" fill="#C9A57E"></rect><rect x="12" y="14" width="40" height="34" rx="3" fill="#FFE7B0" stroke="#fff" stroke-width="3"></rect><circle cx="88" cy="30" r="10" fill="#FFE29A" opacity=".7"></circle><rect x="70" y="56" width="34" height="5" rx="2" fill="#7B5236"></rect><rect x="85" y="60" width="4" height="22" fill="#7B5236"></rect><circle cx="76" cy="44" r="6" fill="#F0C9A6"></circle><path d="M68 60 q0-12 8-12 q8 0 8 12z" fill="#C2522A"></path></svg></span><span><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#DCE6D3"></rect><ellipse cx="60" cy="62" rx="40" ry="11" fill="#FFFFFF"></ellipse><path d="M34 58 L60 30 L86 58z" fill="#F2C38B"></path><path d="M34 58 L86 58 L84 50 L36 50z" fill="#8A5A3B"></path><circle cx="60" cy="27" r="5" fill="#C2283A"></circle></svg></span></div>
+            <div class="lst__row"><span>Radno vreme</span><span class="open">Otvoreno · do 23h</span></div>
+            <div class="lst__row"><span>Meni</span><span>Espreso 160 din · Doručak 450 din</span></div>
+            <div class="lst__btns"><span class="on">Ruta</span><span>Pozovi</span><span>Meni</span><span>Sajt</span></div>
+          </div>
+        </div>
+        <div class="ba__scene"><svg viewBox="0 0 600 330" role="img" aria-label="Pun kafić: gosti za stolovima"><rect width="600" height="330" fill="#F2DFC6"></rect><rect y="238" width="600" height="92" fill="#C9A57E"></rect><rect x="60" y="48" width="170" height="130" rx="6" fill="#FFE7B0" stroke="#FFFFFF" stroke-width="8"></rect><path d="M145 48 V178 M60 113 H230" stroke="#FFFFFF" stroke-width="6"></path><rect x="300" y="58" width="230" height="16" rx="4" fill="#8A5A3B"></rect><rect x="330" y="74" width="34" height="46" rx="4" fill="#D98E5F"></rect><rect x="400" y="74" width="34" height="46" rx="4" fill="#7FA37A"></rect><rect x="470" y="74" width="34" height="46" rx="4" fill="#E5C07B"></rect><path d="M150 0 V22" stroke="#6B6660" stroke-width="2"></path><path d="M134 34 a16 12 0 0 1 32 0z" fill="#3A3A3A"></path><circle cx="150" cy="40" r="22" fill="#FFE29A" opacity=".55"></circle><path d="M450 0 V22" stroke="#6B6660" stroke-width="2"></path><path d="M434 34 a16 12 0 0 1 32 0z" fill="#3A3A3A"></path><circle cx="450" cy="40" r="22" fill="#FFE29A" opacity=".55"></circle><path d="M57 258 q0-38 17-38 q17 0 17 38z" fill="#3F6CB4"></path><circle cx="74" cy="208" r="13" fill="#F0C9A6"></circle><path d="M149 258 q0-38 17-38 q17 0 17 38z" fill="#C2522A"></path><circle cx="166" cy="208" r="13" fill="#8D5A3B"></circle><rect x="60" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="62" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="82" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="152" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="154" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="174" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="86" y="244" width="68" height="8" rx="3" fill="#7B5236"></rect><rect x="117" y="252" width="6" height="48" fill="#7B5236"></rect><rect x="102" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><rect x="128" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><path d="M107 230 q3-5 0-9 M133 230 q3-5 0-9" stroke="#B9A894" stroke-width="1.6" fill="none"></path><path d="M237 270 q0-38 17-38 q17 0 17 38z" fill="#2F8F6A"></path><circle cx="254" cy="220" r="13" fill="#F3D2B4"></circle><path d="M329 270 q0-38 17-38 q17 0 17 38z" fill="#8E5BB0"></path><circle cx="346" cy="220" r="13" fill="#E9B98F"></circle><rect x="240" y="268" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="242" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="262" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="332" y="268" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="334" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="354" y="274" width="4" height="30" fill="#6B4A33"></rect><rect x="266" y="256" width="68" height="8" rx="3" fill="#7B5236"></rect><rect x="297" y="264" width="6" height="48" fill="#7B5236"></rect><rect x="282" y="246" width="11" height="10" rx="2" fill="#FFFFFF"></rect><rect x="308" y="246" width="11" height="10" rx="2" fill="#FFFFFF"></rect><path d="M287 242 q3-5 0-9 M313 242 q3-5 0-9" stroke="#B9A894" stroke-width="1.6" fill="none"></path><path d="M417 258 q0-38 17-38 q17 0 17 38z" fill="#D9A440"></path><circle cx="434" cy="208" r="13" fill="#7A4B2E"></circle><path d="M509 258 q0-38 17-38 q17 0 17 38z" fill="#3B3B3B"></path><circle cx="526" cy="208" r="13" fill="#F0C9A6"></circle><rect x="420" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="422" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="442" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="512" y="256" width="28" height="6" rx="2" fill="#6B4A33"></rect><rect x="514" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="534" y="262" width="4" height="30" fill="#6B4A33"></rect><rect x="446" y="244" width="68" height="8" rx="3" fill="#7B5236"></rect><rect x="477" y="252" width="6" height="48" fill="#7B5236"></rect><rect x="462" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><rect x="488" y="234" width="11" height="10" rx="2" fill="#FFFFFF"></rect><path d="M467 230 q3-5 0-9 M493 230 q3-5 0-9" stroke="#B9A894" stroke-width="1.6" fill="none"></path><g transform="translate(560 214)"><path d="M-17 54 q0-40 17-40 q17 0 17 40z" fill="#1A73E8"></path><circle cx="0" cy="0" r="13" fill="#E9B98F"></circle><rect x="-24" y="18" width="12" height="20" rx="2.5" fill="#222"></rect></g><g transform="translate(520 150)"><path d="M0 26 c-6-8-14-12-14-22a14 14 0 0 1 28 0c0 10-8 14-14 22z" fill="#EA4335" stroke="#fff" stroke-width="2.5"></path><circle cx="0" cy="4" r="5" fill="#fff"></circle></g></svg></div>
+      </figure>
+    </div>
+    <ul class="mlist">
+      <li><b>Prave fotografije</b><span>Slikamo lokal, jela i piće i stavljamo ih na karticu. Gost vidi gde dolazi.</span></li>
+      <li><b>Meni i cene</b><span>Meni na kartici i na sajtu, da gost zna šta ga čeka i koliko košta.</span></li>
+      <li><b>Tačno radno vreme</b><span>I za praznike, da niko ne dođe pred zatvorena vrata.</span></li>
+      <li><b>Kategorije i opis</b><span>Da vas mapa pokaže kad neko u blizini traži „kafić“, „doručak“ ili „picu“.</span></li>
+      <li><b>Odgovori na recenzije</b><span>Pomažemo vam da odgovarate gostima, i na pohvale i na kritike.</span></li>
+      <li><b>Apple mape</b><span>Isti podaci i na Apple mapama, za goste sa iPhone-om.</span></li>
+    </ul>
+    <div class="cta" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"><a class="btn btn--ink" href="https://wa.me/381621892689?text=Zdravo%21%20%C5%BDelim%20da%20sredite%20karticu%20mog%20lokala%20na%20Google%20i%20Apple%20mapama.">Sredite moju karticu</a><a class="btn btn--line" href="#kontakt">Pišite nam</a></div>
+    <p class="note"><b>Ilustracija.</b> Kafić Ugao, ocena i broj recenzija su primer, ne pravi podaci. Recenzije ne kupujemo i ne pišemo umesto gostiju: ostavljaju ih vaši gosti.</p>
+  </section>
+  </div>
+  <div class="panel" id="p-stalci" role="tabpanel" aria-labelledby="t-stalci" hidden>
+  <section class="sec" id="stalci">
+    <div class="sec__head">
+      <span class="eyebrow">Stalci za recenzije</span>
+      <h2>Gost prisloni telefon i ostavi ocenu</h2>
+      <p>Akrilni stalak za šank ili sto, sa NFC čipom i QR kodom. Gost prisloni telefon na pin i otvara mu se stranica za ocenu vašeg lokala na Google mapama. Pravimo ga sa vašim logotipom, u dnevnoj ili noćnoj verziji.</p>
+    </div>
+    <div class="stands">
+      <figure class="stand">
+        <iframe src="nfc/model.html?v=day" title="3D model stalka, dnevna verzija" loading="lazy"></iframe>
+        <figcaption><b>Dnevna verzija</b><span>Svetla mapa grada, za šank i baštu.</span></figcaption>
+      </figure>
+      <figure class="stand stand--dark">
+        <iframe src="nfc/model.html?v=night" title="3D model stalka, noćna verzija" loading="lazy"></iframe>
+        <figcaption><b>Noćna verzija</b><span>Tamna mapa, za barove i večernje lokale.</span></figcaption>
+      </figure>
+    </div>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.</p>
+    <ul class="mlist">
+      <li><b>Radi na svakom telefonu</b><span>NFC za novije telefone, QR kod za sve ostale. Bez aplikacije.</span></li>
+      <li><b>Vaš logo i boje</b><span>Mapa vašeg grada, vaš logotip na vrhu, dnevna ili noćna verzija.</span></li>
+      <li><b>A6 format, L ili T oblik</b><span>L stalak za šank, T stalak za sto koji se vidi sa obe strane.</span></li>
+    </ul>
+
+    <div class="ord" id="naruci">
+      <div>
+        <h3>Naručite stalak</h3>
+        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. Cenu javljamo odmah, zavisi od broja stalaka. U paketu Maks jedan stalak je uključen.</p>
+      </div>
+      <form id="ordForm" novalidate>
+        <label for="oLokal">Naziv lokala<input type="text" id="oLokal" name="lokal" autocomplete="organization" placeholder="npr. Kafić Ugao"></label>
+        <fieldset><legend>Verzija</legend><div class="seg"><label><input type="radio" name="verzija" id="oDan" value="dnevna" checked>Dnevna</label><label><input type="radio" name="verzija" id="oNoc" value="noćna">Noćna</label></div></fieldset>
+        <fieldset><legend>Oblik</legend><div class="seg"><label><input type="radio" name="oblik" id="oL" value="L (za šank)" checked>L, za šank</label><label><input type="radio" name="oblik" id="oT" value="T (za sto)">T, za sto</label></div></fieldset>
+        <label for="oKom">Broj stalaka<input type="number" id="oKom" name="kom" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+        <p class="ord__err" id="ordErr" aria-live="polite" aria-atomic="true"></p>
+        <button class="btn btn--ink" type="submit">Pošaljite upit na WhatsApp</button>
+        <span class="pkc__r">Viber ili poziv: +381 62 189 2689</span>
+      </form>
+    </div>
+    <p class="note"><b>Koncept.</b> Blue Café je postojeći lokal u Somboru. Stalak smo napravili da pokažemo kako bi mogao da izgleda.</p>
+  </section>
+
+  </div>
 
   <section class="sec" id="kontakt" style="border-top:0;padding-top:24px">
     <div class="contact" id="contactBox">
@@ -683,5 +903,29 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
 <script src="js/silk.js"></script>
 <script>(function(){if(!window.Silk)return;var cv=document.getElementById('silk');var sk=new Silk(cv);var box=document.getElementById('contactBox');
 function on(){var r=box.getBoundingClientRect();sk.set({scroll:Math.max(0,Math.min(.6,-r.top/Math.max(1,r.height)))})}addEventListener('scroll',on,{passive:true});on()})();</script>
+<script>
+(function(){
+var keys=['sajtovi','mape','stalci'],alias={radovi:'sajtovi',paketi:'sajtovi',sta:'sajtovi',naruci:'stalci'};
+var btns=document.querySelectorAll('[data-t]');
+function show(k,scroll){
+  keys.forEach(function(x){document.getElementById('p-'+x).hidden=x!==k});
+  [].forEach.call(btns,function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-t')===k))});
+  if(scroll){var t=document.querySelector('.tb2');window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+}
+[].forEach.call(btns,function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-t');show(k,true);try{history.replaceState(null,'','#'+k)}catch(e){}})});
+[].forEach.call(document.querySelectorAll('[role=tablist]'),function(l){l.addEventListener('keydown',function(e){var bs=[].slice.call(l.querySelectorAll('[data-t]')),i=bs.indexOf(document.activeElement);if(i<0)return;var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=bs[(i+d+bs.length)%bs.length];n.focus();n.click()})});
+function fromHash(scroll){var h=location.hash.slice(1);var k=keys.indexOf(h)>=0?h:alias[h];if(!k)return;show(k,false);if(scroll){var el=document.getElementById(h);if(keys.indexOf(h)>=0)el=document.querySelector('.tb2');setTimeout(function(){el&&el.scrollIntoView()},0)}}
+window.addEventListener('hashchange',function(){fromHash(true)});fromHash(true);
+var ht=document.querySelector('.tabs'),tb=document.querySelector('.tb2');if(ht&&tb&&'IntersectionObserver' in window){new IntersectionObserver(function(es){tb.classList.toggle('off',es[0].isIntersecting)}).observe(ht)}
+var f=document.getElementById('ordForm');
+if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('oLokal').value.trim(),q=parseInt(document.getElementById('oKom').value,10),err=document.getElementById('ordErr');
+if(!n){err.textContent='Upišite naziv lokala.';document.getElementById('oLokal').focus();return}
+if(!(q>=1&&q<=50)){err.textContent='Broj stalaka mora biti od 1 do 50.';document.getElementById('oKom').focus();return}
+err.textContent='';var v=f.querySelector('input[name=verzija]:checked').value,o=f.querySelector('input[name=oblik]:checked').value;
+var txt='Zdravo! Želim stalak za recenzije.\nLokal: '+n+'\nVerzija: '+v+'\nOblik: '+o+'\nBroj stalaka: '+q;
+location.href='https://wa.me/381621892689?text='+encodeURIComponent(txt)});
+['oLokal','oKom'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){document.getElementById('ordErr').textContent=''})})}
+})();
+</script>
 </body>
 </html>
