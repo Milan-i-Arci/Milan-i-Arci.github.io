@@ -205,7 +205,7 @@ html.locked{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 
 <div class="intro" id="intro" aria-label="Uvod">
   <video id="introV" src="intro.mp4" poster="intro-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
@@ -317,7 +317,7 @@ html.locked{overflow:hidden}
   <div class="wrap">
     <div class="frow">
       <nav aria-label="Donji meni"><a href="#catalog">Katalog</a><a href="#service">Dostava i plaćanje</a><a href="#shops">Kontakt</a></nav>
-      <span class="mute">+381 11 400 2020 · hello@etar.example</span>
+      <span class="mute">+381 11 000 2020 · hello@etar.example</span>
     </div>
     <p class="mute small" style="margin:14px 0 0">© 2026 Etar. Demo-sajt: forme rade unutar stranice i nigde se ne šalju.</p>
     <div class="fbig" aria-hidden="true">etar</div>
@@ -367,8 +367,8 @@ const P=[
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const SHOPS=[
- {id:'knez',name:'Knez Mihailova',addr:'Knez Mihailova 21, Beograd',hours:'Svaki dan 10–22 h',tel:'+381 11 400 2020'},
- {id:'ns',name:'Novi Sad',addr:'Zmaj Jovina 12, Novi Sad',hours:'Svaki dan 10–21 h',tel:'+381 21 400 2121'}
+ {id:'knez',name:'Knez Mihailova',addr:'Knez Mihailova 21, Beograd',hours:'Svaki dan 10–22 h',tel:'+381 11 000 2020'},
+ {id:'ns',name:'Novi Sad',addr:'Zmaj Jovina 12, Novi Sad',hours:'Svaki dan 10–21 h',tel:'+381 21 000 2121'}
 ];
 const GL={f:'Ženski',m:'Muški',u:'Uniseks'};
 const sel={}; P.forEach(p=>sel[p.id]=p.vols[p.vols.length>1?1:0][0]);
@@ -637,5 +637,5 @@ renderCart();
 </style>
 <script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
 
-</body>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
 </html>
