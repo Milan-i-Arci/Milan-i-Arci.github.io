@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kalmar;Ervin;;;
+FN:Ervin Kalmar
+ORG:Advokat Ervin Kalmar
+TITLE:Advokat
+TEL;TYPE=CELL:+38160000000
+TEL;TYPE=WORK:+38124000000
+ADR;TYPE=WORK:;;Jasena 7;Subotica;;24000;Srbija
+END:VCARD
