@@ -779,15 +779,15 @@ body{overflow-x:clip}
     </div>
     <div class="stbar">
       <div class="seg" role="radiogroup" aria-label="Oblik stalka"><label><input type="radio" name="vOblik" value="l" checked>L, za šank</label><label><input type="radio" name="vOblik" value="t">T, za sto</label></div>
-      <div class="price"><b>2.500 din</b><span>po stalku, sa dizajnom, NFC čipom i QR kodom</span></div>
+      <div class="price"><b id="stPrice">2.500 din</b><span id="stPriceTxt">L stalak, sa dizajnom, NFC čipom i QR kodom</span></div>
     </div>
     <div class="stands">
       <figure class="stand">
-        <iframe src="nfc/model.html?v=day&amp;r=2" title="3D model stalka, dnevna verzija" loading="lazy"></iframe>
+        <iframe src="nfc/model.html?v=day&amp;r=3" title="3D model stalka, dnevna verzija" loading="lazy"></iframe>
         <figcaption><b>Dnevna verzija</b><span>Svetla mapa grada, za šank i baštu.</span></figcaption>
       </figure>
       <figure class="stand stand--dark">
-        <iframe src="nfc/model.html?v=night&amp;r=2" title="3D model stalka, noćna verzija" loading="lazy"></iframe>
+        <iframe src="nfc/model.html?v=night&amp;r=3" title="3D model stalka, noćna verzija" loading="lazy"></iframe>
         <figcaption><b>Noćna verzija</b><span>Tamna mapa, za barove i večernje lokale.</span></figcaption>
       </figure>
     </div>
@@ -801,7 +801,7 @@ body{overflow-x:clip}
     <div class="ord" id="naruci">
       <div>
         <h3>Naručite stalak</h3>
-        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. Cena je 2.500 din po stalku, L ili T, sa dizajnom, NFC čipom i QR kodom. U paketu Maks jedan stalak je uključen.</p>
+        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. L stalak je 2.500 din, T stalak 3.000 din, sa dizajnom, NFC čipom i QR kodom. U paketu Maks jedan stalak je uključen.</p>
       </div>
       <form id="ordForm" novalidate>
         <label for="oLokal">Naziv lokala<input type="text" id="oLokal" name="lokal" autocomplete="organization" placeholder="npr. Kafić Ugao"></label>
@@ -948,12 +948,13 @@ if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=document.
 if(!n){err.textContent='Upišite naziv lokala.';document.getElementById('oLokal').focus();return}
 if(!(q>=1&&q<=50)){err.textContent='Broj stalaka mora biti od 1 do 50.';document.getElementById('oKom').focus();return}
 err.textContent='';var v=f.querySelector('input[name=verzija]:checked').value,o=f.querySelector('input[name=oblik]:checked').value;
-var txt='Zdravo! Želim stalak za recenzije.\nLokal: '+n+'\nVerzija: '+v+'\nOblik: '+o+'\nBroj stalaka: '+q+'\nUkupno: '+din(q*2500);
+var txt='Zdravo! Želim stalak za recenzije.\nLokal: '+n+'\nVerzija: '+v+'\nOblik: '+o+'\nBroj stalaka: '+q+'\nUkupno: '+din(q*unit());
 location.href='https://wa.me/381621892689?text='+encodeURIComponent(txt)});
 ['oLokal','oKom'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){document.getElementById('ordErr').textContent=''})})}
 function din(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' din'}
 var sum=document.getElementById('ordSum'),kom=document.getElementById('oKom');
-function upSum(){var q=parseInt(kom.value,10);sum.innerHTML=q>=1&&q<=50?'Ukupno: <b>'+din(q*2500)+'</b>':'Ukupno: <b>—</b>'}
+function unit(){var t=document.getElementById('oT');return t&&t.checked?3000:2500}
+function upSum(){var q=parseInt(kom.value,10);sum.innerHTML=q>=1&&q<=50?'Ukupno: <b>'+din(q*unit())+'</b>':'Ukupno: <b>—</b>'}
 if(kom&&sum){kom.addEventListener('input',upSum);upSum()}
 var shape='l',frames=document.querySelectorAll('.stand iframe'),hint=document.getElementById('stHint');
 function setShape(sh,from){shape=sh==='t'?'t':'l';
@@ -961,7 +962,9 @@ function setShape(sh,from){shape=sh==='t'?'t':'l';
  if(hint)hint.textContent=shape==='t'?'Prevucite stalak da ga okrenete. T stalak se vidi sa obe strane, a NFC čip je između dve ploče.':'Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.';
  [].forEach.call(frames,function(fr){fr.title=fr.title.replace(/^3D model (L |T )?stalka/,'3D model '+shape.toUpperCase()+' stalka')});
  if(from!=='v'){var r=document.querySelector('input[name=vOblik][value='+shape+']');if(r)r.checked=true}
- if(from!=='o'){var o=document.getElementById(shape==='t'?'oT':'oL');if(o)o.checked=true}}
+ if(from!=='o'){var o=document.getElementById(shape==='t'?'oT':'oL');if(o)o.checked=true}
+ var sp=document.getElementById('stPrice'),st=document.getElementById('stPriceTxt');if(sp)sp.textContent=shape==='t'?'3.000 din':'2.500 din';if(st)st.textContent=(shape==='t'?'T':'L')+' stalak, sa dizajnom, NFC čipom i QR kodom';
+ if(sum&&kom)upSum()}
 [].forEach.call(frames,function(fr){fr.addEventListener('load',function(){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}})});
 [].forEach.call(document.querySelectorAll('input[name=vOblik]'),function(r){r.addEventListener('change',function(){if(r.checked)setShape(r.value,'v')})});
 ['oL','oT'].forEach(function(id){var o=document.getElementById(id);if(o)o.addEventListener('change',function(){if(o.checked)setShape(id==='oT'?'t':'l','o')})});
