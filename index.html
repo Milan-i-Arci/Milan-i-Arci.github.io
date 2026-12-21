@@ -43,7 +43,7 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 .btn svg{width:18px;height:18px;flex:none}
 
 /* top */
-.top{display:flex;justify-content:space-between;align-items:center;height:64px}
+.top{display:flex;justify-content:flex-end;align-items:center;height:64px}
 .top__name{font:500 15px/1 Unbounded,sans-serif;text-decoration:none;letter-spacing:-.01em}
 .top__nav{display:flex;gap:20px}
 .top a.k{font-weight:500;font-size:15px;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:background-size .25s}
@@ -51,9 +51,6 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 .skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;text-decoration:none}
 .skip:focus{top:12px}
 .work:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:26px}
-.mpause{position:absolute;right:0;top:-14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s}
-.mpause:hover{opacity:1}
-.mpause svg{width:14px;height:14px}
 
 /* hero */
 .hero{min-height:calc(100svh - 64px - 64px);display:flex;flex-direction:column;justify-content:center;padding:8px 0 48px}
@@ -289,7 +286,6 @@ body{overflow-x:clip}
 <div class="wrap">
   <a class="skip" href="#sajtovi">Preskoči na sadržaj</a>
   <header class="top">
-    <a class="top__name" href="#top">Milan i Arči</a>
     <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#sajtovi">Sajtovi</a><a class="k nav-o" href="#mape">Mape</a><a class="k nav-o" href="#stalci">Stalci</a><a class="k" href="#kontakt">Pišite nam</a></nav>
   </header>
 
@@ -517,7 +513,6 @@ body{overflow-x:clip}
         <div class="logo in" id="logo">
       <div class="fallback" aria-hidden="true">Milan i Arči</div>
       <canvas id="metal" role="img" aria-label="Milan i Arči"></canvas>
-      <button class="mpause" id="mpause" type="button" aria-label="Zaustavi animaciju" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
     </div>
     <div class="hero__grid">
       <h1 class="in in2">Sajtovi, mape i recenzije za lokale u Somboru.</h1>
@@ -854,7 +849,7 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
 (function(){
   var cv=document.getElementById('metal'),box=document.getElementById('logo');
   var gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true});
-  if(!gl){document.getElementById('mpause').hidden=true;return}
+  if(!gl){return}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var vs='attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}';
   var fs=['precision highp float;',
@@ -915,7 +910,7 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
   }
   var t=4,last=0,visible=true,running=false;
   function draw(){gl.uniform1f(uT,t);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-  var paused=false;var pb=document.getElementById('mpause');pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused);pb.setAttribute('aria-label',paused?'Pokreni animaciju':'Zaustavi animaciju');pb.innerHTML=paused?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';document.body.classList.toggle('paused',paused);if(!paused)start()});
+  var paused=false;
   function loop(now){if(!visible||paused){running=false;return}
     if(last)t+=Math.min(.05,(now-last)/1000);last=now;draw();requestAnimationFrame(loop)}
   function start(){if(reduce){draw();pb.hidden=true;return}if(!running){running=true;last=0;requestAnimationFrame(loop)}}
