@@ -14,7 +14,7 @@ function tr(s){
   var k=norm(s);if(!k)return s;
   var e=D[k],m,out;
   if(e)out=e[IDX[lang]];
-  else if(m=k.match(/^(\d[\d.]*)( din)?$/)){if(!m[2]&&!/^\d{1,3}(\.\d{3})+$/.test(m[1]))return s;out=(lang==='en'?m[1].replace(/\./g,','):m[1])+(m[2]?(lang==='hu'?' dinár':' RSD'):'')}
+  else if(m=k.match(/^(\d[\d.]*)( din)?$/)){if(!m[2]&&!/^\d{1,3}(\.\d{3})+$/.test(m[1]))return s;out=m[1].replace(/\./g,lang==='en'?',':/^(hu|ru|sk)$/.test(lang)?'\u00a0':'.')+(m[2]?(lang==='hu'?' dinár':' RSD'):'')}
   else if(m=k.match(/^Sajt (.+) na telefonu$/))out=m[1]+': '+['website on a phone','weboldal telefonon','Website auf dem Handy','сайт на телефоне','web na telefóne','site pe telefon'][IDX[lang]];
   else return s;
   return s.match(/^\s*/)[0]+out+s.match(/\s*$/)[0];
