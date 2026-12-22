@@ -38,3 +38,7 @@
 .kurs a{color:inherit}
 @media(prefers-reduced-motion:reduce){.jezik *{transition:none!important}}
 @media print{.jezik{display:none}}
+/* prevodi su često duži od srpskog: duge reči se prelamaju umesto da šire stranu */
+html:not([lang="sr-Latn"]):not([lang="sr"]) :is(h1,h2,h3,h4,p,dt,dd,summary,li){overflow-wrap:anywhere}
+html:not([lang="sr-Latn"]):not([lang="sr"]) :is(h1,h2,h3,h4,dt){hyphens:auto}
+@media (max-width:359px){.jezik.kratko .jezik__b>svg:first-child{display:none}.jezik.kratko .jezik__b{padding:0 8px}}

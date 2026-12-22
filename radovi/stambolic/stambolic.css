@@ -224,3 +224,11 @@ nav#nav{gap:24px}
 .k-links svg{color:var(--brass)}
 .k-sub{font-size:clamp(26px,3vw,36px);text-align:center;margin:clamp(50px,6vw,70px) 0 24px}
 #razvod .k-panel{max-width:1000px;margin:0 auto}
+
+/* izbor jezika u zaglavlju */
+.bar>.jezik{order:2}
+@media (max-width:1140px){.bar>.jezik{margin-left:auto}.bar>.menu{margin-left:0;order:3}}
+@media (max-width:480px){.bar{gap:10px}}
+.bar>.logo{min-width:0}
+nav#nav a{white-space:nowrap}
+@media (min-width:1141px) and (max-width:1380px){.bar{gap:14px}nav#nav{gap:clamp(10px,1.3vw,18px);font-size:14px}nav#nav .call{padding-inline:14px}}

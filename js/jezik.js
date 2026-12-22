@@ -138,7 +138,7 @@ function put(node,name,c,set,f){
   var x=m[name];if(!x||x.r!==c)x=m[name]={o:c};
   x.r=f(x.o);if(x.r!==c)set(x.r);
 }
-function preskoci(el){if(el.closest('script,style,.code,.jezik,[data-ne-prevodi],[data-no-tr]'))return true;var l=el.closest('[lang]');return !!l&&l!==document.documentElement&&!/^sr/.test(l.getAttribute('lang'))}
+function preskoci(el){if(el.closest('script,style,.code,.jezik,[data-pocetno],[data-ne-prevodi],[data-no-tr]'))return true;var l=el.closest('[lang]');return !!l&&l!==document.documentElement&&!/^sr/.test(l.getAttribute('lang'))}
 function text(n){
   var p=n.parentElement;if(!p||!n.nodeValue.trim()&&!src.has(n)||preskoci(p))return;
   if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);
@@ -258,6 +258,8 @@ function primeni(){
   mo.disconnect();walk(document.body);
   var t=document.querySelector('title');if(t&&t.firstChild)put(t.firstChild,'t',t.firstChild.nodeValue,function(v){t.firstChild.nodeValue=v},prikaz);
   var d=document.querySelector('meta[name=description]');if(d)put(d,'content',d.content,function(v){d.content=v},prikaz);
+  /* početno slovo u pojmovniku prati prevedenu reč */
+  [].forEach.call(document.querySelectorAll('[data-pocetno]'),function(el){var x=el.nextSibling;if(x)el.textContent=x.nodeValue.trim().charAt(0).toUpperCase()});
   osvezi.forEach(function(f){f()});beleska();
   mo.observe(document.body,OPT);
   H.classList.remove('jz-ceka');

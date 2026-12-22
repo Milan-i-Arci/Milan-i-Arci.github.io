@@ -15,6 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="joza.css">
+<link rel="stylesheet" href="../../js/meni.css">
+<script src="../../js/jezik-rano.js" data-sajt="joza"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,10 +29,10 @@
       <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M3 44V22a20 20 0 0 1 40 0v22z" fill="none" stroke="#C9973A" stroke-width="1.5"/><text x="23" y="36" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="17" fill="#F5EFE3">JL</text></svg>
       <span><b>Laslo Joža</b><small>Advokat · <span lang="hu">Ügyvéd</span></small></span>
     </a>
+    <div data-jezik data-cirilica class="kratko"></div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Meni" data-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="nav">
       <a href="#kancelarija">Kancelarija</a><a href="#oblasti">Oblasti</a><a href="#jezik">Mađarski jezik</a><a href="#vodic">Vodič</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a>
-      <div class="lsw"><button class="lsw-btn" type="button" aria-expanded="false" aria-label="Jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lsw-cur" data-no-tr>LAT</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="lsw-menu" hidden><a href="#" data-script="lat" aria-current="true">Latinica<small>LAT</small></a><a href="#" data-script="cyr" aria-current="false">Ćirilica<small>ĆIR</small></a><hr><a href="hu/" hreflang="hu" lang="hu" aria-current="false">Magyar<small>HU</small></a><a href="en/" hreflang="en" lang="en" aria-current="false">English<small>EN</small></a></div></div>
       <a class="call" href="tel:+38163506348">063 506 348</a>
     </nav>
   </div>
@@ -150,6 +152,8 @@
 </footer>
 <a class="fab" href="tel:+38163506348"><svg aria-hidden="true"><use href="#tel"/></svg>Pozovite</a>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Attorney","name":"Advokat Laslo Joža","alternateName":"Józsa László ügyvéd","telephone":["+38163506348","+38124571382"],"knowsLanguage":["sr","hu"],"address":{"@type":"PostalAddress","streetAddress":"Cara Lazara 12","addressLocality":"Subotica","postalCode":"24000","addressCountry":"RS"},"geo":{"@type":"GeoCoordinates","latitude":46.103671,"longitude":19.662137},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}]}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
 <script src="joza.js" defer></script>
 </body>
 </html>

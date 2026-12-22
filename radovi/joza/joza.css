@@ -32,7 +32,7 @@ nav#nav a:hover{color:var(--ochre-l)}
 .call:hover{background:var(--ochre-l)}
 .menu{display:none;margin-left:auto;background:none;border:1px solid rgba(232,207,156,.5);color:var(--cream);border-radius:10px;width:44px;height:44px;cursor:pointer}
 .menu svg{margin:auto;width:22px;height:22px}
-@media (max-width:900px){
+@media (max-width:960px){
   .menu{display:grid}
   nav#nav{position:absolute;left:0;right:0;top:100%;background:var(--green);flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 22px;display:none;border-bottom:3px solid var(--ochre)}
   nav#nav.open{display:flex}
@@ -259,3 +259,15 @@ header .lsw-btn{border-color:rgba(232,207,156,.5);color:var(--cream);border-radi
 .contact .k-sms{}
 .btn-l.k-sms svg{width:18px;height:18px}
 .k-tabs [role="tab"]{border-radius:999px}
+
+/* izbor jezika u zaglavlju */
+.bar>.jezik{order:2}
+@media (max-width:960px){.bar>.jezik{margin-left:auto}.bar>.menu{margin-left:0;order:3}}
+@media (max-width:480px){.bar{gap:10px}}
+/* na mađarskom se ne ponavljaju mađarski dodaci uz srpski tekst */
+html[lang="hu"] :is(.kicker,.logo,.card,h1,.lead) [lang="hu"],html[lang="hu"] .pane[lang="hu"]{display:none}
+html[lang="hu"] .about{grid-template-columns:1fr}
+.bar>.logo{min-width:0}
+nav#nav a{white-space:nowrap}
+@media (min-width:961px) and (max-width:1380px){.bar{gap:14px}nav#nav{gap:clamp(10px,1.3vw,18px);font-size:14px}nav#nav .call{padding-inline:14px}}
+html[lang="hu"] #jz-t1,html[lang="hu"] #jz-t0,html[lang="hu"] .pane .flag{display:none}

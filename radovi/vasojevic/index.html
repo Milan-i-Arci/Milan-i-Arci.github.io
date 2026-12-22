@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="vasojevic.css">
+<link rel="stylesheet" href="../../js/meni.css">
+<script src="../../js/jezik-rano.js" data-sajt="vasojevic"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,10 +27,10 @@
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top"><span class="mk" aria-hidden="true">MV</span><span><b>Miljan Vasojević</b><small>Advokat · Kragujevac</small></span></a>
+    <div data-jezik data-cirilica class="kratko"></div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Meni" data-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="nav" aria-label="Glavna navigacija">
       <a href="#saradnja">Saradnja</a><a href="#oblasti">Oblasti</a><a href="#reklamacija">Reklamacija</a><a href="#nezgoda">Nezgoda</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a>
-      <div class="lsw"><button class="lsw-btn" type="button" aria-expanded="false" aria-label="Jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lsw-cur" data-no-tr>LAT</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="lsw-menu" hidden><a href="#" data-script="lat" aria-current="true">Latinica<small>LAT</small></a><a href="#" data-script="cyr" aria-current="false">Ćirilica<small>ĆIR</small></a><hr><a href="en/" hreflang="en" lang="en" aria-current="false">English<small>EN</small></a></div></div>
       <a class="call" href="tel:+38169711768">069 711 768</a>
     </nav>
   </div>
@@ -128,6 +130,8 @@
 <footer><div class="wrap"><span><b>Advokat Miljan Vasojević</b> · Milutina Markovića 1/11, Kragujevac · © <span data-year>2026</span></span><span>Informacije na ovom sajtu su opšteg karaktera i ne predstavljaju pravni savet.</span></div></footer>
 <a class="fab" href="tel:+38169711768"><svg aria-hidden="true"><use href="#tel"/></svg>Pozovite</a>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Attorney","name":"Advokat Miljan Vasojević","telephone":"+38169711768","address":{"@type":"PostalAddress","streetAddress":"Milutina Markovića 1/11","addressLocality":"Kragujevac","postalCode":"34000","addressCountry":"RS"},"geo":{"@type":"GeoCoordinates","latitude":44.0096433,"longitude":20.9155131}}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
 <script src="vasojevic.js" defer></script>
 </body>
 </html>

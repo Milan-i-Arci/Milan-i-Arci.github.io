@@ -16,16 +16,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Figtree:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="bukonja.css">
+<link rel="stylesheet" href="../../js/meni.css">
+<script src="../../js/jezik-rano.js" data-sajt="bukonja"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol></svg>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top"><span class="lf" aria-hidden="true" data-no-tr>vb</span><span><b>Valentina Bukonja</b><small>advokat · Kraljevo</small></span></a>
+    <div data-jezik data-cirilica class="kratko"></div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Meni" data-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="nav" aria-label="Glavna navigacija">
       <a href="#pristup">Pristup</a><a href="#pravna-pomoc">Pravna pomoć</a><a href="#vodici">Vodiči</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a>
-      <div class="lsw"><button class="lsw-btn" type="button" aria-expanded="false" aria-label="Jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lsw-cur" data-no-tr>LAT</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="lsw-menu" hidden><a href="#" data-script="lat" aria-current="true">Latinica<small>LAT</small></a><a href="#" data-script="cyr" aria-current="false">Ćirilica<small>ĆIR</small></a><hr><a href="en/" hreflang="en" lang="en" aria-current="false">English<small>EN</small></a></div></div>
       <a class="call" href="tel:+381621592459">062 159 2459</a>
     </nav>
   </div>
@@ -119,6 +121,8 @@
 <footer><div class="wrap"><span><b>Advokat Valentina Bukonja</b> · Miloša Velikog bb, lokal 33, Kraljevo · © <span data-year>2026</span></span><span>Informacije na ovom sajtu su opšteg karaktera i ne predstavljaju pravni savet.</span></div></footer>
 <a class="fab" href="tel:+381621592459"><svg aria-hidden="true"><use href="#tel"/></svg>Pozovite</a>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Attorney","name":"Advokat Valentina Bukonja","telephone":"+381621592459","address":{"@type":"PostalAddress","streetAddress":"Miloša Velikog bb, lokal 33","addressLocality":"Kraljevo","postalCode":"36000","addressCountry":"RS"},"geo":{"@type":"GeoCoordinates","latitude":43.7217733,"longitude":20.690126},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"15:00"}]}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
 <script src="bukonja.js" defer></script>
 </body>
 </html>

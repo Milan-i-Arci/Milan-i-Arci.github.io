@@ -1,5 +1,5 @@
 (function(){
-  var EN=document.documentElement.lang==='en';
+  var EN=!window.JZ&&document.documentElement.lang==='en';
   var b=document.querySelector('.burger'),m=document.getElementById('menu');
   function close(){m.classList.remove('open');b.setAttribute('aria-expanded','false')}
   if(b&&m){
