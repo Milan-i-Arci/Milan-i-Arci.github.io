@@ -28,6 +28,10 @@ label{font-weight:600;font-size:15px;display:grid;gap:6px}
 .note{font-size:13.5px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+@media (max-width:860px){html header .jezik{margin-left:auto}html header .cartbtn{margin-left:0}}html .prow{flex-wrap:wrap;gap:8px}html .dbtns .btn,html .dfoot .btn{white-space:normal;min-width:0}@media (max-width:374px){html header .logo{font-size:22px}}html .sizes{flex-wrap:wrap}html .sizes button{width:auto;min-width:44px;padding:0 9px}html .total{flex-wrap:wrap;gap:4px 14px}@media (max-width:374px){html .cartbtn{padding:0 11px;font-size:14px;gap:6px}}html[lang^="en"] .hours tr.today td:first-child::after{content:" (today)"}html[lang^="hu"] .hours tr.today td:first-child::after{content:" (ma)"}html[lang^="de"] .hours tr.today td:first-child::after{content:" (heute)"}html[lang^="ru"] .hours tr.today td:first-child::after{content:" (сегодня)"}html[lang^="sk"] .hours tr.today td:first-child::after{content:" (dnes)"}html[lang^="ro"] .hours tr.today td:first-child::after{content:" (azi)"}</style>
+<script src="../../js/jezik-rano.js" data-sajt="hederica"></script>
 </head>
 <body>
 <div style="background:#b83a55;color:#fff;text-align:center;font:600 14px/1.4 Figtree,sans-serif;padding:8px 16px">Predlog sajta za Cvećaru Hederica, nije zvanični sajt. Cene i tekstovi su za prikaz.</div>
@@ -53,7 +57,7 @@ header nav a:hover{color:var(--rose)}
   <nav aria-label="Glavni meni">
    <a href="#ponuda">Ponuda</a><a href="#buket">Složi buket</a><a href="#vencanja">Venčanja</a><a href="#onama">O nama</a><a href="#kontakt">Kontakt</a>
   </nav>
-  <button class="cartbtn" id="openCart" aria-label="Otvori korpu">Korpa <b id="cartCount">0</b></button>
+  <div data-jezik class="kratko"></div><button class="cartbtn" id="openCart" aria-label="Otvori korpu">Korpa <b id="cartCount">0</b></button>
  </div>
 </header>
 
@@ -124,7 +128,7 @@ header nav a:hover{color:var(--rose)}
    <h2>Ponuda za svaku priliku</h2>
    <p>Svaki buket se vezuje na dan porudžbine od cveća koje je tog jutra u radnji. Boje i vrste se mogu blago razlikovati od fotografije.</p>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="Filter po prilici"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter po prilici"></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
   <div class="grid" id="grid"></div>
   <p class="note" style="margin-top:26px">Cene su okvirne i služe za prikaz; tačnu cenu potvrđuje cvećara pri potvrdi porudžbine.</p>
  </div>
@@ -566,5 +570,9 @@ const R=[[5,138],[4,6],[3,3],[2,0],[1,8]];
 document.getElementById('bars').innerHTML=R.map(([s,c])=>`<div><span>${s}★</span><i><b style="width:${c/155*100}%"></b></i><span>${c}</span></div>`).join('');
 }
 </script>
+
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
 </body>
 </html>

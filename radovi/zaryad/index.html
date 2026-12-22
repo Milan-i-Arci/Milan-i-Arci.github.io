@@ -205,6 +205,10 @@ footer a{color:var(--ink);border-bottom:1px solid var(--line)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mega span{animation:none;transform:none;opacity:1}.tape__in{animation:none}}
 </style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html .hdr .jezik{--jz-r:999px;margin-left:auto}html .hdr .btn{margin-left:0}@media (max-width:430px){html .hdr__bar{gap:8px}}@media (max-width:340px){html .hdr .btn{display:none}}html .plans>*{min-width:0}@media (max-width:1060px){html .plan{padding:26px 20px}html .price{font-size:32px}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <header class="hdr">
@@ -213,9 +217,10 @@ footer a{color:var(--ink);border-bottom:1px solid var(--line)}
     <nav class="nav" aria-label="Sekcije">
       <a href="#inside">Šta je unutra</a><a href="#charge">Tvoja energija</a><a href="#path">Put</a><a href="#plans">Paketi</a><a href="#faq">Pitanja</a>
     </nav>
-    <a class="btn btn-v btn-sm" href="#join">Uđi</a>
+    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="#join">Uđi</a>
   </div>
 </header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main id="top">
   <section class="hero">
@@ -246,7 +251,7 @@ footer a{color:var(--ink);border-bottom:1px solid var(--line)}
   <section class="sec" aria-label="Manifest">
     <div class="wrap">
       <p class="label" style="margin-bottom:32px">Manifest</p>
-      <p class="mani" id="mani">Znaš šta treba da radiš. Problem nije u znanju. Problem je što se sam <em class="v" style="font-style:normal">brzo isprazniš</em>. Okupljamo ljude koji pune energijom jedni druge.</p>
+      <p class="mani" id="mani" data-ne-prevodi>Znaš šta treba da radiš. Problem nije u znanju. Problem je što se sam <em class="v" style="font-style:normal">brzo isprazniš</em>. Okupljamo ljude koji pune energijom jedni druge.</p>
     </div>
   </section>
 
@@ -296,7 +301,7 @@ footer a{color:var(--ink);border-bottom:1px solid var(--line)}
   <section class="sec" id="plans" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head"><p class="label">Paketi</p><h2>Izaberi svoju <span class="v">snagu</span></h2></div>
-      <div class="toggle" role="group" aria-label="Period plaćanja"><button type="button" data-p="m" aria-pressed="true">Mesečno</button><button type="button" data-p="y" aria-pressed="false">Godišnje<small>−20%</small></button></div>
+      <div class="toggle" role="group" aria-label="Period plaćanja"><button type="button" data-p="m" aria-pressed="true">Mesečno</button><button type="button" data-p="y" aria-pressed="false">Godišnje<small>−20%</small></button></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
       <div class="plans">
         <div class="plan rv"><h3>Orbita</h3><p class="muted">Da držiš ritam</p><div class="price" data-m="1990">1.990 din<small> / mes.</small></div><ul><li>Zatvoreni čet</li><li>Treker ciljeva</li><li>Snimci prenosa</li></ul><a class="btn btn-o" href="#join" data-plan="Orbita">Izaberi</a></div>
         <div class="plan hot rv"><span class="tag">Najčešći izbor</span><h3>Gravitacija</h3><p class="muted">Da stigneš do rezultata</p><div class="price" data-m="4990">4.990 din<small> / mes.</small></div><ul><li>Sve iz „Orbite“</li><li>Mini-grupa i pozivi svake nedelje</li><li>Izazovi sa nagradama</li><li>Uživo prenosi sa praktičarima</li></ul><a class="btn" href="#join" data-plan="Gravitacija">Izaberi <span class="arrow">→</span></a></div>
@@ -346,9 +351,11 @@ footer a{color:var(--ink);border-bottom:1px solid var(--line)}
 
   /* manifesto words */
   var m=document.getElementById('mani'),words=[];
-  (function split(el){[].slice.call(el.childNodes).forEach(function(n){
-    if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var s=document.createElement('span');s.className='w'+(el!==m?' v':'');s.textContent=t;words.push(s);f.appendChild(s)});n.replaceWith(f)}
-    else split(n)})})(m);
+  /* rečenica se deli na reči posle prevoda, za svaki jezik iznova */
+  var delovi=[].map.call(m.childNodes,function(n){return [n.textContent,n.nodeType===1]});
+  function reci(){m.textContent='';words=[];delovi.forEach(function(d){var t=window.prevedi?prevedi(d[0]):d[0],b=m;if(d[1]){b=document.createElement('em');b.className='v';b.style.fontStyle='normal';m.appendChild(b)}
+    t.split(/(\s+)/).forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){b.appendChild(document.createTextNode(x));return}var s=document.createElement('span');s.className='w'+(d[1]?' v':'');s.textContent=x;words.push(s);b.appendChild(s)})})}
+  reci();document.addEventListener('jezik',function(){reci();mani()});
   function mani(){var r=m.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);p=Math.max(0,Math.min(1,p));var k=Math.round(p*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<k)})}
   sc();
   /* fit the big word to the row width */
@@ -404,5 +411,9 @@ footer a{color:var(--ink);border-bottom:1px solid var(--line)}
 </style>
 <script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
 
-<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
 </html>

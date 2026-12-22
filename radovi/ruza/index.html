@@ -25,6 +25,10 @@ a{color:inherit}img{max-width:100%;display:block}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html[lang^="en"] tr.today td:first-child::after{content:" · today"}html[lang^="hu"] tr.today td:first-child::after{content:" · ma"}html[lang^="de"] tr.today td:first-child::after{content:" · heute"}html[lang^="ru"] tr.today td:first-child::after{content:" · сегодня"}html[lang^="sk"] tr.today td:first-child::after{content:" · dnes"}html[lang^="ro"] tr.today td:first-child::after{content:" · azi"}</style>
+<script src="../../js/jezik-rano.js" data-sajt="ruza"></script>
 </head>
 <body>
 <div style="background:#f2b705;color:#1d3b2a;text-align:center;font:600 14px/1.4 Figtree,sans-serif;padding:8px 16px">Predlog sajta za Bio šop „Ruža“, nije zvanični sajt. Cene i tekstovi su za prikaz.</div>
@@ -54,7 +58,7 @@ nav{display:flex;gap:4px}nav a{text-decoration:none;font-weight:600;padding:10px
   <span><b>Ruža</b><small>bio šop · Sombor</small></span>
  </a>
  <nav id="nav"><a href="#ponuda">Ponuda</a><a href="#na-meru">Na meru</a><a href="#o-nama">O nama</a><a href="#utisci">Utisci</a><a href="#saveti">Saveti</a><a href="#kontakt">Kontakt</a></nav>
- <a class="btn p" href="tel:+38125440011">Pozovite</a>
+ <div data-jezik class="kratko"></div><a class="btn p" href="tel:+38125440011">Pozovite</a>
  <button id="mb" aria-label="Meni" aria-expanded="false" aria-controls="nav">☰</button>
 </div></header>
 
@@ -170,7 +174,7 @@ textarea{min-height:96px;resize:vertical}
   <label for="proizvod">Koji proizvod tražite?<textarea id="proizvod" placeholder="Naziv, proizvođač, pakovanje…"></textarea></label>
   <label for="kol">Okvirna količina<select id="kol"><option>Jedno pakovanje</option><option>Nekoliko pakovanja</option><option>Redovno, svakog meseca</option></select></label>
   <div class="fb"><button class="btn p" type="submit">Sastavi poruku</button><span class="small">Ništa se ne šalje automatski.</span></div>
-  <div id="out" aria-live="polite"></div>
+  <div id="out" data-ne-prevodi aria-live="polite"></div>
   <div class="fb" id="outb" hidden><button class="btn o" type="button" id="copy">Kopiraj poruku</button><a class="btn o" href="tel:+38125440011">Pozovi 025 440 011</a></div>
  </form>
 </div></section>
@@ -336,5 +340,8 @@ document.getElementById('copy').addEventListener('click',async e=>{try{await nav
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
+
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
 </body>
 </html>

@@ -51,8 +51,11 @@ function cir(s){return s.split(KEEP).map(function(p,i){return i%2?p:p.replace(/L
 
 /* ---------- rečnik ---------- */
 var SAB=[];
-Object.keys(P).forEach(function(k){if(k.indexOf('*')>=0)SAB.push([new RegExp('^'+k.replace(/[.+?^${}()|[\]\\\/]/g,'\\$&').replace(/\*/g,'(.+?)')+'$'),P[k]])});
+Object.keys(P).forEach(function(k){if(k.indexOf('*')>=0){var z=k.match(/[#*]/g);
+  SAB.push([new RegExp('^'+k.replace(/[.+?^${}()|[\]\\\/]/g,'\\$&').replace(/[#*]/g,function(c){return c==='#'?'(\\d+(?:[.,:]\\d+)*)':'(.+?)'})+'$'),P[k],z])}});
 function nadji(k){return ima_(P,k)?P[k]:ima_(ZAJ,k)?ZAJ[k]:null}
+/* deo teksta: prevod ili sam taj deo */
+function pod(x,d){var r=rec(norm(x),d);if(r===null&&window.JZ_FALI)window.JZ_FALI('~ '+x);return r===null?x:r}
 /* vraća prevod ili null ako tekst nije poznat */
 function rec(k,dub){
   var i=RED.indexOf(lang),e=nadji(k),m,out;
@@ -61,11 +64,12 @@ function rec(k,dub){
   if(/^[\d.,\s–+-]+(din|RSD|€|EUR)\.?$/.test(k))return k;
   if(/\d/.test(k)){var br=[],h=k.replace(/\d+(?:[.,:]\d+)*/g,function(x){br.push(x);return '#'});
     if(e=nadji(h)){var n=0;return e[i].replace(/#(\d)?/g,function(_,d){return br[d?d-1:n++]})}}
-  for(var j=0;j<SAB.length;j++)if(m=k.match(SAB[j][0])){var c=0;
-    return SAB[j][1][i].replace(/\*(\d)?/g,function(_,d){var x=m[d?+d:++c];return rec(norm(x),1)||x})}
+  for(var j=0;j<SAB.length;j++)if(m=k.match(SAB[j][0])){var b2=[],z2=[],c=0,q=0;
+    SAB[j][2].forEach(function(v,n){(v==='#'?b2:z2).push(m[n+1])});
+    return SAB[j][1][i].replace(/#|\*(\d)?/g,function(t,d){if(t==='#')return b2[q++];var x=z2[d?d-1:c++];return pod(x,1)})}
   if(dub>3)return null;
-  var RAZ=[' · ',' | ',' — ',': ',', '];
-  for(j=0;j<RAZ.length;j++)if(k.indexOf(RAZ[j])>0){var ok=0,d=k.split(RAZ[j]).map(function(x){var r=rec(norm(x),(dub||0)+1);if(r!==null&&r!==x)ok++;return r===null?x:r});if(ok)return d.join(RAZ[j])}
+  var RAZ=[' · ',' | ',' — ',' – ',': ',', '];
+  for(j=0;j<RAZ.length;j++)if(k.indexOf(RAZ[j])>0){var ok=0,ne=[],d=k.split(RAZ[j]).map(function(x){var r=rec(norm(x),(dub||0)+1);if(r!==null&&r!==x)ok++;if(r===null)ne.push(x);return r===null?x:r});if(ok){if(window.JZ_FALI)ne.forEach(function(x){window.JZ_FALI('~ '+x)});return d.join(RAZ[j])}}
   return null;
 }
 function tr(s){
