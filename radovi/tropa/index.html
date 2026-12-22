@@ -318,7 +318,7 @@ footer a{color:#FFB98A}
   renderRoute();
 
   /* booking */
-  var STAY=[['tent','Standard','šatori i planinarski domovi',0],['glamp','Komfor','glampinzi sa tušem',9000]];
+  var STAY=[['tent','Standard','šatori i planinarski domovi',0],['glamp','Komfor','glampinzi sa tušem',90]];
   var st={tour:'valley',date:0,stay:'tent',people:2};
   function dates(t){var out=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));for(var i=0;i<5;i++){var s=new Date(d);s.setDate(s.getDate()+i*14);var e=new Date(s);e.setDate(e.getDate()+t.days-1);out.push([s,e,[3,8,0,5,10][(i+t.days)%5]])}return out}
   var M=['jan','feb','mar','apr','maj','jun','jul','avg','sep','okt','nov','dec'];

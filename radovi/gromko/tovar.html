@@ -78,6 +78,7 @@
 (function(){
   var p=G.find(new URLSearchParams(location.search).get('id'))||G.P[0];
   var SIZES=p.cat==='acc'?['ONE SIZE']:['XS','S','M','L','XL','XXL'];
+  document.getElementById('helper').hidden=SIZES.length===1;
   var st={ci:0,size:SIZES.length===1?SIZES[0]:null};
   document.title=p.name+' — GLASNO';
   document.getElementById('name').textContent=p.name;

@@ -28,6 +28,10 @@
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 
+@font-face{font-family:Unbounded;font-weight:500;font-display:swap;src:url(../fonts/unbounded-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(../fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{--bg:#ECEBE7;--paper:#F6F5F2;--ink:#141414;--muted:#45433E;--line:#D3D1CB;--wrap:1180px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -197,7 +201,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <header class="top">
     <a class="top__name" href="../">Milan i Arči</a>
     <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#radovi">Radovi</a><a class="k nav-o" href="#sta">Šta dobijate</a><a class="k" href="#kontakt">Pišite nam</a>
-      <label class="jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="jezikKod" aria-hidden="true">SR</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><select id="jezik" aria-label="Izaberite jezik" autocomplete="off"><option value="sr" lang="sr-Latn">Srpski</option><option value="en" lang="en">English</option><option value="hu" lang="hu">Magyar</option><option value="de" lang="de">Deutsch</option></select></label></nav>
+      <div class="jezik" id="jezik"><button type="button" class="jezik__b" aria-haspopup="listbox" aria-expanded="false" aria-label="Izaberite jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 2.6 3.2 15.4 0 18M12 3c-3.2 2.6-3.2 15.4 0 18"/></svg><span class="jezik__n">Srpski</span><span class="jezik__k">SR</span><svg class="jezik__s" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></div></nav>
   </header>
 
   <section class="hero" id="top">
@@ -484,7 +488,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <h3>Pronađu vas na Guglu</h3><p>Ljudi ne pamte broj, već kucaju „advokat“, ime grada i oblast koja im treba. Sajt vas stavlja u te rezultate, sa adresom i oblastima rada.</p></div>
       <div class="card">
         <div class="ui" aria-hidden="true"><div class="ui-list"><span class="ui-open">Otvoreno sada · do 16h</span><span class="ui-row"><i>Ponedeljak – petak</i><b>08–16</b></span><span class="ui-btns ui-btns--s"><span>Zakažite sastanak</span></span></div></div>
-        <h3>Lakše do sastanka</h3><p>Radno vreme po danima, oznaka „otvoreno sada“ i poziv jednim dodirom. Klijent zove kad ste tu, a po želji dodajemo i onlajn zakazivanje.</p></div>
+        <h3>Lakše do sastanka</h3><p>Radno vreme po danima, oznaka „otvoreno sada“ i poziv jednim dodirom. Klijent zove kad ste tu, a po želji dodajemo i kontakt formular.</p></div>
       <div class="card">
         <div class="ui" aria-hidden="true"><div class="ui-phone"><span class="ui-bar"></span><span class="ui-l w8"></span><span class="ui-l w5"></span><span class="ui-btn">Oblasti rada</span></div></div>
         <h3>Ozbiljan prvi utisak</h3><p>Miran dizajn i jasan tekst: ko ste, čime se bavite i gde ste. Pre nego što uđe u kancelariju, klijent već zna da je na pravom mestu.</p></div>

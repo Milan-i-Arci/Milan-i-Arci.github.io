@@ -1,7 +1,11 @@
 /* Izbor jezika. Srpski tekst stoji na strani, a prevodi u js/prevodi.js.
-   Link sa jezikom: ?lang=en, ?lang=hu, ?lang=de. Izbor se pamti u pregledaču. */
+   Link sa jezikom: ?lang=en (hu, de, ru, sk, ro). Izbor se pamti u pregledaču. */
 (function(){
-var D=window.PREVODI||{},IDX={en:0,hu:1,de:2},HTML={sr:'sr-Latn',en:'en',hu:'hu',de:'de'},
+/* oznaka, naziv, lang atribut; redosled posle srpskog = redosled prevoda u js/prevodi.js */
+var JEZICI=[['sr','Srpski','sr-Latn'],['en','English','en'],['hu','Magyar','hu'],['de','Deutsch','de'],['ru','Русский','ru'],['sk','Slovenčina','sk'],['ro','Română','ro']];
+var D=window.PREVODI||{},IDX={},HTML={},NAZIV={};
+JEZICI.forEach(function(j,i){IDX[j[0]]=i-1;NAZIV[j[0]]=j[1];HTML[j[0]]=j[2]});
+var
 ATTR=['alt','aria-label','title','placeholder'],SEL='[alt],[aria-label],[title],[placeholder]',lang='sr';
 var src=new WeakMap(); /* čvor -> {ime: {o: srpski, r: ispisano}} */
 function norm(s){return s.trim().replace(/\s+/g,' ')}
@@ -11,7 +15,7 @@ function tr(s){
   var e=D[k],m,out;
   if(e)out=e[IDX[lang]];
   else if(m=k.match(/^(\d[\d.]*)( din)?$/)){if(!m[2]&&!/^\d{1,3}(\.\d{3})+$/.test(m[1]))return s;out=(lang==='en'?m[1].replace(/\./g,','):m[1])+(m[2]?' RSD':'')}
-  else if(m=k.match(/^Sajt (.+) na telefonu$/))out={en:m[1]+': website on a phone',hu:m[1]+': weboldal telefonon',de:m[1]+': Website auf dem Handy'}[lang];
+  else if(m=k.match(/^Sajt (.+) na telefonu$/))out=m[1]+': '+['website on a phone','weboldal telefonon','Website auf dem Handy','сайт на телефоне','web na telefóne','site pe telefon'][IDX[lang]];
   else return s;
   return s.match(/^\s*/)[0]+out+s.match(/\s*$/)[0];
 }
@@ -21,7 +25,7 @@ function put(node,name,cur,set,f){
   x.r=(f||tr)(x.o);if(x.r!==cur)set(x.r);
 }
 function text(n){
-  var p=n.parentElement;if(!p||p.closest('script,style,.code,.jezik'))return;
+  var p=n.parentElement;if(!p||p.closest('script,style,.code,.jezik__b,.jezik__m'))return;
   put(n,'t',n.nodeValue,function(v){n.nodeValue=v});
 }
 function attr(el,a){if(el.hasAttribute(a))put(el,a,el.getAttribute(a),function(v){el.setAttribute(a,v)})}
@@ -38,13 +42,35 @@ var mo=new MutationObserver(function(l){if(lang==='sr')return;l.forEach(function
   if(m.type==='characterData')text(m.target);
   else if(m.type==='attributes')attr(m.target,m.attributeName);
   else [].forEach.call(m.addedNodes,walk)})});
-var pick=document.getElementById('jezik'),code=document.getElementById('jezikKod');
+/* padajući meni */
+var box=document.getElementById('jezik'),btn=box&&box.querySelector('button'),list,opts=[];
+if(box){
+  list=document.createElement('ul');list.className='jezik__m';list.id='jezikMeni';list.setAttribute('role','listbox');list.setAttribute('aria-label','Izaberite jezik');list.tabIndex=-1;list.hidden=true;
+  JEZICI.forEach(function(j){var li=document.createElement('li');li.id='jezik-'+j[0];li.setAttribute('role','option');li.setAttribute('data-l',j[0]);li.lang=j[2];
+    li.innerHTML='<span>'+j[1]+'</span><small aria-hidden="true">'+j[0].toUpperCase()+'</small><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';list.appendChild(li);opts.push(li)});
+  box.appendChild(list);btn.setAttribute('aria-controls','jezikMeni');
+  var cur=0,t;
+  var mark=function(i){cur=(i+opts.length)%opts.length;opts.forEach(function(o,k){o.classList.toggle('on',k===cur)});list.setAttribute('aria-activedescendant',opts[cur].id)};
+  var open=function(){clearTimeout(t);list.hidden=false;list.offsetWidth;box.classList.add('open');btn.setAttribute('aria-expanded','true');mark(IDX[lang]+1);list.focus({preventScroll:true})};
+  var close=function(back){if(!box.classList.contains('open'))return;box.classList.remove('open');btn.setAttribute('aria-expanded','false');t=setTimeout(function(){list.hidden=true},160);if(back)btn.focus({preventScroll:true})};
+  var choose=function(i){apply(JEZICI[i][0],true);close(true)};
+  btn.addEventListener('click',function(){box.classList.contains('open')?close(true):open()});
+  btn.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}});
+  list.addEventListener('keydown',function(e){var k=e.key;
+    if(k==='ArrowDown')mark(cur+1);else if(k==='ArrowUp')mark(cur-1);else if(k==='Home')mark(0);else if(k==='End')mark(opts.length-1);
+    else if(k==='Enter'||k===' ')choose(cur);else if(k==='Escape')close(true);else if(k==='Tab'){close(true);return}
+    else{if(k.length===1)for(var n=1;n<=opts.length;n++){var i=(cur+n)%opts.length;if(JEZICI[i][1].toLowerCase().indexOf(k.toLowerCase())===0){mark(i);break}}return}
+    e.preventDefault()});
+  opts.forEach(function(o,i){o.addEventListener('mousemove',function(){if(cur!==i)mark(i)});o.addEventListener('click',function(){choose(i)})});
+  document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))close()});
+  box.addEventListener('focusout',function(e){if(e.relatedTarget&&!box.contains(e.relatedTarget))close()});
+}
 function apply(l,save){
   lang=l;document.documentElement.lang=HTML[l];
   walk(document.body);
   var t=document.querySelector('title');if(t&&t.firstChild)put(t.firstChild,'t',t.firstChild.nodeValue,function(v){t.firstChild.nodeValue=v});
   var d=document.querySelector('meta[name=description]');if(d)put(d,'content',d.content,function(v){d.content=v});
-  if(pick)pick.value=l;if(code)code.textContent=l.toUpperCase();
+  if(box){box.querySelector('.jezik__n').textContent=NAZIV[l];box.querySelector('.jezik__k').textContent=l.toUpperCase();opts.forEach(function(o){o.setAttribute('aria-selected',String(o.getAttribute('data-l')===l))})}
   if(!save)return;
   try{localStorage.setItem('jezik',l)}catch(e){}
   try{var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(null,'',u)}}catch(e){}
@@ -53,7 +79,6 @@ window.prevedi=tr;
 var q=(location.search.match(/[?&]lang=(\w\w)/)||[])[1],s=null;try{s=localStorage.getItem('jezik')}catch(e){}
 var start=HTML[q]?q:HTML[s]?s:'sr';
 if(HTML[q])try{localStorage.setItem('jezik',q)}catch(e){}
-if(pick)pick.addEventListener('change',function(){apply(pick.value,true)});
 mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 apply(start);
 })();
