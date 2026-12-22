@@ -106,3 +106,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
   .intro{padding-block:18pt}
   .card{border:1px solid #999}
 }
+
+/* izbor jezika u zaglavlju */
+@media (max-width:760px){.top>.jezik{margin-left:auto}}
+.top>.jezik{--jz-f:var(--f-s);font-family:var(--f-s)}

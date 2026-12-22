@@ -204,3 +204,7 @@ footer li{margin-bottom:8px}
 
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* izbor jezika u zaglavlju */
+.nav>.jezik{order:2}
+@media (max-width:900px){.nav{gap:10px}.nav>.jezik{margin-left:auto}.nav>.burger{margin-left:0;order:3}}

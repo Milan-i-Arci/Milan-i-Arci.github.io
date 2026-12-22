@@ -257,3 +257,11 @@ nav#nav{gap:22px}
 .k-sub{font-size:clamp(30px,3.4vw,42px);margin:clamp(50px,6vw,70px) 0 22px}
 .k-faq summary{font-size:17px}
 html[lang="sr-Cyrl"] .hero h1{font-size:clamp(54px,12vw,180px)}
+
+/* izbor jezika u zaglavlju */
+.bar>.jezik{order:2}
+@media (max-width:1120px){.bar>.jezik{margin-left:auto}.bar>.menu{margin-left:0;order:3}}
+@media (max-width:480px){.bar{gap:10px}}
+.bar>.logo{min-width:0}
+nav#nav a{white-space:nowrap}
+@media (min-width:1121px) and (max-width:1380px){.bar{gap:14px}nav#nav{gap:clamp(10px,1.3vw,18px);font-size:14px}nav#nav .call{padding-inline:14px}}

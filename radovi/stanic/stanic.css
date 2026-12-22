@@ -244,3 +244,10 @@ nav#nav .lsw-menu a{padding:10px 12px;border-left:0}
 nav#nav .call{padding:13px 18px;align-self:center}
 html[lang="sr-Cyrl"] h1,html[lang="sr-Cyrl"] h2,html[lang="sr-Cyrl"] h3,html[lang="sr-Cyrl"] .big,html[lang="sr-Cyrl"] .tel{letter-spacing:0}html[lang="sr-Cyrl"] .hero h1{font-size:clamp(56px,12.5vw,200px)}
 .hero h1{font-size:clamp(46px,15vw,230px)}html[lang="sr-Cyrl"] .hero h1{font-size:clamp(40px,12.5vw,200px)}
+
+/* izbor jezika u zaglavlju */
+.bar>.jezik{order:2}
+@media (max-width:1000px){.bar>.jezik{margin-left:auto}.bar>.menu{margin-left:0;order:3}}
+@media (max-width:480px){.bar{gap:10px}}
+.bar>.logo{min-width:0}
+nav#nav a{white-space:nowrap}

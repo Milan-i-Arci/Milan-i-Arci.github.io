@@ -1,5 +1,5 @@
 (function(){
-  var D=document,H=D.documentElement,L=(H.lang||'sr').slice(0,2);
+  var D=document,H=D.documentElement,L=window.JZ?'sr':(H.lang||'sr').slice(0,2);
   /* ---------- radno vreme ---------- */
   var T={
     sr:{open:'Kancelarija je sada otvorena, do ',closedAt:'Kancelarija je sada zatvorena, otvara se u ',closedDay:'Kancelarija je sada zatvorena, otvara se ',tom:'sutra',at:' u ',days:['u nedelju','u ponedeljak','u utorak','u sredu','u četvrtak','u petak','u subotu']},
@@ -32,54 +32,7 @@
     n.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',closeMenu)});
   }
 
-  /* ---------- izbor jezika ---------- */
-  D.querySelectorAll('.lsw').forEach(function(w){
-    var btn=w.querySelector('.lsw-btn'),menu=w.querySelector('.lsw-menu');
-    btn.addEventListener('click',function(e){e.stopPropagation();var ex=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!ex));menu.hidden=ex});
-    D.addEventListener('click',function(e){if(!w.contains(e.target)){btn.setAttribute('aria-expanded','false');menu.hidden=true}});
-  });
-  D.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();D.querySelectorAll('.lsw-btn').forEach(function(x){x.setAttribute('aria-expanded','false');x.nextElementSibling.hidden=true})}});
-
-  /* ---------- latinica / ćirilica ---------- */
-  var DI={'Lj':'Љ','LJ':'Љ','lj':'љ','Nj':'Њ','NJ':'Њ','nj':'њ','Dž':'Џ','DŽ':'Џ','dž':'џ'};
-  var MO={a:'а',b:'б',v:'в',g:'г',d:'д','đ':'ђ',e:'е','ž':'ж',z:'з',i:'и',j:'ј',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',r:'р',s:'с',t:'т','ć':'ћ',u:'у',f:'ф',h:'х',c:'ц','č':'ч','š':'ш'};
-  var KEEP=/(Google|SMS|e-mail|vCard|PDF|eUprava|e-Katastar|www\.[^\s]+|[a-z0-9.-]+\.(?:rs|gov\.rs|org|com))/g;
-  function tr(s){
-    return s.split(KEEP).map(function(part,i){
-      if(i%2)return part;
-      return part.replace(/Lj|LJ|lj|Nj|NJ|nj|Dž|DŽ|dž|[a-zčćžšđ]/gi,function(c){
-        if(DI[c])return DI[c];var lo=c.toLowerCase(),cy=MO[lo];if(!cy)return c;return c===lo?cy:cy.toUpperCase();
-      });
-    }).join('');
-  }
-  var orig=new Map();
-  function skip(el){
-    for(var x=el;x&&x!==D.body;x=x.parentElement){
-      if(x.hasAttribute&&(x.hasAttribute('data-no-tr')))return true;
-      var lg=x.getAttribute&&x.getAttribute('lang');
-      if(lg&&lg.indexOf('sr')!==0)return true;
-      if(/^(SCRIPT|STYLE|SVG|CODE)$/i.test(x.tagName))return true;
-    }
-    return false;
-  }
-  function setScript(cyr){
-    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,null);
-    var list=[];while(w.nextNode())list.push(w.currentNode);
-    list.forEach(function(tn){
-      if(!tn.nodeValue.trim())return;
-      if(cyr){if(skip(tn.parentElement))return;if(!orig.has(tn))orig.set(tn,tn.nodeValue);tn.nodeValue=tr(orig.get(tn))}
-      else if(orig.has(tn)){tn.nodeValue=orig.get(tn)}
-    });
-    H.lang=cyr?'sr-Cyrl':'sr-Latn';
-    D.querySelectorAll('[data-script]').forEach(function(a){a.setAttribute('aria-current',String((a.getAttribute('data-script')==='cyr')===cyr))});
-    D.querySelectorAll('.lsw-cur').forEach(function(c){c.textContent=cyr?'ЋИР':'LAT'});
-    try{localStorage.setItem('pismo',cyr?'cyr':'lat')}catch(e){}
-  }
-  if(L==='sr'){
-    D.querySelectorAll('[data-script]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setScript(a.getAttribute('data-script')==='cyr');var bt=a.closest('.lsw').querySelector('.lsw-btn');bt.setAttribute('aria-expanded','false');a.closest('.lsw-menu').hidden=true})});
-    var saved=null;try{saved=localStorage.getItem('pismo')}catch(e){}
-    if(saved==='cyr'||location.hash==='#cyr')setScript(true);
-  }
+  D.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
 
   /* ---------- harmonike: jedna otvorena u grupi ---------- */
   D.querySelectorAll('[data-acc-group]').forEach(function(g){
