@@ -30,14 +30,14 @@ window.PREVODI={
 "sajtova za probu":["demo websites","demóoldal","Demo-Websites"],
 "paketa":["packages","csomag","Pakete"],
 "oblasti":["industries","szakterület","Branchen"],
-"Tri paketa, od 15.000 din":["Three packages, from 15,000 RSD","Három csomag, 15.000 RSD-től","Drei Pakete, ab 15.000 RSD"],
+"Tri paketa, od 20.000 din":["Three packages, from 20,000 RSD","Három csomag, 20.000 RSD-től","Drei Pakete, ab 20.000 RSD"],
 "Promocija na mapama":["Promotion on maps","Térképes megjelenés","Präsenz auf Karten"],
 "Google i Apple mape":["Google and Apple Maps","Google- és Apple-térkép","Google Maps und Apple Karten"],
 "Naručite stalak":["Order a stand","Állvány rendelése","Aufsteller bestellen"],
 "NFC stalak za recenzije":["NFC stand for reviews","NFC-állvány értékelésekhez","NFC-Aufsteller für Bewertungen"],
 
 /* radovi */
-"Šesnaest sajtova iz osam oblasti":["Sixteen websites across eight industries","Tizenhat weboldal nyolc szakterületről","Sechzehn Websites aus acht Branchen"],
+"Sedamnaest sajtova iz osam oblasti":["Seventeen websites across eight industries","Tizenhét weboldal nyolc szakterületről","Siebzehn Websites aus acht Branchen"],
 "Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Najbolje se vidi na telefonu.":["Each one works like the real thing: browse the menu, book an appointment, fill the basket. Best viewed on a phone. Most demos are in Serbian.","Mindegyik úgy működik, mint az igazi: lapozza az étlapot, foglaljon időpontot, töltse meg a kosarat. Telefonon mutat a legjobban. A legtöbb demó szerb nyelvű.","Jede funktioniert wie eine echte: Speisekarte durchblättern, Termin buchen, Warenkorb füllen. Am besten auf dem Handy ansehen. Die meisten Demos sind auf Serbisch."],
 "Sve":["All","Összes","Alle"],
 "Kafići i restorani":["Cafés and restaurants","Kávézók és éttermek","Cafés und Restaurants"],
@@ -84,8 +84,8 @@ window.PREVODI={
 "Advokat":["Lawyer","Ügyvéd","Anwalt"],
 "Tri jezika":["Three languages","Három nyelv","Drei Sprachen"],
 "Advokat u Subotici: sajt na srpskom, mađarskom i engleskom, poziv i SMS jednim dodirom.":["A lawyer in Subotica: a website in Serbian, Hungarian and English, with one-tap call and SMS.","Ügyvéd Szabadkán: weboldal szerb, magyar és angol nyelven, hívás és SMS egyetlen érintéssel.","Anwalt in Subotica: Website auf Serbisch, Ungarisch und Englisch, Anruf und SMS mit einem Fingertipp."],
-"Svi radovi su demo sajtovi":["All of these are demo websites","Minden munka demóoldal","Alle Arbeiten sind Demo-Websites"],
-"za izmišljene firme, da se vidi šta sve sajt može. Nazivi, imena, adrese i brojevi telefona su izmišljeni; svaka sličnost sa stvarnim firmama i osobama je slučajna.":["for made-up businesses, to show what a website can do. Business names, personal names, addresses and phone numbers are fictional; any resemblance to real companies or people is coincidental.","kitalált cégek számára, hogy látszódjon, mire képes egy weboldal. A cégnevek, személynevek, címek és telefonszámok kitaláltak; a valós cégekkel és személyekkel való bármilyen hasonlóság a véletlen műve.","für erfundene Firmen, um zu zeigen, was eine Website alles kann. Firmennamen, Personen, Adressen und Telefonnummern sind erfunden; jede Ähnlichkeit mit echten Firmen und Personen ist zufällig."],
+"Sajtovi sa oznakom Demo":["Websites marked Demo","A Demó jelölésű oldalak","Websites mit der Kennzeichnung Demo"],
+"su za izmišljene firme, da se vidi šta sve sajt može. Nazivi, imena, adrese i brojevi telefona su izmišljeni; svaka sličnost sa stvarnim firmama i osobama je slučajna. Sajtove za advokate sami smo napravili kao predlog za postojeće kancelarije.":["are for made-up businesses, to show what a website can do. Their business names, personal names, addresses and phone numbers are fictional; any resemblance to real companies or people is coincidental. We made the lawyer websites ourselves as proposals for existing offices.","kitalált cégeknek készültek, hogy látszódjon, mire képes egy weboldal. A cégnevek, személynevek, címek és telefonszámok kitaláltak; a valós cégekkel és személyekkel való bármilyen hasonlóság a véletlen műve. Az ügyvédi oldalakat saját kezdeményezésre, javaslatként készítettük létező irodáknak.","sind für erfundene Firmen, um zu zeigen, was eine Website alles kann. Firmennamen, Personen, Adressen und Telefonnummern sind erfunden; jede Ähnlichkeit mit echten Firmen und Personen ist zufällig. Die Websites für Anwälte haben wir von uns aus als Vorschlag für bestehende Kanzleien erstellt."],
 
 /* paketi */
 "Paketi i cene":["Packages and prices","Csomagok és árak","Pakete und Preise"],
@@ -245,8 +245,8 @@ window.PREVODI={
 "Broj stalaka mora biti od 1 do 50.":["The number of stands must be between 1 and 50.","Az állványok száma 1 és 50 között lehet.","Die Anzahl muss zwischen 1 und 50 liegen."],
 
 /* gotove WhatsApp poruke */
-"Zdravo! Zanima me paket Osnovni (15.000 din) za sajt.":["Hello! I'm interested in the Basic website package (15,000 RSD).","Üdvözlöm! Az Alap weboldalcsomag érdekel (15.000 RSD).","Hallo! Ich interessiere mich für das Website-Paket Basis (15.000 RSD)."],
-"Zdravo! Zanima me paket Pro (27.000 din) za sajt.":["Hello! I'm interested in the Pro website package (27,000 RSD).","Üdvözlöm! A Pro weboldalcsomag érdekel (27.000 RSD).","Hallo! Ich interessiere mich für das Website-Paket Pro (27.000 RSD)."],
+"Zdravo! Zanima me paket Osnovni (20.000 din) za sajt.":["Hello! I'm interested in the Basic website package (20,000 RSD).","Üdvözlöm! Az Alap weboldalcsomag érdekel (20.000 RSD).","Hallo! Ich interessiere mich für das Website-Paket Basis (20.000 RSD)."],
+"Zdravo! Zanima me paket Pro (30.000 din) za sajt.":["Hello! I'm interested in the Pro website package (30,000 RSD).","Üdvözlöm! A Pro weboldalcsomag érdekel (30.000 RSD).","Hallo! Ich interessiere mich für das Website-Paket Pro (30.000 RSD)."],
 "Zdravo! Zanima me paket Maks (45.000 din) za sajt.":["Hello! I'm interested in the Max website package (45,000 RSD).","Üdvözlöm! A Max weboldalcsomag érdekel (45.000 RSD).","Hallo! Ich interessiere mich für das Website-Paket Max (45.000 RSD)."],
 "Zdravo! Zanima me Osnovna kartica na Google i Apple mapama (6.000 din).":["Hello! I'm interested in the Basic listing on Google and Apple Maps (6,000 RSD).","Üdvözlöm! Az Alap adatlapcsomag érdekel a Google- és Apple-térképen (6.000 RSD).","Hallo! Ich interessiere mich für den Basis-Eintrag in Google Maps und Apple Karten (6.000 RSD)."],
 "Zdravo! Zanima me Puna kartica na Google i Apple mapama (10.000 din).":["Hello! I'm interested in the Full listing on Google and Apple Maps (10,000 RSD).","Üdvözlöm! A Teljes adatlapcsomag érdekel a Google- és Apple-térképen (10.000 RSD).","Hallo! Ich interessiere mich für den Komplett-Eintrag in Google Maps und Apple Karten (10.000 RSD)."],
