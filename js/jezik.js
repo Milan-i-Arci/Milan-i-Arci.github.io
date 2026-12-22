@@ -267,6 +267,7 @@ function primeni(){
   osvezi.forEach(function(f){f()});beleska();
   mo.observe(document.body,OPT);
   H.classList.remove('jz-ceka');
+  if(JZ.slicica)[].forEach.call(document.querySelectorAll('.phone>img'),function(m){JZ.slicica(m,lang)});
   try{document.dispatchEvent(new CustomEvent('jezik',{detail:{jezik:lang,valuta:val}}))}catch(e){}
 }
 window.prevedi=function(s){return cur(tr(s),true)};
