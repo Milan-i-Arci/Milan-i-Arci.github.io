@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Milan i Arči — sajtovi za lokale u Somboru</title>
-<meta name="description" content="Pravimo sajtove za kafiće, restorane, salone, radnje i advokate u Somboru, sređujemo kartice na Google i Apple mapama i pravimo NFC stalke za recenzije.">
-<meta property="og:title" content="Milan i Arči — sajtovi za lokale u Somboru">
+<title>Milan i Arči — sajtovi za lokale</title>
+<meta name="description" content="Pravimo sajtove za kafiće, restorane, salone, radnje i advokate, sređujemo kartice na Google i Apple mapama i pravimo NFC stalke za recenzije.">
+<meta property="og:title" content="Milan i Arči — sajtovi za lokale">
 <meta property="og:description" content="Šesnaest sajtova za probu iz osam oblasti: kafići i restorani, saloni, radnje, cvećare, optike, majstori i advokati. Sajt koji se otvara na telefonu i vodi ljude do vas.">
 <meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#ECEBE7">
@@ -281,12 +281,14 @@ body{overflow-x:clip}
 .ord__err{color:#B3261E;font-size:14px;min-height:1em;margin:0}
 .ord .btn{justify-content:center}
 </style>
+<link rel="stylesheet" href="js/jezik.css">
 </head>
 <body>
 <div class="wrap">
   <a class="skip" href="#sajtovi">Preskoči na sadržaj</a>
   <header class="top">
-    <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#sajtovi">Sajtovi</a><a class="k nav-o" href="#mape">Mape</a><a class="k nav-o" href="#stalci">Stalci</a><a class="k" href="#kontakt">Pišite nam</a></nav>
+    <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#sajtovi">Sajtovi</a><a class="k nav-o" href="#mape">Mape</a><a class="k nav-o" href="#stalci">Stalci</a><a class="k" href="#kontakt">Pišite nam</a>
+      <label class="jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="jezikKod" aria-hidden="true">SR</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><select id="jezik" aria-label="Izaberite jezik" autocomplete="off"><option value="sr" lang="sr-Latn">Srpski</option><option value="en" lang="en">English</option><option value="hu" lang="hu">Magyar</option><option value="de" lang="de">Deutsch</option></select></label></nav>
   </header>
 
   <section class="hero" id="top">
@@ -515,7 +517,7 @@ body{overflow-x:clip}
       <canvas id="metal" role="img" aria-label="Milan i Arči"></canvas>
     </div>
     <div class="hero__grid">
-      <h1 class="in in2">Sajtovi, mape i recenzije za lokale u Somboru.</h1>
+      <h1 class="in in2">Sajtovi, mape i recenzije za lokale.</h1>
       <div class="side in in3">
         <p>Pravimo sajt koji se lepo otvara na telefonu, sređujemo vašu karticu na Google i Apple mapama i pravimo NFC stalke za recenzije. Izaberite šta vas zanima.</p>
 
@@ -778,11 +780,11 @@ body{overflow-x:clip}
     </div>
     <div class="stands">
       <figure class="stand">
-        <iframe src="nfc/model.html?v=day&amp;r=3" title="3D model stalka, dnevna verzija" loading="lazy"></iframe>
+        <iframe src="nfc/model.html?v=day&amp;r=3" title="3D model stalka, dnevna verzija" data-v="dnevna verzija" loading="lazy"></iframe>
         <figcaption><b>Dnevna verzija</b><span>Svetla mapa grada, za šank i baštu.</span></figcaption>
       </figure>
       <figure class="stand stand--dark">
-        <iframe src="nfc/model.html?v=night&amp;r=3" title="3D model stalka, noćna verzija" loading="lazy"></iframe>
+        <iframe src="nfc/model.html?v=night&amp;r=3" title="3D model stalka, noćna verzija" data-v="noćna verzija" loading="lazy"></iframe>
         <figcaption><b>Noćna verzija</b><span>Tamna mapa, za barove i večernje lokale.</span></figcaption>
       </figure>
     </div>
@@ -943,7 +945,8 @@ if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=document.
 if(!n){err.textContent='Upišite naziv lokala.';document.getElementById('oLokal').focus();return}
 if(!(q>=1&&q<=50)){err.textContent='Broj stalaka mora biti od 1 do 50.';document.getElementById('oKom').focus();return}
 err.textContent='';var v=f.querySelector('input[name=verzija]:checked').value,o=f.querySelector('input[name=oblik]:checked').value;
-var txt='Zdravo! Želim stalak za recenzije.\nLokal: '+n+'\nVerzija: '+v+'\nOblik: '+o+'\nBroj stalaka: '+q+'\nUkupno: '+din(q*unit());
+var P=window.prevedi||function(x){return x};
+var txt=P('Zdravo! Želim stalak za recenzije.')+'\n'+P('Lokal:')+' '+n+'\n'+P('Verzija:')+' '+P(v)+'\n'+P('Oblik:')+' '+P(o)+'\n'+P('Broj stalaka:')+' '+q+'\n'+P('Ukupno:')+' '+P(din(q*unit()));
 location.href='https://wa.me/381621892689?text='+encodeURIComponent(txt)});
 ['oLokal','oKom'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){document.getElementById('ordErr').textContent=''})})}
 function din(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' din'}
@@ -955,7 +958,7 @@ var shape='l',frames=document.querySelectorAll('.stand iframe'),hint=document.ge
 function setShape(sh,from){shape=sh==='t'?'t':'l';
  [].forEach.call(frames,function(fr){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}});
  if(hint)hint.textContent=shape==='t'?'Prevucite stalak da ga okrenete. T stalak se vidi sa obe strane, a NFC čip je između dve ploče.':'Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.';
- [].forEach.call(frames,function(fr){fr.title=fr.title.replace(/^3D model (L |T )?stalka/,'3D model '+shape.toUpperCase()+' stalka')});
+ [].forEach.call(frames,function(fr){fr.title='3D model '+shape.toUpperCase()+' stalka, '+fr.getAttribute('data-v')});
  if(from!=='v'){var r=document.querySelector('input[name=vOblik][value='+shape+']');if(r)r.checked=true}
  if(from!=='o'){var o=document.getElementById(shape==='t'?'oT':'oL');if(o)o.checked=true}
  var sp=document.getElementById('stPrice'),st=document.getElementById('stPriceTxt');if(sp)sp.textContent=shape==='t'?'3.000 din':'2.500 din';if(st)st.textContent=(shape==='t'?'T':'L')+' stalak, sa dizajnom, NFC čipom i QR kodom';
@@ -965,5 +968,7 @@ function setShape(sh,from){shape=sh==='t'?'t':'l';
 ['oL','oT'].forEach(function(id){var o=document.getElementById(id);if(o)o.addEventListener('change',function(){if(o.checked)setShape(id==='oT'?'t':'l','o')})});
 })();
 </script>
+<script src="js/prevodi.js"></script>
+<script src="js/jezik.js"></script>
 </body>
 </html>
