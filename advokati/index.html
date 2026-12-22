@@ -29,6 +29,7 @@
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 
 @font-face{font-family:Unbounded;font-weight:500;font-display:swap;src:url(../fonts/unbounded-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(../fonts/unbounded-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(../fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -193,7 +194,9 @@ body{overflow-x:clip}
 .more p{margin:0;color:var(--muted);max-width:34em}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </style>
+<link rel="stylesheet" href="../js/meni.css">
 <link rel="stylesheet" href="../js/jezik.css">
+<script src="../js/jezik-rano.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -201,7 +204,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <header class="top">
     <a class="top__name" href="../">Milan i Arči</a>
     <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#radovi">Radovi</a><a class="k nav-o" href="#sta">Šta dobijate</a><a class="k" href="#kontakt">Pišite nam</a>
-      <div class="jezik" id="jezik"><button type="button" class="jezik__b" aria-haspopup="listbox" aria-expanded="false" aria-label="Izaberite jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 2.6 3.2 15.4 0 18M12 3c-3.2 2.6-3.2 15.4 0 18"/></svg><span class="jezik__n">Srpski</span><span class="jezik__k">SR</span><svg class="jezik__s" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></div></nav>
+      <div data-jezik></div></nav>
   </header>
 
   <section class="hero" id="top">
@@ -586,7 +589,7 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
     W=Math.max(2,Math.round(box.clientWidth*dpr));H=Math.max(2,Math.round(box.clientHeight*dpr));
     cv.width=W;cv.height=H;
     var mk=document.createElement('canvas');mk.width=W;mk.height=H;var x=mk.getContext('2d');
-    var txt='Milan i Arči',s=H*0.62;
+    var txt=window.brend?window.brend():'Milan i Arči',s=H*0.62;
     x.font='900 '+s+'px Unbounded';var m=x.measureText(txt).width;s=Math.min(s,s*W*0.94/m);
     x.font='900 '+s+'px Unbounded';x.textAlign='center';x.fillStyle='#fff';x.fillText(txt,W/2,H/2+s*0.36);
     var bl=document.createElement('canvas');bl.width=W;bl.height=H;var bx=bl.getContext('2d');
@@ -605,7 +608,9 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)start()}).observe(box);
     var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var w=Math.round(box.clientWidth*Math.min(window.devicePixelRatio||1,2));if(w!==W){build();if(reduce)draw()}},150)});
   }
-  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 100px Unbounded','Milan i Arči')]).then(init,init)}else{init()}
+  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 100px Unbounded','Milan i Arči Милан')]).then(init,init)}else{init()}
+  /* naše ime na izabranom jeziku */
+  document.addEventListener('jezik',function(){if(!W)return;build();if(reduce||!running)draw()});
 })();
 </script>
 <script src="../js/silk.js"></script>
