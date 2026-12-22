@@ -7,7 +7,9 @@
 <meta name="description" content="Pravimo sajtove za kafiće, restorane, salone, radnje i advokate, sređujemo kartice na Google i Apple mapama i pravimo NFC stalke za recenzije.">
 <meta property="og:title" content="Milan i Arči — sajtovi za lokale">
 <meta property="og:description" content="Sedamnaest sajtova za probu iz osam oblasti: kafići i restorani, saloni, radnje, cvećare, optike, majstori i advokati. Sajt koji se otvara na telefonu i vodi ljude do vas.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://milan-i-arci.github.io/img/og.jpg">
+<meta property="og:url" content="https://milan-i-arci.github.io/">
+<link rel="canonical" href="https://milan-i-arci.github.io/">
 <meta name="theme-color" content="#ECEBE7">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
@@ -26,6 +28,10 @@
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 
+@font-face{font-family:Unbounded;font-weight:500;font-display:swap;src:url(fonts/unbounded-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{--bg:#ECEBE7;--paper:#F6F5F2;--ink:#141414;--muted:#45433E;--line:#D3D1CB;--wrap:1180px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -180,7 +186,7 @@ body{overflow-x:clip}
 .ba figure{margin:0;background:var(--paper);border-radius:24px;overflow:hidden;display:grid;align-content:start}
 .ba__scene svg{display:block;width:100%;height:auto}
 .ba__cap{display:flex;gap:10px;align-items:center;padding:18px 22px 0;font:500 18px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
-.ba__cap .tag{font-family:Onest,sans-serif}
+.ba__cap .tag{flex:none;font-family:Onest,sans-serif}
 .lst{margin:16px 22px 24px;background:#fff;border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 30px -24px rgba(0,0,0,.5);overflow:hidden;font-size:15px;line-height:1.35}
 .lst__map svg{display:block;width:100%;height:auto}
 .lst__body{padding:14px 16px 16px;display:grid;gap:10px}
@@ -288,7 +294,7 @@ body{overflow-x:clip}
   <a class="skip" href="#sajtovi">Preskoči na sadržaj</a>
   <header class="top">
     <nav class="top__nav" aria-label="Sekcije"><a class="k" href="#sajtovi">Sajtovi</a><a class="k nav-o" href="#mape">Mape</a><a class="k nav-o" href="#stalci">Stalci</a><a class="k" href="#kontakt">Pišite nam</a>
-      <label class="jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="jezikKod" aria-hidden="true">SR</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><select id="jezik" aria-label="Izaberite jezik" autocomplete="off"><option value="sr" lang="sr-Latn">Srpski</option><option value="en" lang="en">English</option><option value="hu" lang="hu">Magyar</option><option value="de" lang="de">Deutsch</option></select></label></nav>
+      <div class="jezik" id="jezik"><button type="button" class="jezik__b" aria-haspopup="listbox" aria-expanded="false" aria-label="Izaberite jezik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 2.6 3.2 15.4 0 18M12 3c-3.2 2.6-3.2 15.4 0 18"/></svg><span class="jezik__n">Srpski</span><span class="jezik__k">SR</span><svg class="jezik__s" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></div></nav>
   </header>
 
   <section class="hero" id="top">
@@ -547,10 +553,10 @@ body{overflow-x:clip}
       <button type="button" aria-pressed="false" data-f="pravo">Advokati</button>
     </div>
     <div class="works" id="works">
-      <a class="work" href="radovi/smokva/index.html" data-g="ugost">
-        <div class="phone"><img src="img/smokva.webp" alt="Sajt Caffe bar Smokva na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Kafić</span><span class="tag tag--k">Demo</span></div>
-        <h3>Caffe bar Smokva</h3>
+      <a class="work" href="radovi/palma/index.html" data-g="ugost">
+        <div class="phone"><img src="img/palma.webp" alt="Sajt Caffe bar Palma na telefonu" loading="lazy" width="600" height="1298"></div>
+        <div class="work__meta"><span class="tag">Kafić</span><span class="tag tag--k">Koncept</span></div>
+        <h3>Caffe bar Palma</h3>
         <p>Karta pića, oznaka „otvoreno sada“ i put do bašte na mapi.</p>
       </a>
       <a class="work" href="radovi/lipa/index.html" data-g="ugost">
@@ -583,28 +589,28 @@ body{overflow-x:clip}
         <h3>Glasno</h3>
         <p>Online prodavnica: katalog, veličina po visini i težini, korpa.</p>
       </a>
-      <a class="work" href="radovi/kutijica/index.html" data-g="cvece">
-        <div class="phone"><img src="img/kutijica.webp" alt="Sajt Kutijica na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Poklon radnja</span><span class="tag tag--k">Demo</span></div>
-        <h3>Kutijica</h3>
+      <a class="work" href="radovi/giftic/index.html" data-g="cvece">
+        <div class="phone"><img src="img/giftic.webp" alt="Sajt Giftić na telefonu" loading="lazy" width="600" height="1298"></div>
+        <div class="work__meta"><span class="tag">Poklon radnja</span><span class="tag tag--k">Koncept</span></div>
+        <h3>Giftić</h3>
         <p>Poklon setovi po prilici i slaganje poklona sa gotovom porudžbinom.</p>
       </a>
-      <a class="work" href="radovi/brsljan/index.html" data-g="cvece">
-        <div class="phone"><img src="img/brsljan.webp" alt="Sajt Cvećara Bršljan na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Cvećara</span><span class="tag tag--k">Demo</span></div>
-        <h3>Cvećara Bršljan</h3>
+      <a class="work" href="radovi/hederica/index.html" data-g="cvece">
+        <div class="phone"><img src="img/hederica.webp" alt="Sajt Cvećara Hederica na telefonu" loading="lazy" width="600" height="1298"></div>
+        <div class="work__meta"><span class="tag">Cvećara</span><span class="tag tag--k">Koncept</span></div>
+        <h3>Cvećara Hederica</h3>
         <p>Buketi po prilici, slaganje svog buketa i korpa sa porudžbinom.</p>
       </a>
-      <a class="work" href="radovi/zrno/index.html" data-g="zdravlje">
-        <div class="phone"><img src="img/zrno.webp" alt="Sajt Bio šop Zrno na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Zdrava hrana</span><span class="tag tag--k">Demo</span></div>
-        <h3>Bio šop Zrno</h3>
+      <a class="work" href="radovi/ruza/index.html" data-g="zdravlje">
+        <div class="phone"><img src="img/ruza.webp" alt="Sajt Bio šop Ruža na telefonu" loading="lazy" width="600" height="1298"></div>
+        <div class="work__meta"><span class="tag">Zdrava hrana</span><span class="tag tag--k">Koncept</span></div>
+        <h3>Bio šop Ruža</h3>
         <p>Ponuda po kategorijama, roba na meru i kutak saveta.</p>
       </a>
-      <a class="work" href="radovi/bistrina/index.html" data-g="zdravlje">
-        <div class="phone"><img src="img/bistrina.webp" alt="Sajt Optika Bistrina na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Optika</span><span class="tag tag--k">Demo</span></div>
-        <h3>Optika Bistrina</h3>
+      <a class="work" href="radovi/juca/index.html" data-g="zdravlje">
+        <div class="phone"><img src="img/juca.webp" alt="Sajt Juca Optika na telefonu" loading="lazy" width="600" height="1298"></div>
+        <div class="work__meta"><span class="tag">Optika</span><span class="tag tag--k">Koncept</span></div>
+        <h3>Juca Optika</h3>
         <p>Okviri i stakla, jasne cene i zakazivanje pregleda vida.</p>
       </a>
       <a class="work" href="radovi/tropa/index.html" data-g="turizam">
@@ -650,7 +656,7 @@ body{overflow-x:clip}
         <p>Dva advokata na jednoj adresi: telefoni, radno vreme svakog od njih i kontakt koji se čuva u imeniku.</p>
       </a>
     </div>
-    <p class="note"><b>Sajtovi sa oznakom Demo</b> su za izmišljene firme, da se vidi šta sve sajt može. Nazivi, imena, adrese i brojevi telefona su izmišljeni; svaka sličnost sa stvarnim firmama i osobama je slučajna. Sajtove za advokate sami smo napravili kao predlog za postojeće kancelarije.</p>
+    <p class="note"><b>Koncept</b> je sajt koji smo sami napravili za postojeći lokal, da pokažemo kako bi mogao da izgleda. Tako su nastali i sajtovi za advokate. <b>Demo</b> je sajt za izmišljenu firmu, da se vidi šta sve sajt može; imena, adrese i brojevi telefona na njemu su izmišljeni.</p>
   </section>
 
   <section class="sec" id="paketi">
@@ -921,7 +927,7 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
   var paused=false;
   function loop(now){if(!visible||paused){running=false;return}
     if(last)t+=Math.min(.05,(now-last)/1000);last=now;draw();requestAnimationFrame(loop)}
-  function start(){if(reduce){draw();pb.hidden=true;return}if(!running){running=true;last=0;requestAnimationFrame(loop)}}
+  function start(){if(reduce){draw();return}if(!running){running=true;last=0;requestAnimationFrame(loop)}}
   function init(){build();box.classList.add('gl');start();
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)start()}).observe(box);
     var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var w=Math.round(box.clientWidth*Math.min(window.devicePixelRatio||1,2));if(w!==W){build();if(reduce)draw()}},150)});
