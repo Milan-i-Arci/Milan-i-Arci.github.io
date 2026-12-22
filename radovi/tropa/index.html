@@ -161,15 +161,20 @@ footer a{color:#FFB98A}
 @keyframes fly{from{transform:translateX(-10%)}to{transform:translateX(110%)}}
 </style>
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html header .jezik{--jz-r:999px}@media (max-width:950px){html .menu{display:none}html .nav>.jezik{margin-left:auto}html .nav>.btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html:not([lang="sr-Latn"]) .nav>.btn{display:none}}@media (max-width:374px){html .nav>.btn{display:none}}html header .jezik{color:var(--forest)}</style>
+<script src="../../js/jezik-rano.js" data-sajt="tropa"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 L12 10 L18 19 L22 14 L30 26 Z" fill="#173430"/><circle cx="23" cy="8" r="4" fill="#FF6B2C"/><path d="M8 26 Q14 21 16 26" stroke="#FFE3C4" stroke-width="2" fill="none"/></svg>STAZA</a>
     <nav class="menu" aria-label="Sekcije"><a href="#tours">Ture</a><a href="#route">Ruta</a><a href="#inc">Šta je uključeno</a><a href="#book">Rezervacija</a><a href="#faq">Pitanja</a></nav>
-    <a class="btn btn-d btn-sm" href="#book">Rezerviši</a>
+    <div data-jezik class="kratko"></div><a class="btn btn-d btn-sm" href="#book">Rezerviši</a>
   </div>
 </header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main id="top">
   <section class="hero" style="padding:0">
@@ -194,7 +199,7 @@ footer a{color:#FFB98A}
 
   <section id="tours">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Ture sezone</p><h2>Izaberite svoju <span style="color:var(--orange)">stazu</span></h2><p class="muted">Cena po osobi: smeštaj, hrana, prevoz i vodič su već uključeni.</p></div>
+      <div class="sec-head"><p class="label">Ture sezone</p><h2>Izaberite svoju <span style="color:var(--orange)">stazu</span></h2><p class="muted">Cena po osobi: smeštaj, hrana, prevoz i vodič su već uključeni.</p></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
       <div class="tours" id="toursGrid"></div>
     </div>
   </section>
@@ -367,5 +372,9 @@ footer a{color:#FFB98A}
 </style>
 <script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
 
-<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={baza:'EUR'}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
 </html>

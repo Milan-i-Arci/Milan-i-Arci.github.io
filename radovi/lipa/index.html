@@ -209,13 +209,17 @@ footer a{color:var(--blossom)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip .run{animation:none}*{transition:none!important}.cart-btn.bump{animation:none}}
 </style>
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+@media (max-width:860px){html .nav>.jezik{margin-left:auto}html .nav>.cart-btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html .cart-btn{padding:8px 12px;font-size:15px}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="lipa"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F5D46" stroke-width="1.8" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c-5 0-8-3-8-8 5 0 8 3 8 8z" fill="#F4D35E"/><path d="M12 13c4 0 7-2.5 7-7-4 0-7 2.5-7 7z" fill="#F4D35E"/></svg>Lipa</a>
     <nav class="menu" aria-label="Sekcije"><a href="#menu">Meni</a><a href="#day">Kako kuvamo</a><a href="#book">Rezervacija stola</a><a href="#contacts">Kontakt</a></nav>
-    <a class="cart-btn" id="cartBtn" href="#menu">Korpa <b id="cartCount">0</b></a>
+    <div data-jezik class="kratko"></div><a class="cart-btn" id="cartBtn" href="#menu">Korpa <b id="cartCount">0</b></a>
   </div>
 </header>
 
@@ -282,7 +286,7 @@ footer a{color:var(--blossom)}
 
   <section id="menu">
     <div class="wrap">
-      <div class="head"><h2>Šta danas kuvamo</h2><div class="tabs" role="tablist" id="tabs"></div></div>
+      <div class="head"><h2>Šta danas kuvamo</h2><div class="tabs" role="tablist" id="tabs"></div></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
       <div class="menu-grid">
         <div class="cards" id="cards"></div>
         <aside class="cart" aria-live="polite">
@@ -450,5 +454,9 @@ footer a{color:var(--blossom)}
 </style>
 <script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
 
-<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
 </html>

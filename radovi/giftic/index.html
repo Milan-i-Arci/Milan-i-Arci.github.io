@@ -25,6 +25,10 @@ img{max-width:100%;display:block}a{color:inherit}
 .note{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html header nav{flex-wrap:nowrap;white-space:nowrap}@media (max-width:1300px){html header nav{gap:0}}@media (max-width:1160px){html header nav{display:none}html header .jezik{margin-left:auto}html header .btn{margin-left:0}}@media (max-width:480px){html:not([lang="sr-Latn"]) header .btn{display:none}}@media (max-width:374px){html header .wrap{gap:8px}}@media (max-width:374px){html .place{padding-inline:18px}html .place .row b,html .place .row a{overflow-wrap:anywhere}}html .set .row{flex-wrap:wrap}</style>
+<script src="../../js/jezik-rano.js" data-sajt="giftic"></script>
 </head>
 <body>
 
@@ -50,7 +54,7 @@ header .btn{min-height:44px;white-space:nowrap;padding:0 16px}
   <nav aria-label="Glavna navigacija">
    <a href="#ponuda">Ponuda</a><a href="#setovi">Setovi</a><a href="#slozi">Složi poklon</a><a href="#firme">Za firme</a><a href="#prica">O nama</a><a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn" href="#slozi">Poruči poklon</a>
+  <div data-jezik class="kratko"></div><a class="btn" href="#slozi">Poruči poklon</a>
  </div>
 </header>
 
@@ -139,7 +143,7 @@ header .btn{min-height:44px;white-space:nowrap;padding:0 16px}
 <section id="setovi" class="band">
  <div class="wrap">
   <h2 id="setTitle">Izdvojeni poklon setovi</h2>
-  <p class="note">Primer ponude za prikaz sajta – sastav i cene su okvirni i menjaju se prema sezoni i dogovoru.</p>
+  <p class="note">Primer ponude za prikaz sajta – sastav i cene su okvirni i menjaju se prema sezoni i dogovoru.</p><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
   <div class="grid" id="sets"></div>
  </div>
 </section>
@@ -196,7 +200,7 @@ input[type=range]{width:100%;accent-color:var(--sage);min-height:44px}
     <div class="meter" id="meter"><i id="bar"></i></div>
     <div class="note" id="budNote"></div>
     <ul id="sumList"></ul>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" data-ne-prevodi></div>
     <div class="acts"><button class="btn" type="button" id="copy">Kopiraj poruku</button><a class="btn alt" href="https://www.instagram.com/fabrikapoklona_giftic/">Instagram</a></div>
     <p class="ok" id="ok"></p>
     <p class="note">Ili pozovi / pošalji SMS na 069/217-2170. Cene stavki su okvirne, konačnu ponudu potvrđujemo pri porudžbini.</p>
@@ -444,5 +448,9 @@ const t=(new Date().getDay()+6)%7;
 $('#hours').innerHTML=days.map((d,i)=>`<tr class="${i===t?'today':''}"><td>${d}${i===t?' (danas)':''}</td><td>${i<6?'09:00 – 21:00':'proverite na Instagramu'}</td></tr>`).join('');
 }
 </script>
+
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
 </body>
 </html>

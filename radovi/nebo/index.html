@@ -12,6 +12,10 @@
 <link rel="stylesheet" href="nebo.css?v=12">
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <style>.sm{display:none}@media(max-width:520px){.lg{display:none}.sm{display:inline}}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html .hdr .jezik{--jz-r:999px}@media (max-width:520px){html .hdr__end{gap:6px}}@media (max-width:430px){html:not([lang="sr-Latn"]) .hdr__end .btn{display:none}}@media (max-width:374px){html .hdr__end .btn{display:none}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="nebo"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <header class="hdr over">
@@ -25,11 +29,12 @@
     </nav>
     <div class="hdr__end">
       <a class="tel" href="kontakty.html">+381 60 000 0011</a>
-      <a class="btn btn-ink btn-sm" href="kontakty.html#zamer"><span class="lg">Pozovi merača</span><span class="sm">Merenje</span></a>
+      <div data-jezik class="kratko"></div><a class="btn btn-ink btn-sm" href="kontakty.html#zamer"><span class="lg">Pozovi merača</span><span class="sm">Merenje</span></a>
       <button class="burger" type="button" aria-label="Meni" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main>
   <section class="show" data-dark-under-header aria-label="Plafoni u živoj sobi">
@@ -90,7 +95,7 @@
       <div class="sec-head">
         <p class="kicker">Katalog</p>
         <h2>Izaberite svoje nebo</h2>
-        <p class="lead">Šest najpopularnijih rešenja. Cena po kvadratnom metru zajedno sa materijalom i radom.</p>
+        <p class="lead">Šest najpopularnijih rešenja. Cena po kvadratnom metru zajedno sa materijalom i radom.</p><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
       </div>
       <div class="cat">
         <a class="item rv" href="vidy.html#twolevel"><div class="item__img"><img src="https://images.unsplash.com/photo-1582203423341-64b918240e25?auto=format&fit=crop&w=1400&q=72" alt="Beli plafon složenog oblika sa ugrađenim svetiljkama" loading="lazy"></div><div class="item__row"><h3>Dvonivojski</h3><b>55 €/m²</b></div><p>Niša sa rasvetom i umetkom u boji.</p></a>
@@ -191,5 +196,9 @@
 </style>
 <script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
 
-<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={baza:'EUR'}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
 </html>
