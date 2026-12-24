@@ -6,7 +6,7 @@
 <title>Milan i Arči — sajtovi za lokale</title>
 <meta name="description" content="Pravimo sajtove za kafiće, restorane, salone, radnje i advokate, sređujemo kartice na Google i Apple mapama i pravimo NFC stalke za recenzije.">
 <meta property="og:title" content="Milan i Arči — sajtovi za lokale">
-<meta property="og:description" content="Šesnaest sajtova za probu iz osam oblasti: kafići i restorani, saloni, radnje, cvećare, optike, majstori i advokati. Sajt koji se otvara na telefonu i vodi ljude do vas.">
+<meta property="og:description" content="Šesnaest sajtova za probu iz osam oblasti: kafići i restorani, saloni, radnje, cvećare, optike, majstori i advokati. Sajt koji podjednako dobro radi na telefonu i na laptopu i vodi ljude do vas.">
 <meta property="og:image" content="https://milan-i-arci.github.io/img/og.jpg">
 <meta property="og:url" content="https://milan-i-arci.github.io/">
 <link rel="canonical" href="https://milan-i-arci.github.io/">
@@ -76,6 +76,27 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .hero .side{display:grid;gap:22px}
 @media(min-width:900px){.hero__grid{grid-template-columns:1.2fr 1fr;align-items:end}}
+
+/* primer: isti restoran u tri paketa */
+.prs{display:grid;gap:40px 22px}
+.pr{display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){.prs{grid-template-columns:repeat(3,minmax(0,1fr))}.pr{display:grid;grid-row:span 5;grid-template-rows:subgrid}}
+.pr__s{position:relative;aspect-ratio:16/11.6;border-radius:24px;background:#DAD6CC;margin-bottom:6px;overflow:hidden}
+.lap{position:absolute;left:6%;top:11%;width:80%;border-radius:10px;border:5px solid var(--ink);background:var(--ink);box-shadow:0 24px 40px -26px rgba(0,0,0,.6)}
+.lap::after{content:"";position:absolute;left:-9%;right:-9%;top:calc(100% + 4px);height:9px;border-radius:2px 2px 9px 9px;background:#2A2A2A}
+.lap img{width:100%;height:auto;border-radius:5px}
+.mob{position:absolute;right:5%;bottom:7%;width:22%;border-radius:14px;border:4px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 18px 30px -16px rgba(0,0,0,.65)}
+.mob img{width:100%;height:auto;border-radius:10px}
+.pr--maks .pr__s{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#235C48,#10291F 78%)}
+.pr--maks .pr__s svg{width:38%;fill:none;stroke:#D9AC5F;stroke-width:.8;stroke-linecap:round}
+.pr__h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.pr h3{font-size:clamp(22px,3vw,26px)}
+.pr p{margin:0;color:var(--muted);font-size:16px}
+.pr dl{margin:0;font-size:15px;line-height:1.35}
+.pr dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:center;min-height:50px;padding:6px 0;border-top:1px solid var(--line)}
+.pr dt,.pr dd{margin:0;color:var(--muted)}
+.pr .n dd{color:var(--ink);font-weight:600}
+.pr .btn{justify-content:center;margin-top:auto}
 
 /* works */
 .sec{padding:72px 0;border-top:1px solid var(--line)}
@@ -538,7 +559,7 @@ body{overflow-x:clip}
     <div class="hero__grid">
       <h1 class="in in2">Sajtovi, mape i recenzije za lokale.</h1>
       <div class="side in in3">
-        <p>Pravimo sajt koji se lepo otvara na telefonu, sređujemo vašu karticu na Google i Apple mapama i pravimo NFC stalke za recenzije. Izaberite šta vas zanima.</p>
+        <p>Pravimo sajt koji podjednako dobro radi na telefonu i na laptopu, sređujemo vašu karticu na Google i Apple mapama i pravimo NFC stalke za recenzije. Izaberite šta vas zanima.</p>
 
         <ul class="facts"><li><b>16</b>sajtova za probu</li><li><b>3</b>paketa</li><li><b>8</b>oblasti</li></ul>
       </div>
@@ -548,7 +569,37 @@ body{overflow-x:clip}
 
   <nav class="tb2" role="tablist" aria-label="Odeljci"><button type="button" role="tab" aria-selected="true" aria-controls="p-sajtovi" data-t="sajtovi">Sajtovi</button><button type="button" role="tab" aria-selected="false" aria-controls="p-mape" data-t="mape">Promocija na mapama</button><button type="button" role="tab" aria-selected="false" aria-controls="p-stalci" data-t="stalci">Naručite stalak</button></nav>
   <div class="panel" id="p-sajtovi" role="tabpanel" aria-labelledby="t-sajtovi">
-  <!-- OVDE IDE PRIMER: restoran Tri bođoša u tri plana (section class="sec" id="primer"), kad budu gotova sva tri. -->
+  <!-- Primer Tri bođoša. Maks: kad bude gotov, dodati slike i dugme i skloniti „Uskoro“. -->
+  <section class="sec" id="primer">
+    <div class="sec__head">
+      <span class="eyebrow">Primer</span>
+      <h2>Isti restoran u tri paketa</h2>
+      <p>„Tri bođoša“ je izmišljen restoran. Otvorite njegov sajt u svakom paketu i odmah ćete videti razliku.</p>
+    </div>
+    <div class="prs">
+      <article class="pr pr--osnovni">
+        <div class="pr__s" role="img" aria-label="Sajt „Tri bođoša“ u paketu Osnovni, na laptopu i telefonu"><span class="lap"><img src="img/tri-bodosa/osnovni-laptop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="mob"><img src="img/tri-bodosa/osnovni-telefon.webp" alt="" loading="lazy" width="300" height="615"></span></div>
+        <div class="pr__h"><h3>Osnovni</h3></div>
+        <p>Meni, radno vreme i kontakt na jednom mestu.</p>
+        <dl><div><dt>Stranice</dt><dd>Jedna</dd></div><div><dt>Jezici</dt><dd>Srpski</dd></div><div><dt>Izgled</dt><dd>Miran i pregledan</dd></div><div><dt>Rezervacija stola</dt><dd>Poziv ili Viber</dd></div></dl>
+        <a class="btn btn--line" href="radovi/tri-bodosa/index.html">Otvorite sajt</a>
+      </article>
+      <article class="pr pr--pro">
+        <div class="pr__s" role="img" aria-label="Sajt „Tri bođoša“ u paketu Pro, na laptopu i telefonu"><span class="lap"><img src="img/tri-bodosa/pro-laptop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="mob"><img src="img/tri-bodosa/pro-telefon.webp" alt="" loading="lazy" width="300" height="615"></span></div>
+        <div class="pr__h"><h3>Pro</h3></div>
+        <p>Više mesta za priču, fotografije i upite gostiju.</p>
+        <dl><div class="n"><dt>Stranice</dt><dd>Pet</dd></div><div class="n"><dt>Jezici</dt><dd>Srpski i strani jezik</dd></div><div class="n"><dt>Izgled</dt><dd>Animacije dok skrolujete</dd></div><div class="n"><dt>Rezervacija stola</dt><dd>Forma za upit</dd></div></dl>
+        <a class="btn btn--ink" id="primer-pro" href="radovi/tri-bodosa-pro/index.html">Otvorite sajt</a>
+      </article>
+      <article class="pr pr--maks">
+        <div class="pr__s" aria-hidden="true"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M3 21a9 9 0 0 1 11.5-8.6M45 21a9 9 0 0 0-11.5-8.6M3 21h9M36 21h9M12 21a12 12 0 0 1 24 0zM24 21v11M9 21v11M39 21v11M24 21v-6M24 18l4-3M24 19l-4-3"/></svg></div>
+        <div class="pr__h"><h3>Maks</h3><span class="pkc__b">Uskoro</span></div>
+        <p>Gost ulazi u priču i poručuje pravo sa sajta.</p>
+        <dl><div><dt>Stranice</dt><dd>Pet</dd></div><div><dt>Jezici</dt><dd>Srpski i strani jezik</dd></div><div class="n"><dt>Izgled</dt><dd>3D scena i video</dd></div><div class="n"><dt>Rezervacija stola</dt><dd>Izbor stola na planu sale</dd></div></dl>
+        
+      </article>
+    </div>
+  </section>
   <section class="sec" id="paketi">
     <div class="sec__head">
       <span class="eyebrow">Paketi i cene</span>
@@ -561,7 +612,7 @@ body{overflow-x:clip}
         <div class="pkc__h"><h3>Osnovni</h3></div>
         <div class="pkc__p">20.000<small>din</small></div>
         <p class="pkc__d"><b style="color:var(--ink)">Jedna stranica.</b> Za kafić, salon ili majstora kome treba uredna vizitkarta na internetu.</p>
-        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Jedna stranica, pravljena prvo za telefon</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Meni ili cenovnik i radno vreme sa oznakom „otvoreno sada“</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Dugmad za poziv, Viber i mapu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Vaše fotografije i tekstovi na srpskom</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Osnovno podešavanje za Google pretragu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Jedan krug izmena pre objave</span></li></ul>
+        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Jedna stranica, podjednako dobra na telefonu i na laptopu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Meni ili cenovnik i radno vreme sa oznakom „otvoreno sada“</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Dugmad za poziv, Viber i mapu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Vaše fotografije i tekstovi na srpskom</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Osnovno podešavanje za Google pretragu</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Jedan krug izmena pre objave</span></li></ul>
         <span class="pkc__r">Rok: oko 7 dana</span>
         <a class="btn btn--line" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Osnovni%20%2820.000%20din%29%20za%20sajt.">Izaberite Osnovni</a>
       </article>
@@ -590,7 +641,7 @@ body{overflow-x:clip}
     <div class="sec__head">
       <span class="eyebrow">Radovi</span>
       <h2>Šesnaest sajtova iz osam oblasti</h2>
-      <p>Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Najbolje se vidi na telefonu.</p>
+      <p>Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Podjednako dobro radi na telefonu i na laptopu.</p>
     </div>
     <div class="filter" role="group" aria-label="Oblast">
       <button type="button" aria-pressed="true" data-f="">Sve</button>
@@ -727,7 +778,7 @@ body{overflow-x:clip}
     <div class="cols">
       <div class="card">
         <div class="ui" aria-hidden="true"><div class="ui-phone"><span class="ui-bar"></span><span class="ui-l w8"></span><span class="ui-l w5"></span><span class="ui-btn">Pozovi</span></div></div>
-        <h3>Sajt pravljen za telefon</h3><p>Ljudi vas traže sa telefona, na ulici ili u kolima. Sajt se otvara brzo i čita bez zumiranja.</p></div>
+        <h3>Sajt za telefon i laptop</h3><p>Neko vas traži sa telefona, na ulici, a neko sa laptopa, od kuće ili sa posla. Sajt podjednako dobro radi na oba.</p></div>
       <div class="card">
         <div class="ui" aria-hidden="true"><div class="ui-list"><span class="ui-open">Otvoreno sada · do 23h</span><span class="ui-row"><i>Espreso</i><b>160 din</b></span><span class="ui-row"><i>Kapućino</i><b>220 din</b></span></div></div>
         <h3>Meni, cene i radno vreme</h3><p>Ono što gosti najčešće pitaju porukom stoji na jednom linku koji možete da pošaljete svakome.</p></div>
@@ -738,7 +789,7 @@ body{overflow-x:clip}
     <h3 class="steps__t">Kako radimo</h3>
     <ol class="steps">
       <li><b>Popričamo</b><span>Dođemo do vas ili se čujemo na Viberu: šta vam treba i šta gosti najčešće pitaju.</span></li>
-      <li><b>Pokažemo probnu verziju</b><span>Prva verzija sajta sa vašim menijem i slikama, na vašem telefonu.</span></li>
+      <li><b>Pokažemo probnu verziju</b><span>Prva verzija sajta sa vašim menijem i slikama, da je otvorite na telefonu i na laptopu.</span></li>
       <li><b>Sajt ide online</b><span>Kad se dogovorimo, sajt je na internetu. Cene i meni menjamo kad zatreba.</span></li>
     </ol>
   </section>
@@ -1011,6 +1062,12 @@ function setShape(sh,from){shape=sh==='t'?'t':'l';
 [].forEach.call(document.querySelectorAll('input[name=vOblik]'),function(r){r.addEventListener('change',function(){if(r.checked)setShape(r.value,'v')})});
 ['oL','oT'].forEach(function(id){var o=document.getElementById(id);if(o)o.addEventListener('change',function(){if(o.checked)setShape(id==='oT'?'t':'l','o')})});
 })();
+</script>
+<script>
+/* primer Pro postoji i na engleskom i mađarskom: link i slike prate izabrani jezik */
+document.addEventListener('jezik',function(e){var l=e.detail.jezik,x=l==='en'||l==='hu'?l:'',a=document.getElementById('primer-pro');
+a.setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/':'')+'index.html');
+[].forEach.call(document.querySelectorAll('.pr--pro img'),function(m){var s=m.getAttribute('src').replace(/(-en|-hu)?\.webp$/,(x?'-'+x:'')+'.webp');if(m.getAttribute('src')!==s)m.src=s})});
 </script>
 <script src="js/prevodi.js"></script>
 <script src="js/privatnost.js"></script>
