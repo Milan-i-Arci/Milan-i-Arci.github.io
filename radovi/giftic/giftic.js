@@ -85,6 +85,7 @@
       }).filter(Boolean).join('\n');
       $('pre', spremno).textContent = tekst; spremno.hidden = false; spremno.focus({ preventScroll: true });
       spremno.scrollIntoView({ block: 'nearest', behavior: mirno ? 'auto' : 'smooth' });
+      if (f.hasAttribute('data-demo')) return;
       var a = document.createElement('a'), br = f.dataset.broj;
       if (ev.submitter && ev.submitter.value === 'wa') { a.href = 'https://wa.me/' + br + '?text=' + encodeURIComponent(tekst); a.target = '_blank'; a.rel = 'noopener'; }
       else a.href = 'viber://chat?number=%2B' + br + '&draft=' + encodeURIComponent(tekst);
