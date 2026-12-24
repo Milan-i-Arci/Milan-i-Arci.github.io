@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imanje u 3D · Tri hrasta, Klatičevo</title>
+<meta name="description" content="Okrenite imanje u 3D i promenite godišnje doba: kuće, brvnara, bazen, sauna, igrališta, boćanje i bicikli.">
+<meta property="og:title" content="Imanje u 3D · Tri hrasta, Klatičevo">
+<meta property="og:description" content="Okrenite imanje u 3D i promenite godišnje doba: kuće, brvnara, bazen, sauna, igrališta, boćanje i bicikli.">
+<meta property="og:image" content="https://milan-i-arci.github.io/radovi/tri-hrasta/img/deljenje.jpg">
+<meta property="og:url" content="https://milan-i-arci.github.io/radovi/tri-hrasta/imanje.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://milan-i-arci.github.io/radovi/tri-hrasta/imanje.html">
+<meta name="theme-color" content="#151a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2211%22 fill=%22%23151a10%22/%3E%3Cg fill=%22%23f0bd3a%22 stroke=%22%23f0bd3a%22 stroke-width=%222.4%22%3E%3Cpath d=%22M12 35v-9M36 35v-9M24 35V23%22/%3E%3Ccircle cx=%2212%22 cy=%2222%22 r=%226%22/%3E%3Ccircle cx=%2236%22 cy=%2222%22 r=%226%22/%3E%3Ccircle cx=%2224%22 cy=%2218%22 r=%228%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../js/meni.css">
+<link rel="stylesheet" href="stil.css">
+<script src="../../js/jezik-rano.js" data-sajt="tri-hrasta"></script>
+</head>
+<body>
+<a class="preskoci" href="#sadrzaj">Pređi na sadržaj</a>
+<div class="napomena">Predlog sajta za kuću Tri hrasta, nije zvanični sajt.</div>
+<header class="vrh"><a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 26" aria-hidden="true"><path d="M9 23v-8.6" /><circle cx="9" cy="10.1" r="6.45"/><path d="M39 23v-8.6" /><circle cx="39" cy="10.1" r="6.45"/><path d="M24 23v-11.0" /><circle cx="24" cy="6.5" r="8.25"/></svg><span data-ne-prevodi>Tri hrasta</span></a><nav id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="smestaj.html">Smeštaj</a><a href="imanje.html" aria-current=page>Imanje</a><a href="okolina.html">Okolina</a><a href="rezervacija.html">Rezervacija</a><a href="privatnost.html">Privatnost</a></nav><div data-jezik class="kratko"></div><a class="dugme sunce cta" href="rezervacija.html">Izaberite termin</a><button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Glavni meni"><i></i><i></i></button></header>
+<main id="sadrzaj">
+<section class="imanje" data-imanje>
+<div class="im-vrh"><h1>Prošetajte imanjem</h1><fieldset class="izbor-doba"><legend>Godišnje doba</legend><label><input type="radio" name="doba" value="leto" checked><span>Leto</span></label><label><input type="radio" name="doba" value="jesen"><span>Jesen</span></label><label><input type="radio" name="doba" value="zima"><span>Zima</span></label></fieldset></div>
+<div class="platno"><img src="img/imanje-leto.webp" srcset="img/imanje-leto-m.webp 900w, img/imanje-leto.webp 1600w" sizes="100vw" width="1600" height="860" alt="Crtež imanja: dve kuće, brvnara, bazen, sauna, igrališta i tri hrasta" fetchpriority="high"><canvas aria-hidden="true"></canvas>
+<div class="oznake"><button type="button" data-tacka="kuce" data-gde="-3.6,-6,6.6" aria-pressed="false"><span>Kuće</span></button><button type="button" data-tacka="brvnara" data-gde="6.4,-5.2,5.4" aria-pressed="false"><span>Brvnara</span></button><button type="button" data-tacka="bazen" data-gde="1.6,1.2,1" aria-pressed="false"><span>Bazen</span></button><button type="button" data-tacka="sauna" data-gde="-7.2,1.6,2.8" aria-pressed="false"><span>Sauna</span></button><button type="button" data-tacka="igra" data-gde="-3.2,6.6,3" aria-pressed="false"><span>Igrališta</span></button><button type="button" data-tacka="boce" data-gde="4.8,7.4,.8" aria-pressed="false"><span>Boćanje</span></button><button type="button" data-tacka="bic" data-gde="-8.6,6,1.5" aria-pressed="false"><span>Bicikli</span></button></div>
+<div class="okreni"><button type="button" data-okreni="-.6" aria-label="Okrenite ulevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-okreni=".6" aria-label="Okrenite udesno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="im-dno" aria-live="polite"><p data-opis="sve">Prevucite da okrenete, dodirnite natpis da priđete bliže.</p><p data-opis="kuce" hidden>Dve kuće za porodice i veća društva. Mogu da se uzmu i zajedno.</p><p data-opis="brvnara" hidden>Brvnara sa dva apartmana.</p><p data-opis="bazen" hidden>Bazen usred dvorišta.</p><p data-opis="sauna" hidden>Sauna za dane kad je napolju hladno, ili posle vožnje bicikla.</p><p data-opis="igra" hidden>Dva igrališta, pa deca ne čekaju u redu za ljuljašku.</p><p data-opis="boce" hidden>Staza za boćanje. Poraženi kuva kafu.</p><p data-opis="bic" hidden>Bicikli za vožnju po selu.</p><small>Prikaz je crtež. Raspored i izgled zgrada su ilustrativni.</small></div></section>
+<section class="sadrzaji"><h2>Šta se radi kad se ne spava</h2><div class="mreza">
+<figure class="a"><img src="img/bazen.webp" srcset="img/bazen-m.webp 900w, img/bazen.webp 1900w" sizes="(max-width:820px) 92vw, 60vw" width="1900" height="1425" alt="Bazen sa drvenom terasom" loading="lazy" decoding="async"><figcaption><b>Bazen</b>Terasa, voda i knjiga koju nosite još od proleća.</figcaption></figure>
+<figure class="b"><img src="img/sauna.webp" srcset="img/sauna-m.webp 900w, img/sauna.webp 1900w" sizes="(max-width:820px) 92vw, 34vw" width="1900" height="1425" alt="Drvena sauna sa malim prozorom" loading="lazy" decoding="async"><figcaption><b>Sauna</b>Najbolja je kad napolju steže.</figcaption></figure>
+<figure class="c"><img src="img/igraliste.webp" srcset="img/igraliste-m.webp 900w, img/igraliste.webp 1900w" sizes="(max-width:820px) 92vw, 34vw" width="1900" height="1266" alt="Drvena kula sa toboganom i ljuljaškama" loading="lazy" decoding="async"><figcaption><b>Dva igrališta</b>Dok se deca ljuljaju, vi stignete da popijete kafu toplu.</figcaption></figure>
+<figure class="d"><img src="img/bocanje.webp" srcset="img/bocanje-m.webp 900w, img/bocanje.webp 1900w" sizes="(max-width:820px) 92vw, 30vw" width="1900" height="1266" alt="Metalne kugle za boćanje na šljunku" loading="lazy" decoding="async"><figcaption><b>Boćanje</b>Pravila se nauče za dva minuta.</figcaption></figure>
+<figure class="e"><img src="img/bicikli.webp" srcset="img/bicikli-m.webp 900w, img/bicikli.webp 1900w" sizes="(max-width:820px) 92vw, 30vw" width="1900" height="1266" alt="Bicikl pored seoskog puta u magli" loading="lazy" decoding="async"><figcaption><b>Bicikli</b>Seoski put kreće od kapije.</figcaption></figure></div>
+<a class="dugme sunce" href="rezervacija.html">Izaberite termin</a></section>
+</main>
+<footer><div class="f-red"><a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 26" aria-hidden="true"><path d="M9 23v-8.6" /><circle cx="9" cy="10.1" r="6.45"/><path d="M39 23v-8.6" /><circle cx="39" cy="10.1" r="6.45"/><path d="M24 23v-11.0" /><circle cx="24" cy="6.5" r="8.25"/></svg><span data-ne-prevodi>Tri hrasta</span></a><address>Klatičevo, Gornji Milanovac<br><a href="tel:+381611742209">061 174 2209</a><br><a href="mailto:tri.hrasta@gmail.com">tri.hrasta@gmail.com</a></address><nav aria-label="Dno strane"><a href="index.html">Početna</a><a href="smestaj.html">Smeštaj</a><a href="imanje.html" aria-current=page>Imanje</a><a href="okolina.html">Okolina</a><a href="rezervacija.html">Rezervacija</a><a href="privatnost.html">Privatnost</a></nav></div>
+<div class="f-dno"><span>Fotografije i video su ilustrativni i ne prikazuju ovo imanje.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči, svi radovi</a></span></div></footer>
+<div class="traka"><a class="dugme sunce" href="rezervacija.html"><span>Termin</span></a><a class="dugme" href="tel:+381611742209"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Pozovite</span></a><a class="dugme" href="https://wa.me/381637546626"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4.200A8.300 8.300 0 1 1 8.500 19z"/><path d="M9 8.500c0 3.500 2.800 6.300 6.300 6.300l.9-1.700-2-1.200-1 .9c-1.200-.5-2-1.300-2.500-2.500l.9-1-1.100-2z"/></svg><span data-ne-prevodi>WhatsApp</span></a></div>
+<script src="sajt.js"></script>
+<script type="module" src="scena.js"></script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>
