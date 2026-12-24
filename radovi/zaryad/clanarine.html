@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>LEGACY — članarine i cene</title>
+<meta name="description" content="Mesečna članarina, bez upisnine. Uz plaćanje za celu godinu cena je 20% niža.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script>
+<style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<link rel="stylesheet" href="legacy.css">
+<script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M11 0 0 13h7l-2 9L18 8h-7l0-8z" fill="#d4ff3a"/></svg>LEGACY</a>
+    <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html" aria-current="page">Članarine</a><a href="kontakt.html">Kontakt</a></nav>
+    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="kontakt.html#join">Probni trening</a><button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
+
+<main id="top">
+  <section class="vrh" style="--sl:url(img/v-clanarine.webp)"><div class="wrap"><h1>Izaberi svoju <span class="v">članarinu</span></h1><p class="muted">Mesečna članarina, bez upisnine. Uz plaćanje za celu godinu cena je 20% niža.</p></div></section>
+  <h2 class="skr">Članarine</h2>
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="toggle" role="group" aria-label="Period plaćanja"><button type="button" data-p="m" aria-pressed="true">Mesečno</button><button type="button" data-p="y" aria-pressed="false">Godišnje<small>−20%</small></button></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
+      <div class="plans">
+        <div class="plan rv"><h3>Start</h3><p class="muted">Da kreneš</p><div class="price" data-m="2900">2.900 din<small> / mes.</small></div><ul><li>Sprave, tegovi i kardio zona</li><li>Dolazak do 16 časova</li><li>Uvodni trening sa trenerom</li></ul><a class="btn btn-o" href="kontakt.html?plan=start#join">Izaberi</a></div>
+        <div class="plan hot rv"><span class="tag">Izdvajamo</span><h3>Pun pristup</h3><p class="muted">Teretana i grupni treninzi</p><div class="price" data-m="3900">3.900 din<small> / mes.</small></div><ul><li>Sve iz članarine „Start“</li><li>Dolazak tokom celog radnog vremena</li><li>Svi grupni treninzi</li><li>Plan treninga na svakih mesec dana</li></ul><a class="btn" href="kontakt.html?plan=pun#join">Izaberi <span class="arrow">→</span></a></div>
+        <div class="plan rv"><h3>Uz trenera</h3><p class="muted">Kad želiš nekog pored sebe</p><div class="price" data-m="14900">14.900 din<small> / mes.</small></div><ul><li>Sve iz članarine „Pun pristup“</li><li>Osam treninga mesečno 1 na 1</li><li>Plan po tvom cilju</li><li>Dogovor o terminima porukom</li></ul><a class="btn btn-o" href="kontakt.html?plan=trener#join">Izaberi</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sec-head"><h2>Pre učlanjenja</h2></div><div class="faq__list">
+    <details><summary>Prvi put idem u teretanu. Odakle da krenem?</summary><p>Od probnog treninga. Trener ti pokaže sprave i osnovne vežbe, pa zajedno napravite plan za prvi mesec.</p></details>
+    <details><summary>Mogu li da pauziram članarinu?</summary><p>Da, jednom godišnje do 30 dana, zbog puta, bolesti ili obaveza.</p></details>
+    <details><summary>Kako se plaća članarina?</summary><p>Na recepciji, gotovinom ili karticom. Članarina važi od dana kada je platiš.</p></details>
+  </div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="free" style="margin-top:0"><div><h3>Prvi trening besplatno</h3><p>Dođi prvo na besplatan trening, pa izaberi članarinu.</p></div><a class="btn" href="kontakt.html#join">Javi se <span class="arrow">→</span></a></div></div></section>
+</main>
+<footer><div class="wrap"><nav class="fut" aria-label="Sekcije"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav></div><div class="wrap"><span>Demo projekat, teretana je izmišljena.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči</a></span></div></footer>
+<div class="traka"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="btn btn-o" href="kontakt.html#join">Upit</a></div>
+<script src="legacy.js"></script>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>
