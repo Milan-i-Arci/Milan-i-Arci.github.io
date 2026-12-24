@@ -195,8 +195,8 @@ footer a{color:#fff}
 <style>/* izbor jezika u zaglavlju */
 html header .jezik{--jz-r:0px}@media (max-width:960px){html .menu{display:none}html .nav>.jezik{margin-left:auto}html .nav>.btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html:not([lang="sr-Latn"]) .nav>.btn{display:none}}@media (max-width:374px){html .nav>.btn{display:none}}html .tot{flex-wrap:wrap;gap:0 12px}@media (max-width:374px){html .nav .logo{font-size:23px;gap:8px}html .tot b{font-size:38px}html .summary>*{min-width:0}html .summary .btn{white-space:normal}}html .summary{grid-template-columns:minmax(0,1fr)}@media (max-width:374px){html h2{font-size:38px}}@media (max-width:430px){html .sty b,html .styles b,html .svc button>*{overflow-wrap:anywhere}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="brica"></script>
-</head>
-<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top"><span class="mini-pole" aria-hidden="true"></span>BRICA</a>
@@ -285,7 +285,7 @@ html header .jezik{--jz-r:0px}@media (max-width:960px){html .menu{display:none}h
           <input id="bName" placeholder="Ime" autocomplete="name" aria-label="Ime">
           <input id="bPhone" type="tel" placeholder="+381 64 000 0000" autocomplete="tel" aria-label="Telefon">
           <p class="err" id="bErr" hidden></p>
-          <button class="btn btn-red" type="button" id="bBtn">Potvrdi termin</button>
+          <button class="btn btn-red" type="button" id="bBtn">Potvrdi termin</button><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
           <div class="ok" id="bOk" hidden></div>
         </aside>
       </div>
@@ -312,7 +312,7 @@ html header .jezik{--jz-r:0px}@media (max-width:960px){html .menu{display:none}h
     <div><b>Brica</b>Venac Radomira Putnika 8, Sombor, ulaz iz dvorišta</div>
     <div><b>Radno vreme</b>Pon–Pet 10–20, Sub 9–17</div>
     <div><b>Kontakt</b>+381 60 000 0101 · @brica.sombor</div>
-    <div><b>Demo projekat</b>Firma je izmišljena · <a href="../../index.html">dizajn: Milan i Arči</a><br>Foto: Unsplash</div>
+    <div><b>Demo projekat</b>Firma je izmišljena · <a href="../../index.html">dizajn: Milan i Arči</a><br>Foto: Unsplash<span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></div>
   </div>
 </footer>
 
@@ -404,6 +404,7 @@ html header .jezik{--jz-r:0px}@media (max-width:960px){html .menu{display:none}h
 <div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>

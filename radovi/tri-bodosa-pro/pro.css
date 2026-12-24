@@ -325,3 +325,13 @@ footer{padding:clamp(32px,4vw,56px) var(--rub) 28px;color:var(--zelena-tekst);fo
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js [data-otkrij].ceka-pogled{clip-path:none}.karta{position:relative;top:0}}
 @media(max-height:560px){.karta{position:relative;top:0}}
+
+/* politika privatnosti */
+.politika{padding:clamp(24px,4vw,48px) var(--rub) 0;display:grid;gap:clamp(28px,3.4vw,44px)}
+.politika section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 7vw}
+.politika h2{font-size:clamp(24px,2.2vw,30px)}
+.politika p{max-width:60ch}
+.politika a{text-underline-offset:3px}
+.pristanak{font-size:15px}
+.pristanak a{color:inherit;text-underline-offset:3px}
+@media(max-width:820px){.politika section{grid-template-columns:minmax(0,1fr)}}

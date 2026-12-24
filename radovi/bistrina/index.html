@@ -92,9 +92,9 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-</head>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
 <body>
-<div style="background:#2b211c;color:#fff;text-align:center;font:600 14px/1.4 Manrope,sans-serif;padding:8px 16px">Demo sajt za izmišljenu firmu. Imena, adrese i brojevi su izmišljeni; svaka sličnost je slučajna.</div>
+<div style="background:#2b211c;color:#fff;text-align:center;font:600 14px/1.4 Manrope,sans-serif;padding:8px 16px">Demo sajt za izmišljenu firmu. Imena, adrese i brojevi su izmišljeni; svaka sličnost je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 
 <!-- ===== GORNJA TRAKA ===== -->
 <style>
@@ -568,7 +568,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive);b
       <div style="display:flex;flex-direction:column;gap:7px"><span style="font-weight:700;font-size:14px" id="slotLbl">Termin</span><div class="slots" id="slots" role="group" aria-labelledby="slotLbl"><em>Prvo izaberite datum</em></div></div>
       <label class="full">Napomena (opciono)<textarea id="f-note" placeholder="npr. nosim naočare 3 godine, smeta mi rad za računarom…"></textarea></label>
       <div class="full err" id="err" role="alert"></div>
-      <button class="btn btn-p full" type="submit" style="min-height:54px;font-size:16px">Pošalji zahtev za termin</button>
+      <button class="btn btn-p full" type="submit" style="min-height:54px;font-size:16px">Pošalji zahtev za termin</button><p class="pp-note" style="grid-column:1/-1;margin:0">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
       <div class="ok" id="ok" aria-live="polite">
         <h3>Skoro gotovo! 🦉</h3>
         <p>Pošaljite ovu poruku jednim klikom, a mi ćemo vam potvrditi termin:</p>
@@ -654,7 +654,7 @@ footer .logo{color:var(--cream)}footer .logo .o{color:#A8998A}
       <div><h4>Radno vreme</h4><ul><li>Pon–Pet: 08:30–13:00</li><li>i 17:00–19:00</li><li>Subota: 09:00–12:00</li><li>Nedelja: neradna</li></ul></div>
       <div><h4>Kontakt</h4><ul><li>Ulica Kestena 14, Sombor</li><li><a href="tel:+38160000000">060 000 000</a></li><li><a href="mailto:info@bistrina.example">info@bistrina.example</a></li><li><a href="#" target="_blank" rel="noopener">Instagram @optika_bistrina (demo)</a></li></ul></div>
     </div>
-    <div class="fb"><span>© <span id="yr">2026</span> Optika Bistrina, Sombor. Sva prava zadržana.</span><span>Fotografije: <a href="https://unsplash.com/?utm_source=bistrina_demo&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span></div>
+    <div class="fb"><span>© <span id="yr">2026</span> Optika Bistrina, Sombor. Sva prava zadržana.<span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></span><span>Fotografije: <a href="https://unsplash.com/?utm_source=bistrina_demo&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span></div>
   </div>
 </footer>
 <div class="fab" aria-label="Brzi kontakt">

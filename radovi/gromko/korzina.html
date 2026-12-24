@@ -18,8 +18,8 @@
 <style>/* izbor jezika u zaglavlju */
 html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (max-width:1100px){html .menu{order:3;width:100%;min-width:0;margin:0 0 10px;overflow-x:auto;flex-wrap:nowrap}html .menu a{white-space:nowrap}html .nav>.jezik{margin-left:auto}html .nav>.cart-link{margin-left:0}}@media (max-width:430px){html .nav{gap:6px 8px}html .nav .logo{font-size:20px}html .cart-link{padding:7px 11px;font-size:14px;gap:6px}}@media (max-width:480px){html[lang^="sk"] .hero h1{font-size:min(44px,10vw)}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="gromko"></script>
-</head>
-<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 <div class="topbar">Besplatna dostava od 7.000 din · Probaš pre plaćanja</div>
 <header>
   <div class="wrap nav">
@@ -42,7 +42,7 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
   </section>
 </main>
 
-<footer><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<footer><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a><span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></span></div></footer>
 <script src="gromko.js"></script>
 <script>
 (function(){
@@ -72,7 +72,7 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
       '<div class="radios" role="radiogroup" aria-label="Dostava"></div><div class="promo"><input id="promo" placeholder="Promo kod" aria-label="Promo kod" value="'+(promo?'GLASNO10':'')+'"><button type="button" id="applyPromo">Primeni</button></div><p class="note" id="promoMsg">'+(promo?'Popust 10% je primenjen':'Savet za demo: GLASNO10')+'</p>'+
       '<div class="stotal"><span>Za plaćanje</span><span>'+G.rub(total)+'</span></div>'+
       '<label class="f" for="oName">Ime<input id="oName" autocomplete="name" placeholder="Dragana"></label><label class="f" for="oPhone">Telefon<input id="oPhone" type="tel" autocomplete="tel" placeholder="+381 64 000 0000"></label>'+
-      '<p class="err" id="oErr" hidden></p><button class="btn btn-ink" type="button" id="order">Poruči</button>';
+      '<p class="err" id="oErr" hidden></p><button class="btn btn-ink" type="button" id="order">Poruči</button><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>';
     var rg=s.querySelector('.radios');Object.keys(SHIP).forEach(function(k){var l=el('<label class="radio"><input type="radio" name="ship"><span></span><b></b></label>');l.querySelector('input').checked=k===ship;l.querySelector('input').onchange=function(){ship=k;render()};l.querySelector('span').textContent=SHIP[k][0];l.querySelector('b').textContent=SHIP[k][1]?G.rub(SHIP[k][1]):'0 din';rg.appendChild(l)});
     s.querySelector('#applyPromo').onclick=function(){var v=s.querySelector('#promo').value.trim().toUpperCase();if(v==='GLASNO10'||v==='GROMKO10'){promo=true;render()}else{s.querySelector('#promoMsg').textContent='Taj promo kod ne postoji. Probaj GLASNO10.'}};
     s.querySelector('#order').onclick=function(){var n=s.querySelector('#oName').value.trim(),ph=s.querySelector('#oPhone').value.replace(/\D/g,''),err=s.querySelector('#oErr');var m=!n?'Unesi ime.':ph.length<10?'Unesi broj telefona.':'';err.hidden=!m;err.textContent=m;if(m)return;
@@ -108,6 +108,7 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
 <div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>
