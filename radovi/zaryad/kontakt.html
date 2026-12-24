@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>LEGACY — kontakt i upit za probni trening</title>
+<meta name="description" content="Ostavi ime i broj, pa ti se trener javi da dogovorite dan i vreme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script>
+<style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<link rel="stylesheet" href="legacy.css">
+<script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M11 0 0 13h7l-2 9L18 8h-7l0-8z" fill="#d4ff3a"/></svg>LEGACY</a>
+    <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html" aria-current="page">Kontakt</a></nav>
+    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="#join">Probni trening</a><button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
+
+<main id="top">
+  <section class="vrh"><div class="wrap"><p class="label" style="margin-bottom:22px">Kontakt</p><h1>Prvi trening u <span class="v">LEGACY</span></h1><p class="muted">Ostavi ime i broj, pa ti se trener javi da dogovorite dan i vreme. Termin važi tek kad ga potvrdimo.</p></div></section>
+  <section class="sec" id="join"><div class="wrap upit-s">
+    <div class="brzo"><span class="st" data-radi></span><a class="broj" href="tel:+381600000220">+381 60 000 0220</a><div class="kon__b"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Piši na Viber</a><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor%2C%20centar" target="_blank" rel="noopener">Mapa</a></div>
+      <dl><div data-r="1"><dt>Ponedeljak – petak</dt><dd>06:00–23:00</dd></div><div data-r="6"><dt>Subota</dt><dd>08:00–20:00</dd></div><div data-r="0"><dt>Nedelja</dt><dd>09:00–14:00</dd></div><div><dt>Adresa</dt><dd>Centar Sombora</dd></div></dl></div>
+    <form id="form" novalidate>
+      <div class="fld"><label for="fName">Ime</label><input id="fName" autocomplete="given-name"></div>
+      <div class="fld"><label for="fTg">Telefon ili Viber</label><input id="fTg" type="tel" inputmode="tel" autocomplete="tel" placeholder="+381 6x xxx xxxx"></div>
+      <div class="fld full"><label for="fGoal">Šta ti je cilj?</label><select id="fGoal"><option>Prvi koraci u teretani</option><option>Snaga i mišići</option><option>Bolja kondicija</option><option>Manje kilograma</option><option>Povratak posle pauze</option></select></div>
+      <div class="fld full"><label for="fPlan">Članarina koja te zanima</label><select id="fPlan"><option>Još ne znam</option><option data-k="start">Start</option><option data-k="pun">Pun pristup</option><option data-k="trener">Uz trenera</option></select></div>
+      <div class="fld full"><label for="fNote">Napomena <small>nije obavezno</small></label><textarea id="fNote" rows="3" placeholder="Povreda, vreme koje ti odgovara…"></textarea></div>
+      <p class="err" id="fErr" role="alert" hidden></p>
+      <div class="posalji"><button class="btn btn-v" type="submit" value="viber">Pošalji na Viber</button><button class="btn btn-o" type="submit" value="mejl">Pošalji mejlom</button></div>
+      <p class="pp-note" style="grid-column:1/-1;margin:0">Slanjem prihvataš <a href="privatnost.html">politiku privatnosti</a>.</p>
+      <div class="sprem" id="fOk" tabindex="-1" hidden><h3>Poruka je spremna</h3><p>Otvara se u aplikaciji koju si izabrao za slanje. Ako se ništa nije otvorilo, kopiraj tekst ili pozovi.</p><pre data-ne-prevodi></pre><button type="button" class="btn btn-o btn-sm" id="fKop">Kopiraj poruku</button></div>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap"><nav class="fut" aria-label="Sekcije"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav></div><div class="wrap"><span>Demo projekat, teretana je izmišljena.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči</a></span></div></footer>
+<div class="traka"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="btn btn-o" href="#join">Upit</a></div>
+<script src="legacy.js"></script>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>
