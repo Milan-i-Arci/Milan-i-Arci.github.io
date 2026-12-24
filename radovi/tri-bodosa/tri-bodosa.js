@@ -1,5 +1,39 @@
 /* Radno vreme po satu u Somboru. Dani: 0 = nedelja. Vreme je u satima; 24 = ponoć. */
 (function () {
+  /* Pismo: strana je napisana latinicom, a ćirilica se dobija preslovljavanjem.
+     Reči u kojima nj, lj i dž nisu jedno slovo upisati u IZUZECI. Element sa data-ostavi se ne menja. */
+  var KLJUC = 'tri-bodosa:pismo', IZUZECI = { injekc: 'инјекц', nadživ: 'наджив', konjug: 'конјуг' };
+  var SLOVA = {};
+  'a а b б c ц č ч ć ћ d д đ ђ e е f ф g г h х i и j ј k к l л m м n н o о p п r р s с š ш t т u у v в z з ž ж lj љ nj њ dž џ'
+    .split(' ').forEach(function (x, i, n) { if (i % 2 === 0) { SLOVA[x] = n[i + 1]; SLOVA[x[0].toUpperCase() + x.slice(1)] = SLOVA[x.toUpperCase()] = n[i + 1].toUpperCase(); } });
+  function cir(s) {
+    s = s.replace(/(\d) h\b/g, '$1 č'); // sati: 23 h je 23 ч
+    Object.keys(IZUZECI).forEach(function (k) { s = s.replace(new RegExp(k, 'g'), IZUZECI[k]); });
+    return s.replace(/lj|nj|dž|[a-zčćđšž]/gi, function (x) { return SLOVA[x] || x; });
+  }
+  var pismo = 'lat', cvorovi = [], atributi = [], naslov = document.title;
+  try { if (localStorage.getItem(KLJUC) === 'cir') pismo = 'cir'; } catch (e) {}
+  function p(s) { return pismo === 'cir' ? cir(s) : s; }
+
+  function popisi() {
+    var h = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = h.nextNode())) {
+      if (n.data.trim() && !n.parentElement.closest('script,.pismo,[data-ostavi],[data-radi]')) cvorovi.push([n, n.data]);
+    }
+    document.querySelectorAll('[alt],[aria-label]').forEach(function (e) {
+      ['alt', 'aria-label'].forEach(function (a) { if (e.getAttribute(a)) atributi.push([e, a, e.getAttribute(a)]); });
+    });
+  }
+  function primeniPismo() {
+    document.documentElement.lang = pismo === 'cir' ? 'sr-Cyrl' : 'sr-Latn';
+    document.title = p(naslov);
+    cvorovi.forEach(function (c) { c[0].data = p(c[1]); });
+    atributi.forEach(function (a) { a[0].setAttribute(a[1], p(a[2])); });
+    osvezi();
+    document.documentElement.classList.remove('ceka');
+  }
+
+  /* radno vreme */
   var SATI = { 0: [10, 22], 1: [9, 23], 2: [9, 23], 3: [9, 23], 4: [9, 23], 5: [9, 24], 6: [9, 24] };
 
   function sada() {
@@ -15,6 +49,7 @@
     var tekst = otvoreno ? 'Otvoreno sada, do ' + (danas[1] === 24 ? 'ponoći' : danas[1] + ' h')
       : t.sat < danas[0] ? 'Zatvoreno, otvaramo danas u ' + danas[0] + ' h'
       : 'Zatvoreno, otvaramo sutra u ' + sutra[0] + ' h';
+    tekst = p(tekst);
     document.documentElement.classList.toggle('zatvoreno', !otvoreno);
     document.querySelectorAll('[data-radi]').forEach(function (e) { if (e.textContent !== tekst) e.textContent = tekst; });
     document.querySelectorAll('[data-dani]').forEach(function (e) {
@@ -22,7 +57,13 @@
     });
   }
 
-  osvezi();
+  popisi();
+  primeniPismo();
+  document.querySelector('[data-pismo]').addEventListener('click', function () {
+    pismo = pismo === 'cir' ? 'lat' : 'cir';
+    try { localStorage.setItem(KLJUC, pismo); } catch (e) {}
+    primeniPismo();
+  });
   setInterval(osvezi, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 })();
