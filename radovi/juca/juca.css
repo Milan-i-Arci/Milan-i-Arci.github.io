@@ -263,5 +263,5 @@ footer{padding:clamp(28px,4vw,52px) var(--rub) 28px;color:var(--kafa-tekst);font
   .s-kontakt .traka{display:none}.s-kontakt footer{padding-bottom:28px}
 }
 @media(max-width:520px){.radi{font-size:16px;padding:8px 14px 8px 12px}.p-vrh .dugme{flex:1 1 auto;padding:0 18px}.upit{grid-template-columns:minmax(0,1fr)}.siroko{grid-column:1}.ispod .dugmad .dugme{flex:1 1 100%}}
-@media(max-width:360px){.traka{grid-template-columns:auto auto auto}.traka .dugme{font-size:15px;padding:0 4px}.traka svg{display:none}html:lang(hu) .traka .dugme{font-size:13.5px;padding:0 2px}}
+@media(max-width:360px){.dugmad{grid-template-columns:minmax(0,1fr)!important}.traka{grid-template-columns:auto auto auto}.traka .dugme{font-size:15px;padding:0 4px}.traka svg{display:none}html:lang(hu) .traka .dugme{font-size:13.5px;padding:0 2px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .ceka-pogled img{filter:none;transform:none}}
