@@ -567,34 +567,6 @@ body{overflow-x:clip}
 
   <nav class="tb2" role="tablist" aria-label="Odeljci"><button type="button" role="tab" aria-selected="true" aria-controls="p-sajtovi" data-t="sajtovi">Sajtovi</button><button type="button" role="tab" aria-selected="false" aria-controls="p-mape" data-t="mape">Promocija na mapama</button><button type="button" role="tab" aria-selected="false" aria-controls="p-stalci" data-t="stalci">Naručite stalak</button><button type="button" role="tab" aria-selected="false" aria-controls="p-meni" data-t="meni">Elektronski meni</button></nav>
   <div class="panel" id="p-sajtovi" role="tabpanel" aria-labelledby="t-sajtovi">
-  <!-- Primer Tri bođoša. Slike su samo u obliku telefona. -->
-  <section class="sec" id="primer">
-    <div class="sec__head">
-      <span class="eyebrow">Primer</span>
-      <h2>Isti restoran u tri paketa</h2>
-      <p>„Tri bođoša“ je izmišljen restoran. Otvorite njegov sajt u svakom paketu i odmah ćete videti razliku.</p>
-    </div>
-    <div class="works works--red">
-      <a class="work" href="radovi/tri-bodosa/index.html">
-        <div class="phone"><span><img src="img/tri-bodosa/osnovni.webp" alt="Sajt „Tri bođoša“ u paketu Osnovni, na telefonu" loading="lazy" width="600" height="1108"></span></div>
-        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
-        <h3>Osnovni</h3>
-        <p>Jedna stranica na srpskom: meni, radno vreme i poziv jednim dodirom.</p>
-      </a>
-      <a class="work" id="primer-pro" href="radovi/tri-bodosa-pro/index.html">
-        <div class="phone"><span><img src="img/tri-bodosa/pro.webp" alt="Sajt „Tri bođoša“ u paketu Pro, na telefonu" loading="lazy" width="600" height="1108"></span></div>
-        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
-        <h3>Pro</h3>
-        <p>Pet stranica i strani jezik, animacije dok skrolujete i forma za upit.</p>
-      </a>
-      <a class="work" id="primer-maks" href="radovi/tri-bodosa-maks/index.html">
-        <div class="phone"><span><img src="img/tri-bodosa/maks.webp" alt="Sajt „Tri bođoša“ u paketu Maks, na telefonu" loading="lazy" width="600" height="1108"></span></div>
-        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
-        <h3>Maks</h3>
-        <p>Sve iz paketa Pro, uz video na početku, poručivanje i rezervaciju stola.</p>
-      </a>
-    </div>
-  </section>
   <section class="sec" id="paketi">
     <div class="sec__head">
       <span class="eyebrow">Paketi i cene</span>
@@ -630,6 +602,35 @@ body{overflow-x:clip}
     </div>
     <p class="note pk__n"><b>Domen</b> (na primer vaslokal.rs) plaća se posebno, jednom godišnje, po ceni registra. Održavanje i izmene posle objave dogovaramo posebno. U paketu Maks prvih mesec dana izmena je uključeno.</p>
     <p data-kurs></p>
+  </section>
+
+  <!-- Primer Tri bođoša. Slike su samo u obliku telefona. -->
+  <section class="sec" id="primer">
+    <div class="sec__head">
+      <span class="eyebrow">Primer</span>
+      <h2>Isti restoran u tri paketa</h2>
+      <p>„Tri bođoša“ je izmišljen restoran. Otvorite njegov sajt u svakom paketu i odmah ćete videti razliku.</p>
+    </div>
+    <div class="works works--red">
+      <a class="work" href="radovi/tri-bodosa/index.html">
+        <div class="phone"><span><img src="img/tri-bodosa/osnovni.webp" alt="Sajt „Tri bođoša“ u paketu Osnovni, na telefonu" loading="lazy" width="600" height="1108"></span></div>
+        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
+        <h3>Osnovni</h3>
+        <p>Jedna stranica na srpskom: meni, radno vreme i poziv jednim dodirom.</p>
+      </a>
+      <a class="work" id="primer-pro" href="radovi/tri-bodosa-pro/index.html">
+        <div class="phone"><span><img src="img/tri-bodosa/pro.webp" alt="Sajt „Tri bođoša“ u paketu Pro, na telefonu" loading="lazy" width="600" height="1108"></span></div>
+        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
+        <h3>Pro</h3>
+        <p>Pet stranica i strani jezik, animacije dok skrolujete i forma za upit.</p>
+      </a>
+      <a class="work" id="primer-maks" href="radovi/tri-bodosa-maks/index.html">
+        <div class="phone"><span><img src="img/tri-bodosa/maks.webp" alt="Sajt „Tri bođoša“ u paketu Maks, na telefonu" loading="lazy" width="600" height="1108"></span></div>
+        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
+        <h3>Maks</h3>
+        <p>Sve iz paketa Pro, uz video na početku, poručivanje i rezervaciju stola.</p>
+      </a>
+    </div>
   </section>
 
   <section class="sec" id="radovi">
@@ -1036,7 +1037,7 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
 function on(){var r=box.getBoundingClientRect();sk.set({scroll:Math.max(0,Math.min(.6,-r.top/Math.max(1,r.height)))})}addEventListener('scroll',on,{passive:true});on()})();</script>
 <script>
 (function(){
-var keys=['sajtovi','mape','stalci','meni'],alias={radovi:'sajtovi',paketi:'sajtovi',sta:'sajtovi',naruci:'stalci'};
+var keys=['sajtovi','mape','stalci','meni'],alias={radovi:'sajtovi',primer:'sajtovi',paketi:'sajtovi',sta:'sajtovi',naruci:'stalci'};
 var btns=document.querySelectorAll('[data-t]');
 function show(k,scroll){
   keys.forEach(function(x){document.getElementById('p-'+x).hidden=x!==k});
