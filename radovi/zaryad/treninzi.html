@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>LEGACY — raspored grupnih treninga</title>
+<meta name="description" content="Trening traje sat vremena. Mesto u grupi čuvamo ako se javiš pre dolaska.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script>
+<style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<link rel="stylesheet" href="legacy.css">
+<script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M11 0 0 13h7l-2 9L18 8h-7l0-8z" fill="#d4ff3a"/></svg>LEGACY</a>
+    <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="treninzi.html" aria-current="page">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a></nav>
+    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="kontakt.html#join">Probni trening</a><button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
+
+<main id="top">
+  <section class="vrh" style="--sl:url(img/sala.webp)"><div class="wrap"><h1>Raspored za <span class="v">celu nedelju</span></h1><p class="muted">Trening traje sat vremena. Mesto u grupi čuvamo ako se javiš pre dolaska.</p></div></section>
+  <h2 class="skr">Treninzi</h2>
+  <section class="sec" id="raspored">
+    <div class="wrap">
+      <div class="dani" role="group" aria-label="Dan"><button type="button" data-d="1" aria-pressed="false">Pon</button><button type="button" data-d="2" aria-pressed="false">Uto</button><button type="button" data-d="3" aria-pressed="false">Sre</button><button type="button" data-d="4" aria-pressed="false">Čet</button><button type="button" data-d="5" aria-pressed="false">Pet</button><button type="button" data-d="6" aria-pressed="false">Sub</button></div>
+      <div class="ras">
+        <div class="ras__d" data-d="1"><h3>Ponedeljak</h3><ul><li data-t="07:00"><time>07:00</time><b>Funkcionalni</b><span data-ne-prevodi>Mina</span></li><li data-t="18:00"><time>18:00</time><b>Snaga</b><span data-ne-prevodi>Vuk</span></li><li data-t="19:30"><time>19:30</time><b>Boks</b><span data-ne-prevodi>Relja</span></li></ul></div>
+        <div class="ras__d" data-d="2"><h3>Utorak</h3><ul><li data-t="08:00"><time>08:00</time><b>Mobilnost</b><span data-ne-prevodi>Mina</span></li><li data-t="18:00"><time>18:00</time><b>Kondicija</b><span data-ne-prevodi>Relja</span></li><li data-t="19:30"><time>19:30</time><b>Snaga</b><span data-ne-prevodi>Vuk</span></li></ul></div>
+        <div class="ras__d" data-d="3"><h3>Sreda</h3><ul><li data-t="07:00"><time>07:00</time><b>Funkcionalni</b><span data-ne-prevodi>Mina</span></li><li data-t="18:00"><time>18:00</time><b>Snaga</b><span data-ne-prevodi>Vuk</span></li><li data-t="19:30"><time>19:30</time><b>Boks</b><span data-ne-prevodi>Relja</span></li></ul></div>
+        <div class="ras__d" data-d="4"><h3>Četvrtak</h3><ul><li data-t="08:00"><time>08:00</time><b>Mobilnost</b><span data-ne-prevodi>Mina</span></li><li data-t="18:00"><time>18:00</time><b>Kondicija</b><span data-ne-prevodi>Relja</span></li><li data-t="19:30"><time>19:30</time><b>Snaga</b><span data-ne-prevodi>Vuk</span></li></ul></div>
+        <div class="ras__d" data-d="5"><h3>Petak</h3><ul><li data-t="07:00"><time>07:00</time><b>Funkcionalni</b><span data-ne-prevodi>Mina</span></li><li data-t="18:00"><time>18:00</time><b>Boks</b><span data-ne-prevodi>Relja</span></li><li data-t="19:30"><time>19:30</time><b>Mobilnost</b><span data-ne-prevodi>Mina</span></li></ul></div>
+        <div class="ras__d" data-d="6"><h3>Subota</h3><ul><li data-t="10:00"><time>10:00</time><b>Funkcionalni</b><span data-ne-prevodi>Mina</span></li><li data-t="11:30"><time>11:30</time><b>Boks</b><span data-ne-prevodi>Relja</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Pronađi <span class="v">svoj trening</span></h2></div><div class="vrste">
+    <article class="rv"><img class="ft" src="img/snaga.webp" width="1200" height="900" alt="Čučanj sa šipkom" loading="lazy" decoding="async"><h3>Snaga</h3><p>Čučanj, potisak, mrtvo dizanje i rad sa bučicama. Za početnike i one koji već dižu.</p></article>
+    <article class="rv"><img class="ft" src="img/funkcionalni.webp" width="1200" height="900" alt="Vežba sa girjom" loading="lazy" decoding="async"><h3>Funkcionalni</h3><p>Girje, trake i vežbe sa sopstvenom težinom, jedna za drugom. Celo telo za sat vremena.</p></article>
+    <article class="rv"><img class="ft" src="img/boks.webp" width="960" height="1200" alt="Udarac u džak" loading="lazy" decoding="async"><h3>Boks</h3><p>Udarci, rad nogu i džak, bez sparinga. Predznanje nije potrebno.</p></article>
+    <article class="rv"><img class="ft" src="img/kondicija.webp" width="960" height="1200" alt="Veslanje na ergometru" loading="lazy" decoding="async"><h3>Kondicija</h3><p>Veslanje, bicikl i intervali, svako u svom tempu. Za više daha na stepenicama i na terenu.</p></article>
+    <article class="rv"><img class="ft" src="img/mobilnost.webp" width="960" height="1200" alt="Istezanje na podu sale" loading="lazy" decoding="async"><h3>Mobilnost</h3><p>Istezanje, disanje i vežbe za kukove, ramena i leđa. Prija posle sedenja i posle teškog treninga.</p></article>
+  </div></div></section>
+  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sec-head"><h2>Pre grupnog treninga</h2></div><div class="faq__list">
+    <details><summary>Da li moram da se javim za grupni trening?</summary><p>Da, jer u grupi ima mesta za 12 ljudi. Dovoljna je poruka ili poziv istog dana.</p></details>
+    <details><summary>Šta da ponesem?</summary><p>Čistu obuću za salu, peškir i flašu za vodu. Rukavice za boks imamo mi.</p></details>
+  </div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="free" style="margin-top:0"><div><h3>Prvi trening besplatno</h3><p>Dođi, probaj sprave i popričaj sa trenerom, pa odluči.</p></div><a class="btn" href="kontakt.html#join">Javi se <span class="arrow">→</span></a></div></div></section>
+</main>
+<footer><div class="wrap"><nav class="fut" aria-label="Sekcije"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav></div><div class="wrap"><span>Demo projekat, teretana je izmišljena.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči</a></span></div></footer>
+<div class="traka"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="btn btn-o" href="kontakt.html#join">Upit</a></div>
+<script src="legacy.js"></script>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>
