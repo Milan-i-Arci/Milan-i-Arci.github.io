@@ -146,3 +146,4 @@ h1{font-size:clamp(42px,6.4vw,100px)}h2{font-size:clamp(32px,4.2vw,62px)}
 @media(prefers-reduced-motion:reduce){.dan-sl img{transform:scale(1.08)}}
 .dan [aria-expanded=false] .sat{left:0;right:0;text-align:center;font-size:clamp(13px,1.15vw,17px)}
 @media(max-width:820px){.dan [aria-expanded=false] .sat{left:22px;right:auto;font-size:20px}[aria-expanded=true] .ime{bottom:128px}}
+@media(max-width:360px){.dan [aria-expanded=false] .ime b{font-size:21px}.dan [aria-expanded=false] .ime{left:88px}}
