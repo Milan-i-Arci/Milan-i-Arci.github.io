@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeroklub Sombor</title>
+<meta name="claude:search" content="Website of an aeromodelling club. A large sky photograph with a 3D glider that flies, comes apart into ribs and covering as you scroll, and assembles again. Visitors rotate 3D models of the contest classes, launch an indoor glider in a small game, follow the club history as a flight trace, and find contests, results, documents and a membership form in several languages. Similar to a sports club or flying club homepage.">
+<meta name="description" content="Aeroklub „Sombor” – vazduhoplovno modelarstvo od 1946. Škola modelarstva, međunarodna takmičenja Bačka kup i Bačka Indoor Open Kup (FAI Svetski kup), rezultati i istorija kluba.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aeroklub Sombor – od 1946. na nebu iznad Bačke">
+<meta property="og:description" content="Vazduhoplovno modelarstvo u Somboru: škola modelarstva, takmičenja, rezultati i istorija kluba.">
+<meta property="og:url" content="https://milan-i-arci.github.io/radovi/aeroklub/">
+<meta property="og:image" content="https://milan-i-arci.github.io/radovi/aeroklub/assets/img/og-slika.jpg">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsOrganization","name":"Aeroklub „Sombor”","alternateName":["AKSO","Aero klub Sombor","Aeroclub Sombor"],"url":"https://www.aeroklubsombor.com/","logo":"https://www.aeroklubsombor.com/assets/img/logo.svg","foundingDate":"1946","sport":"Aeromodelling","email":"somboraeroklub@gmail.com","telephone":"+381635166611","address":{"@type":"PostalAddress","streetAddress":"Venac vojvode Živojina Mišića 14","postalCode":"25000","addressLocality":"Sombor","addressCountry":"RS"},"memberOf":{"@type":"SportsOrganization","name":"Vazduhoplovni savez Vojvodine","url":"https://vsvojvodine.org/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#sadrzaj" data-i="skip">Preskoči na sadržaj</a>
+
+<!-- ============ ZAGLAVLJE ============ -->
+<header class="top" id="top">
+  <a class="brand" href="#pocetak" aria-label="Aeroklub Sombor">
+    <img src="assets/img/logo.svg" width="44" height="44" alt="">
+    <span>Aeroklub Sombor</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Glavni meni">
+    <a href="#o-klubu" data-i="nav1">O klubu</a>
+    <a href="#modelarstvo" data-i="nav3">Modelarstvo</a>
+    <a href="#takmicenja" data-i="nav4">Takmičenja</a>
+    <a href="#rezultati" data-i="nav5">Rezultati</a>
+    <a href="#istorija" data-i="nav6">Istorija</a>
+    <a href="#galerija" data-i="nav7">Galerija</a>
+    <a href="#dokumenti" data-i="nav8">Dokumenti</a>
+    <a href="#kontakt" data-i="nav9">Kontakt</a>
+    <a class="menu-cta" href="#clanstvo" data-i="ctaJoin">Postani član</a>
+  </nav>
+  <div class="lang" id="lang">
+    <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Izaberi jezik / Select language">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 2.8c2.6 2.6 3.8 5.8 3.8 9.2s-1.2 6.6-3.8 9.2M12 2.8C9.4 5.4 8.2 8.6 8.2 12s1.2 6.6 3.8 9.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span id="langCode">SR</span>
+    </button>
+    <ul class="lang-list" id="langList" role="listbox" hidden></ul>
+  </div>
+  <a class="btn cta-top" href="#clanstvo" data-i="ctaJoin">Postani član</a>
+  <button class="burger" id="burger" aria-controls="menu" aria-expanded="false" aria-label="Meni"><span></span><span></span></button>
+</header>
+
+<div class="lang-hint" id="langHint" hidden>
+  <span id="langHintText"></span>
+  <button class="btn btn-sm" id="langHintYes"></button>
+  <button class="x" id="langHintNo" aria-label="Zatvori"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8"/></svg></button>
+</div>
+
+<main id="sadrzaj">
+
+<!-- ============ LET: NASLOVNA + O KLUBU ============
+     Jedna scena: jedrilica kruži, stiže u radionicu, rastavi se, sastavi i odleti. -->
+<div class="flight" id="flight">
+  <div class="stage-run" aria-hidden="true"><div class="stage">
+    <img class="sky" id="sky" src="assets/img/foto/nebo.webp" alt="" fetchpriority="high">
+    <canvas id="heroCv"></canvas>
+    <div class="hl-box no-tr" id="heroLab"><svg></svg></div>
+  </div></div>
+
+  <section class="hero" id="pocetak">
+    <h1 data-i="heroTitle">Od 1946. na nebu iznad Bačke</h1>
+    <div class="hero-foot">
+      <p data-i="heroLead">Kod nas deca i odrasli grade avione svojim rukama, od prvog crteža do prvog leta. Organizujemo međunarodna takmičenja i nastavljamo osam decenija vazduhoplovne tradicije.</p>
+      <div class="row">
+        <a class="btn btn-ink" href="#clanstvo" data-i="ctaJoin">Postani član</a>
+        <a class="btn btn-line" href="#takmicenja" data-i="heroCta2">Kalendar takmičenja</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="o-klubu">
+    <div class="step">
+      <h2 data-i="aboutTitle">Klub u kojem se uči da se leti</h2>
+      <p data-i="aboutP1">Počelo je krajem 1946. godine, sa jednom modelarskom sekcijom. Danas subotom uveče za istim stolom sede početnici i takmičari koji su Sombor predstavljali na evropskim i svetskim prvenstvima.</p>
+      <p data-i="aboutP1b">Krilo se crta, seče, lepi i presvlači rukom. Onda se čeka miran vazduh.</p>
+    </div>
+    <div class="step" id="stepParts">
+      <h2 data-i="aboutT2">Od balze, strpljenja i preciznosti</h2>
+      <dl class="values">
+        <div><dt data-i="v1t">Bezbednost na prvom mestu</dt><dd data-i="v1">Svaki let se planira, a svaki početnik leti uz instruktora.</dd></div>
+        <div><dt data-i="v2t">Deca i mladi</dt><dd data-i="v2">Škola modelarstva uči fiziku, strpljenje i rad rukama.</dd></div>
+        <div><dt data-i="v3t">Tradicija</dt><dd data-i="v3">Osam decenija znanja koje se prenosi sa generacije na generaciju.</dd></div>
+        <div><dt data-i="v4t">Fer-plej</dt><dd data-i="v4">Takmičimo se po pravilima FAI, uz prijateljstvo sa klubovima iz regiona.</dd></div>
+      </dl>
+    </div>
+    <div class="step">
+      <p class="big" data-i="aboutP2">Svake godine organizujemo međunarodna takmičenja na koja dolaze takmičari iz Mađarske, Hrvatske, Bosne i Hercegovine, Slovenije i Švajcarske. Naši članovi su nastupali na svetskim i evropskim prvenstvima i donosili medalje Srbiji.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ DANAS: SLEDEĆI DOGAĐAJ + VETAR ============ -->
+<section class="today" aria-label="Danas">
+  <article class="next" id="nextEvent">
+    <h2 data-i="nextTitle">Sledeće takmičenje</h2>
+    <div id="nextBody"></div>
+  </article>
+  <article class="wx" id="wx">
+    <canvas id="windCv" aria-hidden="true"></canvas>
+    <h2 data-i="wxTitle">Uslovi za letenje danas iznad Sombora</h2>
+    <p class="wx-verdict" id="wxVerdict" data-i="wxLoading">Učitavam prognozu…</p>
+    <dl class="wx-list">
+      <div><dt data-i="wxWind">Vetar</dt><dd id="wxW">–</dd></div>
+      <div><dt data-i="wxGust">Udari</dt><dd id="wxG">–</dd></div>
+      <div><dt data-i="wxTemp">Temperatura</dt><dd id="wxT">–</dd></div>
+      <div><dt data-i="wxRain">Padavine</dt><dd id="wxR">–</dd></div>
+    </dl>
+    <p class="fine" data-i="wxNote">Prognoza: Open-Meteo. Za slobodan let napolju najbolje je ispod 15 km/h.</p>
+  </article>
+</section>
+
+<!-- ============ SEKCIJA I BROJKE ============ -->
+<section class="shop" id="sekcija">
+  <figure class="shop-pic"><img src="assets/img/foto/gradnja.webp" alt="" width="1600" height="1066" loading="lazy"></figure>
+  <div class="shop-txt" data-bgs>
+    <div class="bgs bgs-in" aria-hidden="true"><canvas data-bg="balza"></canvas></div>
+    <h2 data-i="sec1t">Modelarska sekcija</h2>
+    <p class="big" data-i="sec1">Srce kluba. Slobodan let (F1A, F1B, F1C, F1H, F1N, F1T), RC modeli, dronovi, makete i školski modeli za najmlađe. Radi subotom uveče.</p>
+    <dl class="ledger">
+      <div><dt data-br>1946.</dt><dd data-i="st1">godina osnivanja modelarske sekcije</dd></div>
+      <div><dt>30</dt><dd data-i="st2">izdanja Bačka kupa</dd></div>
+      <div><dt>11</dt><dd data-i="st3">izdanja Bačka Indoor Open kupa, kola FAI Svetskog kupa</dd></div>
+      <div><dt>60+</dt><dd data-i="st4">takmičara iz 5 zemalja u Somboru, april 2026.</dd></div>
+      <div><dt>~110</dt><dd data-i="st5">pilota obučeno u centru za obuku 1977–1992.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ MODELARSTVO: 3D KLASE ============ -->
+<section class="models" id="modelarstvo">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="presvlaka"></canvas></div>
+  <header class="wrap head">
+    <h2 data-i="modTitle">Upoznaj klase modela</h2>
+    <p data-i="modIntro">Svaka klasa ima više modela. Otvori model, zumiraj ga, skini presvlaku, izdvoji svako rebro ili deo motora, pa ga pusti da poleti.</p>
+  </header>
+  <div class="ex-list" id="exList" role="tablist" aria-label="Klase"></div>
+  <div class="ex-stage" data-gl>
+    <span class="ex-code no-tr" id="exCode" aria-hidden="true"></span>
+    <canvas id="exCv" role="img" aria-label="3D model"></canvas>
+    <div class="ex-tags no-tr" id="exTags"></div>
+    <div id="exQ"></div>
+  </div>
+  <div class="wrap ex-panel" id="exPanel" role="tabpanel" aria-live="polite"></div>
+  <div class="wrap quiz" id="kviz">
+    <h3 data-i="quizTitle">Koja disciplina je za tebe?</h3>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ LANSIRANJE U HALI ============ -->
+<section class="hall" id="igra">
+  <canvas id="game" aria-label="Lansiranje sobne jedrilice"></canvas>
+  <div class="hall-txt">
+    <h2 data-i="gameTitle">Lansiraj F1T jedrilicu</h2>
+    <p data-i="gameIntro">Povuci gumu katapulta unazad i pusti. Model se penje, pa polako kruži kroz halu. Kao na pravom takmičenju imaš tri leta, a računa se najbolji.</p>
+  </div>
+  <div class="hall-bar">
+    <p class="game-msg" id="gMsg" role="status" data-i="gameStart">Povuci model da započneš</p>
+    <dl>
+      <div><dt data-i="gameBest">Najbolji let</dt><dd id="gBest">0,0 s</dd></div>
+      <div><dt data-i="gameRecord">Tvoj rekord</dt><dd id="gRec">0,0 s</dd></div>
+      <div><dt data-i="gameFlights">Letovi</dt><dd id="gLeft">0 / 3</dd></div>
+    </dl>
+    <button class="btn btn-line-inv g-fast" id="gFast" type="button" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/></svg><span data-i="gameFast">Ubrzaj let</span><b id="gRate">1×</b></button>
+    <button class="btn btn-line-inv" id="gReset" data-i="gameReset">Nova serija</button>
+  </div>
+</section>
+<aside class="wr"><div class="wrap">
+  <h3 data-i="wrTitle">Koliko dugo lete najbolji</h3>
+  <dl>
+    <div><dt>1:52</dt><dd><b data-i="wr1t">F1N, svetski rekord</b><span data-i="wr1">Stan Buddenbohm, SAD, Tastin 2011. Jedrilica bačena rukom, bez ikakvog pogona.</span><a href="https://www-2025.fai.org/node/179388" rel="noopener" target="_blank" data-i="src">izvor</a></dd></div>
+    <div><dt>1:12</dt><dd><b data-i="wr2t">F1N, rekord Srbije</b><span data-i="wr2">Stefan Pavelka, Beogradski sajam 2017.</span><a href="https://sajam.rs/en/the-national-flying-record-accomplished/" rel="noopener" target="_blank" data-i="src">izvor</a></dd></div>
+    <div><dt>35,0 s</dt><dd><b data-i="wr3t">F1T, najbolji let u hali od 15 m</b><span data-i="wr3">Tom Sova, međunarodno F1T takmičenje na daljinu 2026/27. Zvaničan svetski rekord za F1T nismo pronašli u bazi FAI.</span><a href="https://www.indoorfreeflight.com/F1T_scores_2027.pdf" rel="noopener" target="_blank" data-i="src">izvor</a></dd></div>
+  </dl>
+</div></aside>
+
+<!-- ============ TAKMIČENJA ============ -->
+<section class="comp" id="takmicenja">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="polja"></canvas></div>
+  <div class="wrap">
+    <header class="head">
+      <h2 data-i="compTitle">Takmičenja u Somboru</h2>
+      <p data-i="compIntro">Bačka kup na otvorenom, Bačka Indoor Open Kup u hali i RC takmičenja F3K i F3L. Svi raspisi, satnice i kotizacije na jednom mestu.</p>
+    </header>
+    <div class="sheet">
+      <div class="filters" id="compFilters" role="group" aria-label="Filter"></div>
+      <div class="events" id="events"></div>
+    </div>
+  </div>
+  <aside class="foreign">
+    <div>
+      <h3 data-i="forTitle">Dolazite na takmičenje iz inostranstva?</h3>
+      <ul>
+        <li data-i="for1">Prijave i pitanja: Stevan Janović, +381 63 516 611, somboraeroklub@gmail.com (srpski, engleski).</li>
+        <li data-i="for2">Kotizacija se plaća na licu mesta pre početka takmičenja ili uplatom na račun kluba.</li>
+        <li data-i="for3">U Somboru postoje hoteli i privatni smeštaj. Za preporuke nam se slobodno javite.</li>
+        <li data-i="for4">Sombor se nalazi u blizini granica sa Hrvatskom i Mađarskom.</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ REZULTATI ============ -->
+<section class="results" id="rezultati">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="tunel"></canvas></div>
+  <div class="wrap">
+    <h2 data-i="resTitle">Rezultati i uspesi</h2>
+    <ul class="honours">
+      <li><b data-br>2011.</b><span data-i="md1">Ekipno zlato, Evropsko prvenstvo za juniore, F1B</span><i>Nikola Đorđević</i></li>
+      <li><b data-br>2018.</b><span data-i="md2">Ekipno srebro, Evropsko prvenstvo, F1C</span><i>Stevan Janović</i></li>
+      <li><b data-br>2012.</b><span data-i="md3">4. mesto, Evropsko prvenstvo, F1E</span><i>Stevan Janović</i></li>
+      <li><b data-br>2011, 2022.</b><span data-i="md4">„Zlatni orao” Vazduhoplovnog saveza Srbije</span><i>Slobodan Terzić, Stefan Nastasić</i></li>
+    </ul>
+    <div class="res-box">
+    <div class="res-tools">
+      <label><span data-i="fYear">Godina</span><select id="rYear"></select></label>
+      <label><span data-i="fClass">Klasa</span><select id="rClass"></select></label>
+      <label><span data-i="fLevel">Nivo</span><select id="rLevel"></select></label>
+      <label class="grow"><span data-i="fSearch">Pretraga po imenu</span><input id="rSearch" type="search" data-i-ph="fSearchPh" placeholder="npr. Janović"></label>
+    </div>
+    <table class="res">
+      <thead><tr><th data-i="thYear">God.</th><th data-i="thPlace">Plasman</th><th data-i="thName">Takmičar</th><th data-i="thClass">Klasa</th><th data-i="thComp">Takmičenje</th></tr></thead>
+      <tbody id="rBody"></tbody>
+    </table>
+    <div class="res-end"><p class="fine" id="rCount"></p><button class="btn btn-line" id="resMore">Prikaži sve</button></div>
+    <p class="fine" data-i="resNote">Kompletna arhiva rezultata sa svih takmičenja u zemlji i inostranstvu se priprema i biće objavljena uskoro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ISTORIJA: BAROGRAM ============ -->
+<section class="hist" id="istorija">
+  <div class="hist-pin">
+    <header class="wrap head">
+      <h2 data-i="histTitle">Osam decenija na nebu</h2>
+      <div>
+        <p data-i="histIntro">Od prve jedrilice na Jarošu do kola FAI Svetskog kupa u hali „Mostonga”.</p>
+        <div class="filters" id="eraFilters" role="group"></div>
+      </div>
+    </header>
+    <div class="baro" id="baro" tabindex="0" role="region" aria-label="Istorija kluba">
+      <div class="baro-track" id="baroTrack">
+        <svg id="baroSvg" aria-hidden="true"></svg>
+        <canvas id="baroCv" width="260" height="180" aria-hidden="true"></canvas>
+        <ol id="timeline"></ol>
+      </div>
+    </div>
+    <p class="wrap fine" data-i="histCurve">Visina krive prikazuje uspone i padove kluba, kao barogram jednog leta. Nije merenje.</p>
+  </div>
+</section>
+
+<!-- ============ GALERIJA ============ -->
+<section class="gal" id="galerija">
+  <div class="wrap">
+    <header class="head">
+      <h2 data-i="galTitle">Galerija</h2>
+      <div>
+        <p id="galNote"></p>
+        <p class="albums"><span data-i="galAlbums">Postojeći foto-albumi kluba:</span> <span id="albums"></span></p>
+      </div>
+    </header>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- ============ VESTI ============ -->
+<section class="newsband" id="vesti">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="svetlo"></canvas></div>
+  <div class="wrap">
+    <h2 data-i="newsTitle">Vesti</h2>
+    <div class="news" id="news"></div>
+    <button class="btn btn-line" id="newsMore" data-i="newsMore">Prikaži sve vesti</button>
+  </div>
+</section>
+
+<!-- ============ ČLANSTVO ============ -->
+<section class="join" id="clanstvo">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="zalazak"></canvas></div>
+  <header class="wrap join-top">
+    <h2 data-i="memTitle">Postani član</h2>
+    <p class="price"><b data-br>1.000 RSD</b> <span data-i="perMonth">mesečno</span></p>
+    <p data-i="memP">Mesečna članarina je ista za sve i obuhvata rad u klubu, materijal i obuku za osnovne modele.</p>
+    <p id="termini"></p>
+    <a class="btn btn-sm" href="#form" data-i="formTitle">Prijava za članstvo</a>
+  </header>
+  <div class="wrap join-grid">
+    <div>
+      <ol class="steps">
+        <li data-i="mem1">Popuni prijavu ili se javi telefonom.</li>
+        <li data-i="mem2">Dođi na sastanak sekcije i upoznaj instruktore.</li>
+        <li data-i="mem3">Predaj pristupnicu, za maloletne i saglasnost roditelja.</li>
+        <li data-i="mem4">Upravni odbor potvrđuje članstvo i počinješ sa radom.</li>
+      </ol>
+      <div class="first" id="prvi-dolazak">
+        <h3 data-i="fvTitle">Prvi dolazak</h3>
+        <dl>
+          <div><dt data-i="fvWhen">Kada</dt><dd data-i="fvWhenT">Subotom uveče, tokom cele godine</dd></div>
+          <div><dt data-i="fvWhere">Gde</dt><dd>Venac vojvode Živojina Mišića 14, Sombor</dd></div>
+          <div><dt data-i="fvBring">Ponesi</dt><dd data-i="fvBringT">Ništa, materijal je u klubu</dd></div>
+          <div><dt data-i="fvAsk">Traži</dt><dd>Stevan Janović, 063/516-611</dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Venac+vojvode+%C5%BDivojina+Mi%C5%A1i%C4%87a+14+Sombor" rel="noopener" target="_blank" data-i="fvRoute">Putanja do kluba</a>
+          <a class="btn btn-line" href="tel:+381635166611" data-i="fvCall">Pozovi</a>
+        </div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <h3 data-i="formTitle">Prijava za članstvo</h3>
+      <div class="two">
+        <label><span data-i="fFirst">Ime</span><input id="fIme" name="ime" required autocomplete="given-name"></label>
+        <label><span data-i="fLast">Prezime</span><input id="fPrezime" name="prezime" required autocomplete="family-name"></label>
+        <label><span data-i="fBirth">Datum rođenja</span><input id="fRodj" name="datum_rodjenja" type="date" required></label>
+        <label><span data-i="fPhone">Telefon</span><input id="fTel" name="telefon" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label><span data-i="fEmail">E-pošta</span><input id="fMail" name="email" type="email" required autocomplete="email"></label>
+      <fieldset class="parent" id="parent" hidden>
+        <legend data-i="fParent">Podaci roditelja ili staratelja</legend>
+        <div class="two">
+          <label><span data-i="fPName">Ime i prezime roditelja</span><input id="fRod" name="roditelj"></label>
+          <label><span data-i="fPPhone">Telefon roditelja</span><input id="fRodTel" name="roditelj_telefon" type="tel"></label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <label><span data-i="fSection">Šta te zanima?</span>
+          <select id="fSek" name="sekcija">
+            <option value="modelarstvo" data-i="o1">Modelarstvo – škola za decu</option>
+            <option value="slobodni-let" data-i="o2">Modelarstvo – slobodni let (F1)</option>
+            <option value="rc" data-i="o3">RC modeli i dronovi</option>
+            <option value="makete" data-i="o4">Makete</option>
+            <option value="podrska" data-i="o7">Želim da podržim klub</option>
+          </select></label>
+        <label><span data-i="fExp">Iskustvo</span>
+          <select id="fIsk" name="iskustvo">
+            <option value="nema" data-i="e1">Bez iskustva</option>
+            <option value="malo" data-i="e2">Pravio/la sam modele</option>
+            <option value="takmicar" data-i="e3">Takmičio/la sam se</option>
+          </select></label>
+      </div>
+      <label><span data-i="fMsg">Poruka (nije obavezno)</span><textarea id="fPor" name="poruka" rows="3"></textarea></label>
+      <label class="check"><input id="fOk" type="checkbox" required><span data-i="fConsent">Saglasan/na sam da Aeroklub „Sombor” obrađuje ove podatke isključivo radi učlanjenja, u skladu sa Zakonom o zaštiti podataka o ličnosti.</span></label>
+      <button class="lnk" type="button" data-priv data-i="privT">Zaštita podataka</button>
+      <p class="err" id="fErr" role="alert"></p>
+      <button class="btn btn-ink btn-wide" type="submit" data-i="fSend">Pošalji prijavu</button>
+      <div class="sent" id="sent" hidden></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ DOKUMENTI ============ -->
+<section class="docband" id="dokumenti">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="plan"></canvas></div>
+  <div class="wrap">
+    <header class="head">
+      <h2 data-i="docTitle">Dokumenti</h2>
+      <label class="docsearch"><span data-i="docSearch">Pretraži dokumente</span><input id="dSearch" type="search"></label>
+    </header>
+    <div class="docs" id="docs"></div>
+  </div>
+</section>
+
+<!-- ============ ČESTA PITANJA ============ -->
+<section class="askband" id="pitanja">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="senke"></canvas></div>
+  <div class="wrap ask-grid">
+    <div class="ask-side">
+      <h2 data-i="faqTitle">Česta pitanja</h2>
+      <p class="big" data-i="faqMore">Nema odgovora koji tražiš? Pozovi ili piši.</p>
+      <p class="ask-con"><a href="tel:+381635166611">063/516-611</a><a href="mailto:somboraeroklub@gmail.com">somboraeroklub@gmail.com</a></p>
+    </div>
+    <div class="faq" id="faq">
+        <details><summary data-i="q5">Kada i gde se okupljate?</summary><p data-i="a5">Svake subote uveče, tokom cele godine, u sedištu kluba: Venac vojvode Živojina Mišića 14. Pre prvog dolaska pozovi Stevana Janovića na 063/516-611, da te neko sačeka.</p></details>
+        <details><summary data-i="q1">Od koliko godina dete može da počne?</summary><p data-i="a1">Školski modeli i F1T su pravljeni za decu od prvih razreda osnovne škole. Najmlađa takmičarska kategorija na našim takmičenjima su deca do 10 godina.</p></details>
+        <details><summary data-i="q4">Mogu li da se učlanim kao odrasla osoba bez iskustva?</summary><p data-i="a4">Naravno. Klub ima redovne, podržavajuće i počasne članove. Početnici svih uzrasta su dobrodošli.</p></details>
+        <details><summary data-i="q2">Da li treba nešto da kupim za početak?</summary><p data-i="a2">Za prvi dolazak nije potrebno ništa posebno. Šta treba za prvi model, reći će instruktori.</p></details>
+        <details><summary data-i="q6">Koliko košta članstvo i kako se plaća?</summary><p data-i="a6">Članarina je 1.000 dinara mesečno i ista je za sve. Plaća se u gotovini, a obuhvata rad u klubu, materijal i obuku za osnovne modele.</p></details>
+        <details><summary data-i="q3">Da li je modelarstvo bezbedno?</summary><p data-i="a3">Da. Rad sa alatom i letenje odvijaju se pod nadzorom instruktora i po pravilima Vazduhoplovnog saveza.</p></details>
+        <details><summary data-i="q7">Šta je potrebno za učlanjenje maloletnih?</summary><p data-i="a7">Popunjena pristupnica i saglasnost roditelja ili staratelja. Pristupnicu možeš da odštampaš čim popuniš prijavu na ovoj strani.</p></details>
+        <details><summary data-i="q8">Da li je za takmičenja potreban lekarski pregled?</summary><p data-i="a8">Ne. Za takmičenja u vazduhoplovnom modelarstvu lekarski pregled nije potreban.</p></details>
+        <details><summary data-i="q9">Gde letite?</summary><p data-i="a9">Napolju na terenu Rančevo kod Sombora, a sobne modele u sportskim halama. Nedavna takmičenja u hali bila su u Somboru i Ruskom Krsturu.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="contactband" id="kontakt">
+  <div class="bgs" aria-hidden="true"><canvas data-bg="sken"></canvas></div>
+  <div class="wrap">
+    <h2 data-i="conTitle">Kontakt</h2>
+    <div class="con-grid">
+      <div class="con-main">
+        <a class="con-big" href="tel:+381635166611">063/516-611</a>
+        <a class="con-big" href="mailto:somboraeroklub@gmail.com">somboraeroklub@gmail.com</a>
+        <dl class="contact">
+          <div><dt data-i="cAddr">Sedište</dt><dd>Venac vojvode Živojina Mišića 14<br>25000 Sombor, Srbija</dd></div>
+          <div><dt data-i="cPhone">Telefon</dt><dd><a href="tel:+381635166611">063/516-611</a> (Stevan Janović)<br><a href="tel:+38125424190">025/424-190</a></dd></div>
+          <div><dt data-i="cBank">Račun</dt><dd>325-9500600021460-78 (OTP banka)</dd></div>
+        </dl>
+        <div class="row" id="social"></div>
+      </div>
+      <div>
+        <h3 data-i="peopleTitle">Rukovodstvo i kontakt osobe</h3>
+        <div class="people" id="people"></div>
+        <p class="fine" data-i="peopleNote">Organi kluba po Statutu: Skupština, Upravni odbor, Nadzorni odbor, predsednik i sekretar.</p>
+      </div>
+      <div>
+        <h3 data-i="placesTitle">Gde letimo</h3>
+        <ul class="places" id="places">
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Venac+vojvode+%C5%BDivojina+Mi%C5%A1i%C4%87a+14+Sombor" rel="noopener" target="_blank"><b data-i="p1">Sedište kluba</b><span>Venac vojvode Živojina Mišića 14</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Sportska+hala+Mostonga+Apatinski+put+80+Sombor" rel="noopener" target="_blank"><b data-i="p2">Sportska hala „Mostonga”</b><span data-i="p2s">Apatinski put 80 · sobne klase F1N i F1T</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Ran%C4%8Devo+Sombor" rel="noopener" target="_blank"><b data-i="p3">Modelarski teren „Rančevo”</b><span data-i="p3s">kod Sombora · Bačka kup, F3K i F3L</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Sportska+hala+Rusinska+63+Ruski+Krstur" rel="noopener" target="_blank"><b data-i="p4">Sportska hala Ruski Krstur</b><span data-i="p4s">Rusinska 63 · Sombor Open</span></a></li>
+        </ul>
+        <p class="fine" data-i="mapNote">Klik otvara lokaciju u Google mapama.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PODNOŽJE ============ -->
+<footer class="foot">
+  <div class="foot-sky" data-bgs aria-hidden="true"><canvas data-bg="akro"></canvas></div>
+  <div class="wrap foot-in">
+    <p class="foot-line" data-i="footP">Aeroklub „Sombor”. Vazduhoplovno modelarstvo od 1946.</p>
+    <div class="foot-cols">
+      <nav aria-label="Brzi linkovi">
+        <a href="#o-klubu" data-i="nav1">O klubu</a><a href="#takmicenja" data-i="nav4">Takmičenja</a><a href="#rezultati" data-i="nav5">Rezultati</a><a href="#clanstvo" data-i="ctaJoin">Postani član</a><a href="#pitanja" data-i="faqTitle">Česta pitanja</a><a href="#kontakt" data-i="nav9">Kontakt</a>
+        <button class="lnk" type="button" data-priv data-i="privT">Zaštita podataka</button>
+      </nav>
+      <div>
+        <p data-i="fedTitle">Članica saveza</p>
+        <a href="https://vsvojvodine.org/" rel="noopener">Vazduhoplovni savez Vojvodine</a>
+        <span>Vazduhoplovni savez Srbije</span>
+        <a class="no-tr" href="https://www.fai.org/" rel="noopener">FAI – Fédération Aéronautique Internationale</a>
+      </div>
+      <p class="credits"><span data-i="credits">Ilustrativne fotografije: Unsplash,</span> <span class="no-tr">Rodion Kutsaiev, Code Stormer, Carlos Garcia Hansen, Maël Balland, Matthieu Rochette, Sveta Fedarava, Walter Sturn, Raquel Pedrotti</span><br><span data-i="credits3d">3D let: ljudi, pokreti i materijali iz slobodnih zbirki</span> <span class="no-tr"><a href="https://www.makehumancommunity.org/" rel="noopener" target="_blank">MakeHuman</a>, <a href="https://mocap.cs.cmu.edu/" rel="noopener" target="_blank">mocap.cs.cmu.edu</a>, <a href="https://polyhaven.com/" rel="noopener" target="_blank">Poly Haven</a></span></p>
+    </div>
+    <div class="made">
+      <p class="made-by" data-i="madeBy">Sajt je napravio Milan Medić</p>
+      <a href="https://milan-i-arci.github.io/" rel="noopener" target="_blank">
+        <b data-i="want">Želite li i vi ovakav sajt?</b>
+        <span><span data-i="see">Pogledajte naše ostale radove i javite nam se za vaš sajt</span> <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+      </a>
+    </div>
+    <p class="copy"><span>© <span id="year">2026</span> Aeroklub „Sombor”</span> <a href="#top" data-i="toTop">Na vrh</a></p>
+  </div>
+</footer>
+
+<dialog class="modal" id="modal"><button class="x" id="modalX" aria-label="Zatvori"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8"/></svg></button><div id="modalBody"></div></dialog>
+
+<dialog class="modal priv" id="priv" aria-labelledby="privT"><button class="x" id="privX" aria-label="Zatvori"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <h2 id="privT" data-i="privT">Zaštita podataka</h2>
+  <p data-i="priv1">Aeroklub „Sombor” podatke iz prijave koristi isključivo za učlanjenje. Ne koriste se za reklame.</p>
+  <p data-i="priv2">Prijava stiže na e-poštu kluba. Za maloletne se upisuje i roditelj ili staratelj.</p>
+  <p data-i="priv3">Sajt nema reklame ni kolačiće za praćenje. U tvom pregledaču pamti samo izabrani jezik, kvalitet prikaza i rezultate u igri.</p>
+  <p data-i="priv4">Vremenska prognoza se učitava sa servisa Open-Meteo. Spoljni linkovi vode na sajtove koji imaju svoja pravila.</p>
+  <p data-i="priv5">Za uvid, ispravku ili brisanje podataka piši na somboraeroklub@gmail.com.</p>
+</dialog>
+
+<script src="data/sadrzaj.js"></script>
+<script src="data/discipline.js"></script>
+<script src="assets/js/lang/sr.js"></script>
+<script src="assets/js/modeli/sr.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/model3d.js"></script>
+<script src="assets/js/aks3d.js"></script>
+<script src="assets/js/igra.js"></script>
+<script src="assets/js/scene.js"></script>
+<script src="../../js/klub-jezik.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
