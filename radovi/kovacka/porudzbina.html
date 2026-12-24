@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porudžbina · Kovačka radionica Lukači Pap</title>
+<meta name="description" content="Opišite kapiju, ogradu ili popravku i dobijte spremnu poruku za radionicu.">
+<meta property="og:title" content="Porudžbina · Kovačka radionica Lukači Pap">
+<meta property="og:description" content="Opišite kapiju, ogradu ili popravku i dobijte spremnu poruku za radionicu.">
+<meta property="og:image" content="https://milan-i-arci.github.io/radovi/kovacka/img/deljenje.jpg">
+<meta property="og:url" content="https://milan-i-arci.github.io/radovi/kovacka/porudzbina.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://milan-i-arci.github.io/radovi/kovacka/porudzbina.html">
+<meta name="theme-color" content="#121314">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 60%22%3E%3Crect width=%2260%22 height=%2260%22 rx=%2212%22 fill=%22%23121314%22/%3E%3Cpath d=%22M8 18h32l12 5c-2 6-8 9-15 9v4l8 9H18l7-9v-5c-9-1-15-6-17-13z%22 fill=%22%23ff7a1a%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../js/meni.css">
+<link rel="stylesheet" href="stil.css">
+<script src="../../js/jezik-rano.js" data-sajt="kovacka"></script>
+</head>
+<body class="s-porudzbina">
+<a class="preskoci" href="#sadrzaj">Pređi na sadržaj</a>
+<div class="napomena">Predlog sajta za kovačku radionicu Andree Lukači Pap, nije zvanični sajt.</div>
+<header class="vrh"><a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 40" width="42" aria-hidden="true"><path d="M2 8h30l14 5c-2 6-8 9-16 9v5l8 9H12l7-9v-6C10 20 4 15 2 8z" fill="currentColor"/></svg><span data-ne-prevodi>Lukači Pap</span></a><nav id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="radovi.html">Šta kujemo</a><a href="zanat.html">Zanat</a><a href="tvrdjava.html">Tvrđava</a><a href="porudzbina.html" aria-current=page>Porudžbina</a><a href="privatnost.html">Privatnost</a></nav><div data-jezik class="kratko"></div><a class="dugme akc cta" href="porudzbina.html">Opišite šta vam treba</a><button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Glavni meni"><i></i><i></i></button></header>
+<main id="sadrzaj">
+<section class="por"><div><h1>Šta da iskujemo?</h1><p>Popunite šta znate. Sajt sastavi poruku koju kopirate i pošaljete radionici.</p><h2>Pripremite i</h2><ul><li>Sliku mesta ili starog komada</li><li>Širinu i visinu u centimetrima</li><li>Crtež, makar i na salveti</li></ul><p class="sitno">Broj telefona radionice dodajemo kad ga porodica potvrdi.</p></div>
+<form novalidate data-upit="Upit za kovačku radionicu Lukači Pap">
+<div class="polje "><label for="sta">Šta vam treba</label><select id="sta" name="sta" data-p="Predmet"><option data-sr="kapija">Kapija</option><option data-sr="ograda">Ograda</option><option data-sr="kvaka, šarka ili kuka">Kvaka, šarka ili kuka</option><option data-sr="svećnjak ili poklon">Svećnjak ili poklon</option><option data-sr="popravka starog">Popravka starog gvožđa</option></select></div><div class="polje "><label for="gde">Gde se postavlja</label><select id="gde" name="gde" data-p="Mesto"><option data-sr="kuća ili stan">Kuća ili stan</option><option data-sr="dvorište">Dvorište</option><option data-sr="crkva ili zaštićena zgrada">Crkva ili zaštićena zgrada</option><option data-sr="ništa se ne ugrađuje">Ništa se ne ugrađuje</option></select></div>
+<div class="polje "><label for="sir">Širina u cm <small>ako znate</small></label><input id="sir" name="sir" data-p="Širina u cm" type="number" inputmode="numeric" min="1" max="3000"></div><div class="polje "><label for="vis">Visina u cm <small>ako znate</small></label><input id="vis" name="vis" data-p="Visina u cm" type="number" inputmode="numeric" min="1" max="1000"></div>
+<div class="polje "><label for="ime">Ime</label><input id="ime" name="ime" data-p="Ime" autocomplete="name" required><p class="greska" id="g-ime" hidden>Upišite ime.</p></div><div class="polje "><label for="tel">Telefon</label><input id="tel" name="tel" data-p="Telefon" type="tel" inputmode="tel" autocomplete="tel" required><p class="greska" id="g-tel" hidden>Upišite broj na koji radionica može da odgovori.</p></div>
+<div class="polje siroko"><label for="napomena">Napomena <small>nije obavezno</small></label><textarea id="napomena" name="napomena" data-p="Napomena" rows="3" placeholder="Šara, rok, stara kapija na koju treba da liči…"></textarea></div><div class="siroko dugmad"><button class="dugme akc" type="submit" value="tekst">Sastavite poruku</button></div><p class="siroko sitno">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
+<div class="siroko spremno" data-spremno tabindex="-1" hidden><h2>Poruka je spremna</h2><p>Kopirajte tekst, dodajte slike i pošaljite ga radionici.</p><pre data-ne-prevodi></pre><button type="button" class="dugme" data-kopiraj><span class="a">Kopirajte poruku</span><span class="b">Kopirano</span></button></div></form></section>
+</main>
+<footer><div class="f-red"><a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 40" width="42" aria-hidden="true"><path d="M2 8h30l14 5c-2 6-8 9-16 9v5l8 9H12l7-9v-6C10 20 4 15 2 8z" fill="currentColor"/></svg><span data-ne-prevodi>Lukači Pap</span></a><address>Petrovaradinska tvrđava<br>Novi Sad</address><nav aria-label="Dno strane"><a href="index.html">Početna</a><a href="radovi.html">Šta kujemo</a><a href="zanat.html">Zanat</a><a href="tvrdjava.html">Tvrđava</a><a href="porudzbina.html" aria-current=page>Porudžbina</a><a href="privatnost.html">Privatnost</a></nav></div>
+<div class="f-dno"><span>Fotografije zanata su ilustrativne i ne prikazuju radove radionice. Slike tvrđave su sa Petrovaradina.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči, svi radovi</a></span></div></footer>
+<div class="traka"><a class="dugme akc" href="porudzbina.html"><span>Porudžbina</span></a><a class="dugme" href="https://www.google.com/maps/search/?api=1&amp;query=Petrovaradinska%20tvr%C4%91ava" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>Mapa</span></a></div>
+<script src="sajt.js"></script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>
