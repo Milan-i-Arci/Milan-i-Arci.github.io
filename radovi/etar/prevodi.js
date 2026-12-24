@@ -198,6 +198,8 @@ window.PREVODI={
 "Rezervacija *":["Reservation *","Foglalás: *","Reservierung *","Бронь *","Rezervácia *","Rezervare *"],
 "Rezerviši *":["Reserve *","Foglalás: *","* reservieren","Забронировать *","Rezervovať *","Rezervă *"],
 "Izaberi *":["Choose *","Ezt választom: *","* wählen","Выбрать *","Vybrať *","Alege *"],
+"Adresa dostave":["Delivery address","Szállítási cím","Lieferadresse","Адрес доставки","Adresa doručenia","Adresa de livrare"],
+"Grad i adresa":["City and address","Város és cím","Stadt und Adresse","Город и адрес","Mesto a adresa","Oraș și adresă"],
 "* (danas)":["* (today)","* (ma)","* (heute)","* (сегодня)","* (dnes)","* (azi)"],
 "* u korpi":["* in the cart","* a kosárban","* im Warenkorb","* в корзине","* v košíku","* în coș"],
 "* × #":["* × #","* × #","* × #","* × #","* × #","* × #"]

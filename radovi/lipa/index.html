@@ -214,8 +214,8 @@ footer a{color:var(--blossom)}
 <style>/* izbor jezika u zaglavlju */
 @media (max-width:860px){html .nav>.jezik{margin-left:auto}html .nav>.cart-btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html .cart-btn{padding:8px 12px;font-size:15px}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="lipa"></script>
-</head>
-<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F5D46" stroke-width="1.8" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c-5 0-8-3-8-8 5 0 8 3 8 8z" fill="#F4D35E"/><path d="M12 13c4 0 7-2.5 7-7-4 0-7 2.5-7 7z" fill="#F4D35E"/></svg>Lipa</a>
@@ -296,7 +296,7 @@ footer a{color:var(--blossom)}
           <p class="muted" id="empty" style="font-size:15px">Korpa je prazna. Dodajte jela dugmetom „+“ ili iz karusela na vrhu.</p>
           <div class="deliv"><span id="delivText">Do besplatne dostave 2.000 din</span><div class="bar"><i id="delivBar" style="width:0"></i></div></div>
           <div class="sum"><span>Ukupno</span><span id="total">0 din</span></div>
-          <button class="btn btn-g" type="button" id="order">Poruči dostavu</button>
+          <button class="btn btn-g" type="button" id="order">Poruči dostavu</button><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
           <div class="ok" id="orderOk" hidden></div>
         </aside>
       </div>
@@ -329,7 +329,7 @@ footer a{color:var(--blossom)}
           <div class="picked" id="picked" aria-live="polite">Izaberite sto na planu</div>
           <div class="two"><input id="bName" placeholder="Ime" autocomplete="name" aria-label="Ime"><input id="bPhone" type="tel" placeholder="+381 64 000 0000" autocomplete="tel" aria-label="Telefon"></div>
           <p class="err" id="bErr" hidden></p>
-          <button class="btn btn-g" type="button" id="bBtn">Rezerviši</button>
+          <button class="btn btn-g" type="button" id="bBtn">Rezerviši</button><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
           <div class="ok" id="bOk" hidden></div>
         </div>
       </div>
@@ -345,7 +345,7 @@ footer a{color:var(--blossom)}
       <div><b>Radno vreme</b>Pon–Čet 11–23<br>Pet–Sub 11–00, Ned 12–22</div>
       <div><b>Kontakt</b>+381 25 000 345<br>@lipa.sombor</div>
     </div>
-    <div class="demo"><span>Demo projekat, firma je izmišljena · foto: Unsplash</span><span>Dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div>
+    <div class="demo"><span>Demo projekat, firma je izmišljena · foto: Unsplash</span><span>Dizajn i izrada: <a href="../../index.html">Milan i Arči</a><span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></span></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><a href="#menu">Na korpu</a></div>
@@ -464,6 +464,7 @@ footer a{color:var(--blossom)}
 <div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>

@@ -25,9 +25,9 @@ a{color:inherit}img{max-width:100%;display:block}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-</head>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
 <body>
-<div style="background:#f2b705;color:#1d3b2a;text-align:center;font:600 14px/1.4 Figtree,sans-serif;padding:8px 16px">Demo sajt za izmišljenu firmu. Imena, adrese i brojevi su izmišljeni; svaka sličnost je slučajna.</div>
+<div style="background:#f2b705;color:#1d3b2a;text-align:center;font:600 14px/1.4 Figtree,sans-serif;padding:8px 16px">Demo sajt za izmišljenu firmu. Imena, adrese i brojevi su izmišljeni; svaka sličnost je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 
 <style>
 #top{background:var(--gd);color:#e8f2ea;font-size:14.5px;padding:8px max(5vw,16px)}
@@ -170,6 +170,7 @@ textarea{min-height:96px;resize:vertical}
   <label for="proizvod">Koji proizvod tražite?<textarea id="proizvod" placeholder="Naziv, proizvođač, pakovanje…"></textarea></label>
   <label for="kol">Okvirna količina<select id="kol"><option>Jedno pakovanje</option><option>Nekoliko pakovanja</option><option>Redovno, svakog meseca</option></select></label>
   <div class="fb"><button class="btn p" type="submit">Sastavi poruku</button><span class="small">Ništa se ne šalje automatski.</span></div>
+  <p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
   <div id="out" aria-live="polite"></div>
   <div class="fb" id="outb" hidden><button class="btn o" type="button" id="copy">Kopiraj poruku</button><a class="btn o" href="tel:+38125000000">Pozovi 025 000 000</a></div>
  </form>
@@ -265,7 +266,7 @@ footer b{color:#fff}
 </style>
 <footer><div class="in">
  <div><b>Bio šop „Zrno"</b><br>Demo sajt: Bio šop Zrno, izmišljena firma<br>Bagremova 6, 25000 Sombor</div>
- <div>Fotografije: Unsplash<br>© <span id="yr">2026</span> Bio šop „Zrno"</div>
+ <div>Fotografije: Unsplash<br>© <span id="yr">2026</span> Bio šop „Zrno"<span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></div>
 </div></footer>
 
 <script>
