@@ -79,16 +79,15 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 
 /* primer: isti restoran u tri paketa */
 .prs{display:grid;gap:40px 22px}
-.pr{display:flex;flex-direction:column;gap:14px}
-@media(min-width:900px){.prs{grid-template-columns:repeat(3,minmax(0,1fr))}.pr{display:grid;grid-row:span 5;grid-template-rows:subgrid}}
-.pr__s{position:relative;aspect-ratio:16/11.6;border-radius:24px;background:#DAD6CC;margin-bottom:6px;overflow:hidden}
-.lap{position:absolute;left:6%;top:11%;width:80%;border-radius:10px;border:5px solid var(--ink);background:var(--ink);box-shadow:0 24px 40px -26px rgba(0,0,0,.6)}
-.lap::after{content:"";position:absolute;left:-9%;right:-9%;top:calc(100% + 4px);height:9px;border-radius:2px 2px 9px 9px;background:#2A2A2A}
-.lap img{width:100%;height:auto;border-radius:5px}
-.mob{position:absolute;right:5%;bottom:7%;width:22%;border-radius:14px;border:4px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 18px 30px -16px rgba(0,0,0,.65)}
-.mob img{width:100%;height:auto;border-radius:10px}
-.pr--maks .pr__s{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#235C48,#10291F 78%)}
-.pr--maks .pr__s svg{width:38%;fill:none;stroke:#D9AC5F;stroke-width:.8;stroke-linecap:round}
+.pr{display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px 18px;align-items:start}
+.pr__s{grid-row:span 2}
+.pr__h{align-self:end}
+.pr dl,.pr .btn{grid-column:1/-1}
+@media(min-width:900px){.prs{grid-template-columns:repeat(3,minmax(0,1fr))}.pr{grid-row:span 5;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;gap:14px}
+.pr__s{grid-row:auto;border-radius:24px;background:#DAD6CC;padding:30px 0;margin-bottom:6px}.pr__s .phone{width:min(230px,70%);margin:0 auto}}
+.pr__u{display:grid;place-items:center;aspect-ratio:390/720;border-radius:21px;background:radial-gradient(circle at 50% 42%,#235C48,#10291F 78%)}
+.pr__u svg{width:52%;fill:none;stroke:#D9AC5F;stroke-width:.9;stroke-linecap:round}
+@media(max-width:719px){.pr__u{border-radius:18px}}
 .pr__h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
 .pr h3{font-size:clamp(22px,3vw,26px)}
 .pr p{margin:0;color:var(--muted);font-size:16px}
@@ -569,7 +568,7 @@ body{overflow-x:clip}
 
   <nav class="tb2" role="tablist" aria-label="Odeljci"><button type="button" role="tab" aria-selected="true" aria-controls="p-sajtovi" data-t="sajtovi">Sajtovi</button><button type="button" role="tab" aria-selected="false" aria-controls="p-mape" data-t="mape">Promocija na mapama</button><button type="button" role="tab" aria-selected="false" aria-controls="p-stalci" data-t="stalci">Naručite stalak</button></nav>
   <div class="panel" id="p-sajtovi" role="tabpanel" aria-labelledby="t-sajtovi">
-  <!-- Primer Tri bođoša. Maks: kad bude gotov, dodati slike i dugme i skloniti „Uskoro“. -->
+  <!-- Primer Tri bođoša. Slike su samo u obliku telefona. Maks: kad bude gotov, dodati sliku i dugme i skloniti „Uskoro“. -->
   <section class="sec" id="primer">
     <div class="sec__head">
       <span class="eyebrow">Primer</span>
@@ -578,21 +577,21 @@ body{overflow-x:clip}
     </div>
     <div class="prs">
       <article class="pr pr--osnovni">
-        <div class="pr__s" role="img" aria-label="Sajt „Tri bođoša“ u paketu Osnovni, na laptopu i telefonu"><span class="lap"><img src="img/tri-bodosa/osnovni-laptop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="mob"><img src="img/tri-bodosa/osnovni-telefon.webp" alt="" loading="lazy" width="300" height="615"></span></div>
+        <div class="pr__s"><div class="phone"><span><img src="img/tri-bodosa/osnovni.webp" alt="Sajt „Tri bođoša“ u paketu Osnovni, na telefonu" loading="lazy" width="600" height="1108"></span></div></div>
         <div class="pr__h"><h3>Osnovni</h3></div>
         <p>Meni, radno vreme i kontakt na jednom mestu.</p>
         <dl><div><dt>Stranice</dt><dd>Jedna</dd></div><div><dt>Jezici</dt><dd>Srpski</dd></div><div><dt>Izgled</dt><dd>Miran i pregledan</dd></div><div><dt>Rezervacija stola</dt><dd>Poziv ili Viber</dd></div></dl>
         <a class="btn btn--line" href="radovi/tri-bodosa/index.html">Otvorite sajt</a>
       </article>
       <article class="pr pr--pro">
-        <div class="pr__s" role="img" aria-label="Sajt „Tri bođoša“ u paketu Pro, na laptopu i telefonu"><span class="lap"><img src="img/tri-bodosa/pro-laptop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="mob"><img src="img/tri-bodosa/pro-telefon.webp" alt="" loading="lazy" width="300" height="615"></span></div>
+        <div class="pr__s"><div class="phone"><span><img src="img/tri-bodosa/pro.webp" alt="Sajt „Tri bođoša“ u paketu Pro, na telefonu" loading="lazy" width="600" height="1108"></span></div></div>
         <div class="pr__h"><h3>Pro</h3></div>
         <p>Više mesta za priču, fotografije i upite gostiju.</p>
         <dl><div class="n"><dt>Stranice</dt><dd>Pet</dd></div><div class="n"><dt>Jezici</dt><dd>Srpski i strani jezik</dd></div><div class="n"><dt>Izgled</dt><dd>Animacije dok skrolujete</dd></div><div class="n"><dt>Rezervacija stola</dt><dd>Forma za upit</dd></div></dl>
         <a class="btn btn--ink" id="primer-pro" href="radovi/tri-bodosa-pro/index.html">Otvorite sajt</a>
       </article>
       <article class="pr pr--maks">
-        <div class="pr__s" aria-hidden="true"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M3 21a9 9 0 0 1 11.5-8.6M45 21a9 9 0 0 0-11.5-8.6M3 21h9M36 21h9M12 21a12 12 0 0 1 24 0zM24 21v11M9 21v11M39 21v11M24 21v-6M24 18l4-3M24 19l-4-3"/></svg></div>
+        <div class="pr__s" aria-hidden="true"><div class="phone"><span class="pr__u"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M3 21a9 9 0 0 1 11.5-8.6M45 21a9 9 0 0 0-11.5-8.6M3 21h9M36 21h9M12 21a12 12 0 0 1 24 0zM24 21v11M9 21v11M39 21v11M24 21v-6M24 18l4-3M24 19l-4-3"/></svg></span></div></div>
         <div class="pr__h"><h3>Maks</h3><span class="pkc__b">Uskoro</span></div>
         <p>Gost ulazi u priču i poručuje pravo sa sajta.</p>
         <dl><div><dt>Stranice</dt><dd>Pet</dd></div><div><dt>Jezici</dt><dd>Srpski i strani jezik</dd></div><div class="n"><dt>Izgled</dt><dd>3D scena i video</dd></div><div class="n"><dt>Rezervacija stola</dt><dd>Izbor stola na planu sale</dd></div></dl>
