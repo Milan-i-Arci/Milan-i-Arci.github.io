@@ -83,7 +83,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;p
   .napomena-vrh{font-size:13px}
   .uvod{min-height:0;padding:16px var(--rub) 0;align-items:start}
   .uvod>div{max-width:560px}.uvod .dugmad{display:none}
-  .uvod>img{position:relative;max-width:none;-webkit-mask:none;mask:none;top:auto;right:auto;height:auto;width:calc(100% + var(--rub)*1.6);margin:0 0 -8px calc(var(--rub)*-.6);aspect-ratio:1600/1170}
+  .uvod>img{position:relative;max-width:none;-webkit-mask:none;mask:none;top:auto;right:auto;height:auto;width:calc(100% + var(--rub)*1.6);margin:14px 0 -8px calc(var(--rub)*-.6);aspect-ratio:1600/1170}
   .grupe,.meru,.ona,.kontakt{grid-template-columns:minmax(0,1fr)}
   .meru>img{height:auto;min-height:0;aspect-ratio:16/10}
   .foto{grid-template-columns:1fr 1fr}.foto img{height:52vw}
