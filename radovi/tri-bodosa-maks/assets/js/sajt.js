@@ -36,7 +36,10 @@
   function osvezi() {
     if (!D.radnoVreme) return; // bez podataka ostaje radno vreme upisano u stranici
     var t = sada(), s = stanje(t), tx = p(s[1]); H.classList.toggle('zatvoreno', !s[0]);
-    $$('[data-radi]').forEach(function (e) { if (e.textContent !== tx) e.textContent = tx; });
+    $$('[data-radi]').forEach(function (e) { 
+      var u = tx, z; if (e.textContent !== u && e.dataset.kratko !== u) { e.textContent = u; delete e.dataset.kratko; }
+      if (!e.dataset.kratko && e.closest('.vrh') && e.scrollWidth > e.clientWidth && (z = u.indexOf(', ')) > 0) { e.dataset.kratko = u; e.textContent = u.charAt(z + 2).toUpperCase() + u.slice(z + 3); } // na uskom telefonu bez reči „Zatvoreno“
+    });
     $$('[data-dan]').forEach(function (e) { e.classList.toggle('danas', e.dataset.dan === DANI[dan(t.datum)]); });
   }
   window.TBVreme = { stanje: stanje, sada: sada };
@@ -50,10 +53,10 @@
   pokusaj(function () {
     $$('[data-dan]').forEach(function (e) { var v = (D.radnoVreme || {})[e.dataset.dan], r = raspon(v); $('dd', e).textContent = r ? odDo(r) : TB.zatv; });
     var t = sada().datum, sl = (D.praznici || []).filter(function (x) { return x && x.datum >= t && x.datum <= pomeri(t, 21); }).sort(function (a, b) { return a.datum < b.datum ? -1 : 1; });
-    if (sl.length) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); return +x.datum.slice(8) + '.\u00a0' + +x.datum.slice(5, 7) + '. ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
+    if (sl.length) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); var d = +x.datum.slice(8), m = +x.datum.slice(5, 7); return (J === 'en' ? d + '\u00a0' + TB.mes[m - 1] : J === 'hu' ? TB.mes[m - 1] + '\u00a0' + d + '.' : d + '.\u00a0' + m + '.') + ' ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
   });
   /* Jela dobijaju redni broj po redosledu u meniju, isti u strani i u korpi. */
-  function novac(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, '.') + '\u00a0RSD'; }
+  function novac(x, srpski) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, srpski || sr ? '.' : J === 'en' ? ',' : '\u00a0') + '\u00a0RSD'; }
   function ime(j) { return !sr && Array.isArray(j[J]) && j[J][0] || j.naziv; }
   function opis(j) { return !sr && Array.isArray(j[J]) ? j[J][1] : j.opis; }
   var JELA = [];
@@ -64,7 +67,7 @@
       if (!g || !Array.isArray(g.jela)) return; var s = document.createElement('section'), n = document.createElement('h3'), u = document.createElement('ul'); n.textContent = !sr && g[J] || g.grupa || ''; s.append(n, u);
       g.jela.forEach(function (j) {
         if (!j || !j.naziv) return; var li = document.createElement('li'), t = document.createElement('div'), r = document.createElement('div'), a = document.createElement('span'), c = document.createElement('span'), i = JELA.push(j) - 1;
-        r.className = 'red'; c.className = 'cena'; a.textContent = ime(j).replace(/(\d) (?=(l|dl|cl)\b)/g, '$1\u00a0'); if (j.bezMesa && list) a.append('\u00a0', list.cloneNode(true));
+        r.className = 'red'; c.className = 'cena'; a.textContent = ime(j).replace(/(\d) (?=(l|dl|cl)\b)/g, '$1\u00a0'); if (j.bezMesa && list) { var w = a.textContent.match(/^(.*?)(\S+)$/), z = document.createElement('span'); if (w) { z.className = 'uz'; a.textContent = w[1]; z.append(w[2], '\u00a0', list.cloneNode(true)); a.append(z); } }
         c.textContent = j.cena > 0 ? novac(j.cena) : TB.pitajte; r.append(a, c); t.append(r); if (/^[a-z]+$/.test(j.slika || '')) { li.dataset.sl = j.slika; var im = document.createElement('img'); im.className = 'sl'; im.alt = ''; im.loading = 'lazy'; im.width = im.height = 88; im.src = 'assets/img/jelo-' + j.slika + '-s.webp'; li.append(im); } li.append(t);
         if (opis(j)) { var o = document.createElement('p'); o.textContent = opis(j); t.append(o); }
         if (j.cena > 0 && !j.samoUSali) { var b = plus.cloneNode(true); b.dataset.dodaj = i; b.setAttribute('aria-label', rec + ': ' + ime(j)); li.append(b); } u.append(li);
@@ -74,7 +77,7 @@
   });
 
   /* --- Pismo: ćirilica se dobija preslovljavanjem. Reči sa odvojenim n-j, l-j, d-ž upisati u IZUZECI. */
-  var KLJUC = 'tri-bodosa:pismo', IZUZECI = { injekc: 'инјекц', 'nadživ': 'наджив', konjug: 'конјуг', RSD: 'РСД' }, SLOVA = {}, pismo = 'lat', cv = [], at = [], naslov = document.title;
+  var KLJUC = 'tri-bodosa:pismo', IZUZECI = { injekc: 'инјекц', 'nadživ': 'наджив', konjug: 'конјуг', RSD: 'РСД', Pexels: 'Пекселс', 'Wikimedia Commons': 'Викимедијина остава' }, SLOVA = {}, pismo = 'lat', cv = [], at = [], naslov = document.title;
   'a а b б c ц č ч ć ћ d д đ ђ e е f ф g г h х i и j ј k к l л m м n н o о p п r р s с š ш t т u у v в z з ž ж lj љ nj њ dž џ'.split(' ').forEach(function (x, i, n) { if (i % 2 === 0) { var c = n[i + 1]; SLOVA[x] = c; SLOVA[x[0].toUpperCase() + x.slice(1)] = SLOVA[x.toUpperCase()] = c.toUpperCase(); } });
   function cir(s) { s = s.replace(/(\d) h\b/g, '$1 č'); Object.keys(IZUZECI).forEach(function (k) { s = s.replace(new RegExp(k, 'g'), IZUZECI[k]); }); return s.replace(/lj|nj|dž|[a-zčćđšž]/gi, function (x) { return SLOVA[x] || x; }); }
   function p(s) { return pismo === 'cir' ? cir(s) : s; }
@@ -82,7 +85,7 @@
   var posle = []; // delovi koje iscrtava skripta, pa se posle promene pisma iscrtaju ponovo
   function primeni() {
     if (!sr) { osvezi(); return; }
-    H.lang = pismo === 'cir' ? 'sr-Cyrl' : 'sr-Latn'; document.title = p(naslov);
+    H.lang = pismo === 'cir' ? 'sr-Cyrl' : 'sr-Latn'; $$('[data-priv]').forEach(function (a) { a.setAttribute('href', pismo === 'cir' ? 'privatnost-cir.html' : 'privatnost.html'); }); document.title = p(naslov);
     cv.forEach(function (c) { c[0].data = p(c[1]); }); at.forEach(function (a) { a[0].setAttribute(a[1], p(a[2])); });
     $('[data-kod]').textContent = pismo === 'cir' ? 'Ћир' : 'Lat'; $$('[data-pismo]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pismo === pismo); });
     osvezi(); posle.forEach(function (f) { f(); }); H.classList.remove('ceka');
@@ -175,7 +178,7 @@
     f.addEventListener('submit', function (ev) {
       ev.preventDefault(); var sp = $('[data-spremno]', f), dost = e.kako.value === 'Dostava', l = [];
       if (dost) l.push([e.adresa, greska(e.adresa, 'p-adresa', e.adresa.value.trim().length < 4 ? TB.gAdr : '')]); l = l.concat(imeTel(f, 'p')); if (prvaGreska(l)) { sp.hidden = true; return; }
-      var tx = 'Dobar dan, želim da poručim:\n' + kljucevi().map(function (i) { return K[i] + ' x ' + JELA[i].naziv + ', ' + novac(K[i] * JELA[i].cena); }).join('\n') + '\nUkupno: ' + novac(suma()) + '\n' + (dost ? 'Dostava: ' + e.adresa.value.trim() : 'Dolazim po hranu') + '\nKada: ' + e.kad.value + gost(e);
+      var tx = 'Dobar dan, želim da poručim:\n' + kljucevi().map(function (i) { return K[i] + ' x ' + JELA[i].naziv + ', ' + novac(K[i] * JELA[i].cena, true); }).join('\n') + '\nUkupno: ' + novac(suma(), true) + '\n' + (dost ? 'Dostava: ' + e.adresa.value.trim() : 'Dolazim po hranu') + '\nKada: ' + e.kad.value + gost(e);
       posalji(tx.replace(/\u00a0/g, ' '), ev.submitter && ev.submitter.value, 'Porudžbina, ' + e.ime.value.trim(), sp);
     });
     posle.push(function () { osveziKorpu(); termini(); }); osveziKorpu();
@@ -241,26 +244,40 @@
   /* pokret stiže skrol za desetinu sekunde; bez ovoga točkić miša skače */
   function ka(x, cilj, dt, brz) { var n = x + (cilj - x) * (1 - Math.exp(-dt * brz)); return Math.abs(cilj - n) < .00015 ? cilj : n; }
 
-  /* --- Naslovna scena: snimak žara, pa tri jela. Svaki prelaz pravi ono što je na tanjiru. */
+  /* --- Naslovna scena: snimak žara, pa tri jela. Svaki prelaz pravi ono što je na tanjiru.
+     Skrol samo bira jelo. Prelaz, kad krene, sam ide do kraja i ne može da stane na pola. */
   var ulaz = $('[data-ulaz]'), bina = $('.scena'), pl = platnoZa($('[data-platno]')), nas = $('[data-naslov]'), kor = $$('[data-korak]'), tacke = $$('[data-tacka]'), snimak = $('[data-snimak]'), BR = 32, DP = 1;
-  var JELO = ['corba', 'biftek', 'krempita'], ZIZA = usko ? [[.5, .665], [.52, .67], [.5, .665]] : [[.70, .53], [.70, .55], [.70, .64]], PRELAZ = [['v', .055, .27], ['p', .37, .585], ['s', .68, .895]], KORACI = [[.232, .395], [.54, .70], [.835, 2]];
-  var st = { p: 0 }, vidi = true, mirne = [], blob = {}, kadrovi = {}, trazi = {}, poslednji = '', smer = 1, bezFilma = mirno || stedi || slab;
-  function kadarU(i) { return 'assets/film/' + (usko ? 'm' : '') + PRELAZ[i / BR | 0][0] + (i % BR < 10 ? '0' : '') + i % BR + '.webp'; }
-  /* P strane u opis kadra: mirna slika sa blagim prilaskom ili broj kadra u prelazu */
-  function gdeJe(P) {
-    for (var i = 0; i < 3; i++) {
-      var a = PRELAZ[i]; if (P < a[1]) return i ? { slika: i - 1, z: o01((P - PRELAZ[i - 1][2]) / (a[1] - PRELAZ[i - 1][2])) } : { nista: true };
-      if (P < a[2]) return { prelaz: i, k: Math.min(BR - 1, Math.floor((P - a[1]) / (a[2] - a[1]) * BR)), t: (P - a[1]) / (a[2] - a[1]) };
-    }
-    return { slika: 2, z: o01((P - PRELAZ[2][2]) / .105) * .6 };
+  var JELO = ['corba', 'biftek', 'krempita'], ZIZA = usko ? [[.5, .665], [.52, .67], [.5, .665]] : [[.70, .53], [.70, .55], [.70, .64]], PRELAZ = ['v', 'p', 's'], PRAG = [.08, .38, .68], TRAJE = [1.25, 1.15, 1.15], NATPIS = [.74, .66, .62];
+  var st = { p: 0, s: 0, z: 0, x: null }, vidi = true, mirne = [], blob = {}, kadrovi = {}, trazi = {}, poslednji = '', smer = 1, bezFilma = mirno || stedi || slab;
+  function kadarU(i) { return 'assets/film/' + (usko ? 'm' : '') + PRELAZ[i / BR | 0] + (i % BR < 10 ? '0' : '') + i % BR + '.webp'; }
+  /* koje jelo traži mesto na strani; nazad se prelazi malo kasnije, da se na granici ne ljulja */
+  function ciljS(P) { var n = 0; PRAG.forEach(function (g, i) { if (P >= g - (st.s > i ? .05 : 0)) n = i + 1; }); return n; }
+  function ciljZ() { return st.s ? o01((st.p - PRAG[st.s - 1]) / ((PRAG[st.s] || 1) - PRAG[st.s - 1])) : 0; }
+  /* st.s = jelo na ekranu (0 je snimak), st.x = prelaz u toku { i, smer, t } */
+  function gdeJe() {
+    var x = st.x; if (x && x.t > 0 && x.t < 1) return { prelaz: x.i, k: Math.min(BR - 1, Math.floor(x.t * BR)), t: x.t };
+    return st.s ? { slika: st.s - 1, z: st.z } : { nista: true };
   }
+  function korak(dt) { /* pomera prelaz za dt sekundi; vraća true dok ima posla */
+    var c = ciljS(st.p), x = st.x;
+    if (!x) {
+      if (c === st.s) { var z = ciljZ(), n = ka(st.z, z, dt, 7); st.z = n; return n !== z; }
+      smer = c > st.s ? 1 : -1; x = st.x = { i: smer > 0 ? st.s : st.s - 1, smer: smer, t: smer > 0 ? 0 : 1, pre: true };
+    }
+    var brz = Math.abs(c - st.s) > 1 ? 2 : 1, kr = x.smer > 0 ? 1 : 0; /* preskače li se više jela, prelazi idu brže */
+    if (x.pre && st.s && st.z !== kr) { st.z += Math.sign(kr - st.z) * Math.min(Math.abs(kr - st.z), dt * 6 * brz); return true; }
+    x.pre = false; x.t += x.smer * dt / TRAJE[x.i] * brz;
+    if (x.t >= 1 || x.t <= 0) { st.s = x.smer > 0 ? x.i + 1 : x.i; st.z = x.smer > 0 ? 0 : 1; st.x = null; }
+    return true;
+  }
+  function odmah() { st.s = ciljS(st.p); st.x = null; st.z = ciljZ(); poslednji = ''; }
   function prekrij(o, m, z, f) { /* slika preko celog platna, uvećana z puta oko žiže f (udeo slike) */
     var w = m.naturalWidth || m.width, h = m.naturalHeight || m.height, W = o.e.width, V = o.e.height, s = Math.max(W / w, V / h), d = s * (z - 1), x = (W - w * s) * (usko ? .5 : .62), y = (V - h * s) * .5;
     o.c.drawImage(m, x - (f ? f[0] * w * d : 0), y - (f ? f[1] * h * d : 0), w * s * z, h * s * z);
   }
   function najblizi(i) { var g = (i / BR | 0) * BR; for (var d = 0; d < BR; d++) { if (i - d >= g && kadrovi[i - d]) return i - d; if (i + d < g + BR && kadrovi[i + d]) return i + d; } return -1; }
   function crtaj() {
-    var g = gdeJe(st.p), c = pl.c, id = g.nista ? '-' : g.prelaz === undefined ? 's' + g.slika + g.z.toFixed(4) : 0, n = -1;
+    var g = gdeJe(), c = pl.c, id = g.nista ? '-' : g.prelaz === undefined ? 's' + g.slika + g.z.toFixed(4) : 0, n = -1;
     if (g.prelaz !== undefined) { n = najblizi(g.prelaz * BR + g.k); id = n >= 0 ? 'k' + n : 'x' + g.t.toFixed(3) + g.prelaz; }
     if (id === poslednji) return; poslednji = id;
     c.globalAlpha = 1;
@@ -272,7 +289,7 @@
   }
   /* u memoriji stoji samo prozor kadrova oko mesta na kom je gost */
   function prozor() {
-    if (bezFilma) return; var g = gdeJe(st.p), c, i;
+    if (bezFilma) return; var g = gdeJe(), c, i;
     if (g.nista) c = 0; else if (g.prelaz !== undefined) c = g.prelaz * BR + g.k; else c = smer > 0 ? Math.min(BR * 3 - 1, (g.slika + 1) * BR) : g.slika * BR + BR - 1;
     var od = c - (smer > 0 ? 4 : 11), do_ = c + (smer > 0 ? 11 : 4);
     Object.keys(kadrovi).forEach(function (k) { if (+k < od - 3 || +k > do_ + 3) { if (kadrovi[k].close) kadrovi[k].close(); delete kadrovi[k]; } });
@@ -284,15 +301,16 @@
   /* preuzimanje: redom, najviše šest odjednom, posle učitane strane */
   function preuzmi() {
     if (bezFilma || lokalno || !window.createImageBitmap) return; var red = [], i, U_ = usko; for (i = 0; i < BR * 3; i++) red.push(i);
-    function dalje() { if (!red.length || U_ !== usko) return; var g = gdeJe(st.p), c = g.prelaz !== undefined ? g.prelaz * BR + g.k : g.nista ? 0 : (g.slika + 1) * BR, n = red.findIndex(function (x) { return x >= c; }); var j = red.splice(n < 0 ? 0 : n, 1)[0]; fetch(kadarU(j), { priority: 'low' }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { blob[j] = b; prozor(); }).catch(function () {}).then(dalje); }
+    function dalje() { if (!red.length || U_ !== usko) return; var g = gdeJe(), c = g.prelaz !== undefined ? g.prelaz * BR + g.k : g.nista ? 0 : (g.slika + 1) * BR, n = red.findIndex(function (x) { return x >= c; }); var j = red.splice(n < 0 ? 0 : n, 1)[0]; fetch(kadarU(j), { priority: 'low' }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { blob[j] = b; prozor(); }).catch(function () {}).then(dalje); }
     for (i = 0; i < 6; i++) dalje();
   }
   function mirneSlike() { JELO.forEach(function (n, i) { slikaU('assets/img/' + n + (usko ? '-m' : '') + '.webp').then(function (m) { return m.decode ? m.decode().then(function () { return m; }, function () { return m; }) : m; }).then(function (m) { mirne[i] = m; poslednji = ''; vrti(); }, function () {}); }); }
   function tu(e, v, gore) { var ima = e.classList.contains('tu'); if (!v) e.classList.toggle('gore', !!gore); if (ima !== v) { e.classList.toggle('tu', v); e.inert = !v; } }
-  function tekst(P) {
-    tu(nas, P < .05, true); document.body.classList.toggle('na-vrhu', P < .05); kor.forEach(function (e, i) { var k = KORACI[i]; tu(e, P >= k[0] && P < k[1], P >= k[1]); });
-    snimak.style.visibility = P > PRELAZ[0][2] ? 'hidden' : ''; pustiVideo();
-    tacke.forEach(function (e, i) { e.style.setProperty('--puno', o01((P - KORACI[i][0]) / ((i < 2 ? KORACI[i][1] : 1) - KORACI[i][0])).toFixed(3)); }); tacke[0].parentNode.classList.toggle('tu', P > .18);
+  function tekst(P) { /* natpis odlazi čim prelaz krene, a sledeći stiže dok se prelaz smiruje */
+    var x = st.x, n = x ? x.smer > 0 ? (x.t > NATPIS[x.i] ? x.i + 1 : -1) : (x.t < .3 ? x.i : -1) : st.s;
+    tu(nas, n === 0, true); document.body.classList.toggle('na-vrhu', n === 0); kor.forEach(function (e, i) { tu(e, n === i + 1, x ? x.smer > 0 : st.s > i + 1); });
+    snimak.style.visibility = st.s || x && x.i ? (x && !x.i ? '' : 'hidden') : ''; pustiVideo();
+    tacke.forEach(function (e, i) { e.style.setProperty('--puno', o01((P - PRAG[i]) / ((PRAG[i + 1] || 1) - PRAG[i])).toFixed(3)); }); tacke[0].parentNode.classList.toggle('tu', !!(st.s || x));
   }
   function mera() {
     var u = jeUsko(); if (u !== usko) { usko = u; blob = {}; Object.keys(kadrovi).forEach(function (k) { delete kadrovi[k]; }); trazi = {}; mirne = []; ZIZA = usko ? [[.5, .665], [.52, .67], [.5, .665]] : [[.70, .53], [.70, .55], [.70, .64]]; if (!mirno) { mirneSlike(); preuzmi(); } }
@@ -301,7 +319,7 @@
   /* snimak u zaglavlju: manji fajl za telefon, bez snimka kad gost štedi internet ili ne želi kretanje */
   var vid = $('video', snimak), ide = false, stao = false, pauza = $('[data-pauza]');
   function pustiVideo() {
-    var treba = !mirno && !stedi && !stao && vidi && !document.hidden && st.p < PRELAZ[0][2]; if (treba === ide) return; ide = treba;
+    var treba = !mirno && !stedi && !stao && vidi && !document.hidden && (!st.s || !!st.x && !st.x.i); if (treba === ide) return; ide = treba;
     if (!treba) return vid.pause();
     if (!vid.src) { vid.src = 'assets/video/zar' + (usko ? '-m' : '') + '.mp4'; vid.addEventListener('playing', function () { snimak.classList.add('ide'); pauza.hidden = false; }, { once: true }); }
     var q = vid.play(); if (q) q.catch(function () {});
@@ -309,9 +327,9 @@
   pauza.addEventListener('click', function () { stao = !stao; pauza.setAttribute('aria-pressed', stao); pustiVideo(); });
   var vrtnja = 0, tPre = 0;
   function kadar(t) {
-    vrtnja = 0; if (!vidi || document.hidden) { tPre = 0; return; } var dt = Math.min(.05, tPre ? (t - tPre) / 1000 : .016), cilj = prosao(ulaz, DP), pre = st.p; tPre = t;
-    st.p = Math.abs(cilj - st.p) > .3 ? cilj : ka(st.p, cilj, dt, L ? 26 : 15); if (st.p !== pre) smer = st.p > pre ? 1 : -1;
-    tekst(st.p); prozor(); crtaj(); if (st.p !== cilj) vrti(); else tPre = 0;
+    vrtnja = 0; if (!vidi || document.hidden) { tPre = 0; return; } var dt = Math.min(.05, tPre ? (t - tPre) / 1000 : .016), cilj = prosao(ulaz, DP); tPre = t;
+    if (Math.abs(cilj - st.p) > .45) { st.p = cilj; odmah(); } st.p = ka(st.p, cilj, dt, 26); var ima = korak(dt);
+    tekst(st.p); prozor(); crtaj(); if (ima || st.p !== cilj) vrti(); else tPre = 0;
   }
   function vrti() { if (!vrtnja && !mirno) vrtnja = requestAnimationFrame(kadar); }
 
@@ -358,10 +376,10 @@
   /* --- Pokretanje. Točkić miša je blago ujednačen; na telefonu ostaje prirodan skrol. */
   if (!mirno) {
     if (window.Lenis && matchMedia('(pointer:fine)').matches) { L = new Lenis({ lerp: .14, anchors: { offset: -90 } }); (function r(t) { L.raf(t); requestAnimationFrame(r); })(performance.now()); }
-    mera(); mera2(); tekst(st.p = prosao(ulaz, DP)); mirneSlike();
+    mera(); mera2(); st.p = prosao(ulaz, DP); odmah(); tekst(st.p); mirneSlike();
     addEventListener('scroll', function () { if (vidi) vrti(); if (vidi2) vrti2(); }, { passive: true });
     addEventListener('resize', function () { var u = usko; mera(); if (u !== usko) { sala = []; salaTrazi = false; if (vidi2) ucitajSalu(); } mera2(); vrti(); vrti2(); });
-    new IntersectionObserver(function (z) { vidi = z[z.length - 1].isIntersecting; pustiVideo(); if (vidi) vrti(); else Object.keys(kadrovi).forEach(function (k) { if (kadrovi[k].close) kadrovi[k].close(); delete kadrovi[k]; }); }).observe(ulaz);
+    new IntersectionObserver(function (z) { vidi = z[z.length - 1].isIntersecting; pustiVideo(); if (vidi) vrti(); else { st.p = prosao(ulaz, DP); odmah(); tekst(st.p); } if (!vidi) Object.keys(kadrovi).forEach(function (k) { if (kadrovi[k].close) kadrovi[k].close(); delete kadrovi[k]; }); }).observe(ulaz);
     new IntersectionObserver(function (z) { vidi2 = z[z.length - 1].isIntersecting; if (vidi2) { ucitajSalu(); vrti2(); } }, { rootMargin: '120% 0px' }).observe(danE);
     var otk = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('tu'); otk.unobserve(x.target); } }); }, { threshold: .35 }); $$('[data-naslov-o],[data-otkrij]').forEach(function (e) { e.classList.add('ceka-o'); otk.observe(e); });
     document.addEventListener('visibilitychange', function () { pustiVideo(); if (!document.hidden) { vrti(); vrti2(); } });
