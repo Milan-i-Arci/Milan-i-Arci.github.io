@@ -120,6 +120,14 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 div.work .phone,div.work:hover .phone{transform:none}
 div.work h3{background:none}
 @media(max-width:719px){.pr__u{border-radius:18px}#primer .work p{font-size:14px}}
+/* .works--red puni celu širinu sam: 3 kartice = telefon levo, tekst desno (na telefonu tako stoji treća); 4 kartice = četiri kolone; 5 i više = obična mreža */
+@media(min-width:1100px){.works--red:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 26px}
+.works--red:not(:has(>:nth-child(4))) .work{grid-template-columns:min(196px,53%) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-content:stretch}
+.works--red:not(:has(>:nth-child(4))) .phone{grid-area:1/1/-1/2}.works--red:not(:has(>:nth-child(4))) .work__meta{grid-area:2/2}.works--red:not(:has(>:nth-child(4))) h3{grid-area:3/2}.works--red:not(:has(>:nth-child(4))) .work p{grid-area:4/2}}
+@media(max-width:719px){.works--red:not(:has(>:nth-child(4))) .work:nth-child(3){grid-column:1/-1;grid-template-columns:calc(50% - 7px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;align-content:stretch}
+.works--red:not(:has(>:nth-child(4))) .work:nth-child(3) .phone{grid-area:1/1/-1/2}.works--red:not(:has(>:nth-child(4))) .work:nth-child(3) .work__meta{grid-area:2/2}.works--red:not(:has(>:nth-child(4))) .work:nth-child(3) h3{grid-area:3/2}.works--red:not(:has(>:nth-child(4))) .work:nth-child(3) p{grid-area:4/2;display:block;font-size:14px}}
+@media(min-width:1100px){.works--red:has(>:nth-child(4)):not(:has(>:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 26px}}
+@media(min-width:720px) and (max-width:1099px){.works--red:has(>:nth-child(4)):not(:has(>:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 18px}}
 .note{margin-top:40px;padding:18px 20px;border-radius:16px;background:var(--paper);color:var(--muted);font-size:15px;max-width:44em}
 .note b{color:var(--ink);font-weight:600}
 
@@ -562,7 +570,7 @@ body{overflow-x:clip}
       <h2>Isti restoran u tri paketa</h2>
       <p>„Tri bođoša“ je izmišljen restoran. Otvorite njegov sajt u svakom paketu i odmah ćete videti razliku.</p>
     </div>
-    <div class="works">
+    <div class="works works--red">
       <a class="work" href="radovi/tri-bodosa/index.html">
         <div class="phone"><span><img src="img/tri-bodosa/osnovni.webp" alt="Sajt „Tri bođoša“ u paketu Osnovni, na telefonu" loading="lazy" width="600" height="1108"></span></div>
         <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
@@ -640,7 +648,7 @@ body{overflow-x:clip}
     <div class="pakets" id="works">
       <section class="paket" data-p="maks" aria-labelledby="g-maks">
         <div class="paket__h"><h3 id="g-maks">Maks</h3><p>Sajtovi koji se pamte: 3D prikaz, video uvod, korpa ili kalkulator cene.</p><a href="#paketi">Šta ulazi u paket</a></div>
-        <div class="works">
+        <div class="works works--red">
           <a class="work" href="radovi/nebo/index.html" data-g="gradnja">
             <div class="phone"><img src="img/nebo.webp" alt="Sajt Nebo na telefonu" loading="lazy" width="600" height="1298"></div>
             <div class="work__meta"><span class="tag tag--p tag--maks">Maks</span><span class="tag">Rastegljivi plafoni</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
@@ -728,7 +736,7 @@ body{overflow-x:clip}
       </section>
       <section class="paket" data-p="osnovni" aria-labelledby="g-osnovni">
         <div class="paket__h"><h3 id="g-osnovni">Osnovni</h3><p>Jednostavniji i pregledni sajtovi: ponuda, radno vreme i lak put do kontakta.</p><a href="#paketi">Šta ulazi u paket</a></div>
-        <div class="works">
+        <div class="works works--red">
           <a class="work" href="radovi/mitrovic/index.html" data-g="pravo">
             <div class="phone"><img src="img/mitrovic.webp" alt="Sajt advokata Branimira i Pavla Mitrovića na telefonu" loading="lazy" width="450" height="974"></div>
             <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Dva advokata</span><span class="tag">Vizitkarta</span></div>
