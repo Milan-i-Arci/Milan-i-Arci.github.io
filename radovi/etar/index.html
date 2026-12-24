@@ -208,8 +208,8 @@ html.locked{overflow:hidden}
 <style>/* izbor jezika u zaglavlju */
 html header .jezik{--jz-r:999px}@media (max-width:900px){html #nav{gap:12px}}@media (max-width:430px){html #nav{gap:6px}}html .buy{flex-wrap:wrap;gap:6px 10px}@media (max-width:600px){html .buy .add{padding:4px 10px;height:auto;min-height:44px;font-size:13px;line-height:1.2}}@media (max-width:374px){html .buy .add{padding:4px 6px;font-size:12px}html .buy .add svg{display:none}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="etar"></script>
-</head>
-<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 
 <div class="intro" id="intro" aria-label="Uvod">
   <video id="introV" src="intro.mp4" poster="intro-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
@@ -321,7 +321,7 @@ html header .jezik{--jz-r:999px}@media (max-width:900px){html #nav{gap:12px}}@me
 <footer>
   <div class="wrap">
     <div class="frow">
-      <nav aria-label="Donji meni"><a href="#catalog">Katalog</a><a href="#service">Dostava i plaćanje</a><a href="#shops">Kontakt</a></nav>
+      <nav aria-label="Donji meni"><a href="#catalog">Katalog</a><a href="#service">Dostava i plaćanje</a><a href="#shops">Kontakt</a><a href="privatnost.html">Politika privatnosti</a></nav>
       <span class="mute">+381 11 000 2020 · hello@etar.example</span>
     </div>
     <p class="mute small" style="margin:14px 0 0">© 2026 Etar. Demo-sajt: forme rade unutar stranice i nigde se ne šalju.</p>
@@ -570,7 +570,7 @@ function renderCart(){
   ${method==='pickup'?`<label class="f">Butik<select name="shop">${SHOPS.map(s=>`<option value="${s.id}">${s.name} — ${s.addr}</option>`).join('')}</select></label>`:`<label class="f">${method==='cdek'?'Grad i adresa':'Adresa dostave'}<input name="addr" autocomplete="street-address" required placeholder="${method==='cdek'?'Novi Sad, Bulevar oslobođenja 10':'Kralja Petra 15, stan 4'}"></label>`}
  </fieldset><div class="err" id="oerr" role="alert"></div>`;
  const sh=shipCost();
- sum.innerHTML=`<div class="mute"><span>Proizvodi</span><span class="price">${rub(s)}</span></div><div class="mute"><span>Dostava</span><span class="price">${sh?rub(sh):'besplatno'}</span></div><div class="tot"><span>Ukupno</span><span class="price">${rub(s+sh)}</span></div><button class="kb" type="submit" style="width:100%;margin-top:8px"><span class="knob"><svg class="k1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><svg class="k2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Poruči</button>`;
+ sum.innerHTML=`<div class="mute"><span>Proizvodi</span><span class="price">${rub(s)}</span></div><div class="mute"><span>Dostava</span><span class="price">${sh?rub(sh):'besplatno'}</span></div><div class="tot"><span>Ukupno</span><span class="price">${rub(s+sh)}</span></div><button class="kb" type="submit" style="width:100%;margin-top:8px"><span class="knob"><svg class="k1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><svg class="k2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Poruči</button><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>`;
 }
 const keep={};
 $('#order').addEventListener('input',e=>{if(e.target.name)keep[e.target.name]=e.target.value});
@@ -608,7 +608,7 @@ function openReserve(id){
  <div class="two"><label class="f">Ime<input name="name" autocomplete="name" required></label><label class="f">Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="+381 60 123 4567" required></label></div>
  <div class="err" id="rerr" role="alert"></div>
  <button class="kb" type="submit" style="width:100%"><span class="knob">${CAL.replace('<svg','<svg class="k1"')}${ARROW.replace('<svg','<svg class="k2"')}</span>Rezerviši besplatno</button>
- <p class="small mute" style="margin:12px 0 0">Bočicu čuvamo 48 sati, bez avansa.</p></form>`;
+ <p class="small mute" style="margin:12px 0 0">Bočicu čuvamo 48 sati, bez avansa.</p><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p></form>`;
  let rml=ml;
  modal.querySelector('#mvols').onclick=e=>{const v=e.target.closest('.vol');if(!v)return;rml=+v.dataset.ml;modal.querySelectorAll('#mvols .vol').forEach(b=>b.setAttribute('aria-pressed',b===v))};
  modal.querySelector('#rform').onsubmit=e=>{e.preventDefault();const f=e.target,err=$('#rerr');
@@ -637,6 +637,12 @@ renderCart();
 #mia-back .mia-t,#mia-back .mia-m{transition:opacity .2s,max-width .3s cubic-bezier(.2,.7,.2,1);max-width:140px;display:inline-block}
 #mia-back.mia-s{padding:0 14px 0 13px}
 #mia-back.mia-s .mia-t,#mia-back.mia-s .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
+/* na laptopu je dugme mala strelica u levoj margini, da ne prekriva sadržaj; natpis se otvara na prelaz mišem ili fokus */
+@media (min-width:900px){#mia-back,#mia-back.mia-s{left:6px;height:40px;gap:0;padding:0 11px}
+#mia-back .mia-t,#mia-back .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
+#mia-back:is(:hover,:focus-visible){gap:8px;padding:0 16px 0 11px}
+#mia-back:is(:hover,:focus-visible) .mia-t,#mia-back:is(:hover,:focus-visible) .mia-m{opacity:1;max-width:180px}
+#mia-back:is(:hover,:focus-visible) .mia-m{padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22)}}
 @media print{#mia-back{display:none}}
 @media (prefers-reduced-motion:reduce){#mia-back,#mia-back *{transition:none}}
 </style>
@@ -645,6 +651,7 @@ renderCart();
 <div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>

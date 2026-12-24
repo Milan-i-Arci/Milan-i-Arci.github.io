@@ -165,8 +165,8 @@ footer a{color:#FFB98A}
 <style>/* izbor jezika u zaglavlju */
 html header .jezik{--jz-r:999px}@media (max-width:950px){html .menu{display:none}html .nav>.jezik{margin-left:auto}html .nav>.btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html:not([lang="sr-Latn"]) .nav>.btn{display:none}}@media (max-width:374px){html .nav>.btn{display:none}}html header .jezik{color:var(--forest)}</style>
 <script src="../../js/jezik-rano.js" data-sajt="tropa"></script>
-</head>
-<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}.pp-top{white-space:nowrap}</style></head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 L12 10 L18 19 L22 14 L30 26 Z" fill="#173430"/><circle cx="23" cy="8" r="4" fill="#FF6B2C"/><path d="M8 26 Q14 21 16 26" stroke="#FFE3C4" stroke-width="2" fill="none"/></svg>STAZA</a>
@@ -249,7 +249,7 @@ html header .jezik{--jz-r:999px}@media (max-width:950px){html .menu{display:none
           <input id="bName" placeholder="Marija" autocomplete="name">
           <input id="bPhone" type="tel" placeholder="+381 64 000 0000" autocomplete="tel">
           <p class="err" id="bErr" hidden></p>
-          <button class="btn btn-o" type="button" id="bBtn">Rezerviši</button>
+          <button class="btn btn-o" type="button" id="bBtn">Rezerviši</button><p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>
           <div class="ok" id="bOk" hidden></div>
         </aside>
       </div>
@@ -271,7 +271,7 @@ html header .jezik{--jz-r:999px}@media (max-width:950px){html .menu{display:none
 
 <footer>
   <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="height:70px"><path d="M0 90 L0 60 L120 20 L220 55 L360 5 L480 50 L620 25 L760 60 L900 10 L1040 55 L1180 25 L1300 50 L1440 20 L1440 90Z" fill="#173430"/></svg>
-  <div class="wrap"><span>STAZA · autorske ture po Srbiji · +381 60 000 2010</span><span>Demo projekat · firma je izmišljena · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div>
+  <div class="wrap"><span>STAZA · autorske ture po Srbiji · +381 60 000 2010</span><span>Demo projekat · firma je izmišljena · dizajn i izrada: <a href="../../index.html">Milan i Arči</a><span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></span></div>
 </footer>
 
 <script>
@@ -367,6 +367,12 @@ html header .jezik{--jz-r:999px}@media (max-width:950px){html .menu{display:none
 #mia-back .mia-t,#mia-back .mia-m{transition:opacity .2s,max-width .3s cubic-bezier(.2,.7,.2,1);max-width:140px;display:inline-block}
 #mia-back.mia-s{padding:0 14px 0 13px}
 #mia-back.mia-s .mia-t,#mia-back.mia-s .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
+/* na laptopu je dugme mala strelica u levoj margini, da ne prekriva sadržaj; natpis se otvara na prelaz mišem ili fokus */
+@media (min-width:900px){#mia-back,#mia-back.mia-s{left:6px;height:40px;gap:0;padding:0 11px}
+#mia-back .mia-t,#mia-back .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
+#mia-back:is(:hover,:focus-visible){gap:8px;padding:0 16px 0 11px}
+#mia-back:is(:hover,:focus-visible) .mia-t,#mia-back:is(:hover,:focus-visible) .mia-m{opacity:1;max-width:180px}
+#mia-back:is(:hover,:focus-visible) .mia-m{padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22)}}
 @media print{#mia-back{display:none}}
 @media (prefers-reduced-motion:reduce){#mia-back,#mia-back *{transition:none}}
 </style>
@@ -375,6 +381,7 @@ html header .jezik{--jz-r:999px}@media (max-width:950px){html .menu{display:none
 <div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <script>window.JZ_CENE={baza:'EUR'}</script>
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>
