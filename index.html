@@ -118,11 +118,9 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 @media(max-width:719px){.work p{display:none}.work h3{font-size:17px}.phone{border-radius:22px;padding:5px}.phone img{border-radius:18px}}
 /* primer: iste kartice kao ostali sajtovi; opis se vidi i na telefonu jer nosi razliku među paketima */
 #primer .work p{display:block}
-.pr__u{display:grid;place-items:center;aspect-ratio:390/720;border-radius:21px;background:radial-gradient(circle at 50% 42%,#235C48,#10291F 78%)}
-.pr__u svg{width:52%;fill:none;stroke:#D9AC5F;stroke-width:.9;stroke-linecap:round}
 div.work .phone,div.work:hover .phone{transform:none}
 div.work h3{background:none}
-@media(max-width:719px){.pr__u{border-radius:18px}#primer .work p{font-size:14px}}
+@media(max-width:719px){#primer .work p{font-size:14px}}
 /* .works--red puni celu širinu sam: 3 kartice = telefon levo, tekst desno (na telefonu tako stoji treća); 4 kartice = četiri kolone; 5 i više = obična mreža */
 @media(min-width:1100px){.works--red:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 26px}
 .works--red:not(:has(>:nth-child(4))) .work{grid-template-columns:min(196px,53%) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-content:stretch}
@@ -569,7 +567,7 @@ body{overflow-x:clip}
 
   <nav class="tb2" role="tablist" aria-label="Odeljci"><button type="button" role="tab" aria-selected="true" aria-controls="p-sajtovi" data-t="sajtovi">Sajtovi</button><button type="button" role="tab" aria-selected="false" aria-controls="p-mape" data-t="mape">Promocija na mapama</button><button type="button" role="tab" aria-selected="false" aria-controls="p-stalci" data-t="stalci">Naručite stalak</button><button type="button" role="tab" aria-selected="false" aria-controls="p-meni" data-t="meni">Elektronski meni</button></nav>
   <div class="panel" id="p-sajtovi" role="tabpanel" aria-labelledby="t-sajtovi">
-  <!-- Primer Tri bođoša. Slike su samo u obliku telefona. Maks: kad bude gotov, div.work postaje a.work sa slikom i linkom, umesto „Uskoro“ ide „Demo“. -->
+  <!-- Primer Tri bođoša. Slike su samo u obliku telefona. -->
   <section class="sec" id="primer">
     <div class="sec__head">
       <span class="eyebrow">Primer</span>
@@ -589,12 +587,12 @@ body{overflow-x:clip}
         <h3>Pro</h3>
         <p>Pet stranica i strani jezik, animacije dok skrolujete i forma za upit.</p>
       </a>
-      <div class="work">
-        <div class="phone" aria-hidden="true"><span class="pr__u"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M3 21a9 9 0 0 1 11.5-8.6M45 21a9 9 0 0 0-11.5-8.6M3 21h9M36 21h9M12 21a12 12 0 0 1 24 0zM24 21v11M9 21v11M39 21v11M24 21v-6M24 18l4-3M24 19l-4-3"/></svg></span></div>
-        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Uskoro</span></div>
+      <a class="work" id="primer-maks" href="radovi/tri-bodosa-maks/index.html">
+        <div class="phone"><span><img src="img/tri-bodosa/maks.webp" alt="Sajt „Tri bođoša“ u paketu Maks, na telefonu" loading="lazy" width="600" height="1108"></span></div>
+        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
         <h3>Maks</h3>
         <p>Sve iz paketa Pro, uz video na početku, poručivanje i rezervaciju stola.</p>
-      </div>
+      </a>
     </div>
   </section>
   <section class="sec" id="paketi">
@@ -624,8 +622,8 @@ body{overflow-x:clip}
       <article class="pkc">
         <div class="pkc__h"><h3>Maks</h3></div>
         <div class="pkc__p">45.000<small>din</small></div>
-        <p class="pkc__d"><b style="color:var(--ink)">Sajt koji se pamti.</b> Za one koji žele da se izdvoje: 3D, video i sve što dovodi goste, na jednom mestu.</p>
-        <ul><li class="all"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sve iz paketa Pro</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>3D prikazi i animacije, kao na sajtu Nebo</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Video u zaglavlju sajta</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Korpa za porudžbinu, kalkulator ili zakazivanje termina</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sređena kartica na Google i Apple mapama</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>NFC stalak za recenzije sa vašim logom</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Mesec dana izmena posle objave</span></li></ul>
+        <p class="pkc__d"><b style="color:var(--ink)">Sajt koji se pamti.</b> Za one koji žele da se izdvoje: 3D ili filmski efekti, video i sve što dovodi goste, na jednom mestu.</p>
+        <ul><li class="all"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sve iz paketa Pro</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>3D prikazi ili filmski efekti, kao na sajtovima Nebo i Tri bođoša</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Video u zaglavlju sajta</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Korpa za porudžbinu, kalkulator ili zakazivanje termina</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sređena kartica na Google i Apple mapama</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>NFC stalak za recenzije sa vašim logom</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Mesec dana izmena posle objave</span></li></ul>
         <span class="pkc__r">Rok: oko 3 nedelje</span>
         <a class="btn btn--line" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Maks%20%2845.000%20din%29%20za%20sajt.">Izaberite Maks</a>
       </article>
@@ -653,7 +651,7 @@ body{overflow-x:clip}
     </div>
     <div class="pakets" id="works">
       <section class="paket" data-p="maks" aria-labelledby="g-maks">
-        <div class="paket__h"><h3 id="g-maks">Maks</h3><p>Sajtovi koji se pamte: 3D prikaz, video uvod, korpa ili kalkulator cene.</p><a href="#paketi">Šta ulazi u paket</a></div>
+        <div class="paket__h"><h3 id="g-maks">Maks</h3><p>Sajtovi koji se pamte: 3D prikaz ili filmski efekti, video uvod, korpa ili kalkulator cene.</p><a href="#paketi">Šta ulazi u paket</a></div>
         <div class="works works--red">
           <a class="work" href="radovi/aeroklub/index.html" data-g="klubovi">
             <div class="phone"><img src="img/aeroklub.webp" alt="Sajt Aerokluba Sombor na telefonu" loading="lazy" width="600" height="1298"></div>
@@ -1085,10 +1083,11 @@ var mu=document.getElementById('mUpit');if(mu)mu.addEventListener('click',functi
 })();
 </script>
 <script>
-/* primer Pro postoji i na engleskom i mađarskom: link i slike prate izabrani jezik */
-document.addEventListener('jezik',function(e){var l=e.detail.jezik,x=l==='en'||l==='hu'?l:'',a=document.getElementById('primer-pro');
-a.setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/':'')+'index.html');
-[].forEach.call(document.querySelectorAll('#primer-pro img'),function(m){var s=m.getAttribute('src').replace(/(-en|-hu)?\.webp$/,(x?'-'+x:'')+'.webp');if(m.getAttribute('src')!==s)m.src=s})});
+/* primeri Pro i Maks postoje i na engleskom i mađarskom: link i slike prate izabrani jezik */
+document.addEventListener('jezik',function(e){var l=e.detail.jezik,x=l==='en'||l==='hu'?l:'';
+document.getElementById('primer-pro').setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/':'')+'index.html');
+document.getElementById('primer-maks').setAttribute('href','radovi/tri-bodosa-maks/'+(x||'index')+'.html');
+[].forEach.call(document.querySelectorAll('#primer-pro img,#primer-maks img'),function(m){var s=m.getAttribute('src').replace(/(-en|-hu)?\.webp$/,(x?'-'+x:'')+'.webp');if(m.getAttribute('src')!==s)m.src=s})});
 </script>
 <script src="js/prevodi.js"></script>
 <script src="js/privatnost.js"></script>
