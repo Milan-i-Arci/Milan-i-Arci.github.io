@@ -1,13 +1,7 @@
-# Izvori i licence
+# Izvori
 
-| Šta | Odakle | Licenca |
-|---|---|---|
-| Sala, krošnje, jelo, tanjir, pribor, lampa, čaša | napravljeno za ovaj sajt (skripte u `3d-izvor/`) | naše |
-| Stolica GreenChair_01 | Poly Haven | CC0 |
-| Drvo (smoked_walnut_veneer, walnut_veneer) i lan (rough_linen) | Poly Haven | CC0 |
-| Video u zaglavlju | iscrtan iz iste 3D sale | naše |
-| three.js 0.188, Lenis 1.3.32 | npm | MIT |
-| GSAP i ScrollTrigger 3.15.1 | npm | standardna GSAP licenca, bez naplate |
-| Slova Forum i Commissioner | Google Fonts | SIL OFL |
+Fotografije i snimak: Pexels, besplatno i za komercijalnu upotrebu (pexels.com/license). Brojevi: 39927805 (čorba), 1639561 (biftek), 11922700 (krempita), 31372370 (perkelt), 17056998 (sala), 9843184 (bašta), 1639563 (slika za deljenje), snimak 6577410 (vatra).
+Na fotografiji sale ekran na zidu zamenjen je znakom restorana; svetlo od jutra do večeri i sijalice dodaje sajt.
+Mape dubine: Depth Anything V2 Small (Apache 2.0). Biblioteke: GSAP i ScrollTrigger (standardna besplatna licenca), Lenis (MIT). Slova: Forum i Commissioner (OFL).
 
-Na strani nema nijedne tuđe fotografije.
+Sve što se menja (meni, cene, prevodi jela, radno vreme, praznici, telefon) je u data/sadrzaj.js.

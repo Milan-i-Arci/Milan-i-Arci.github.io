@@ -25,42 +25,68 @@ window.SADRZAJ = {
 
   /* PRAZNICI I IZUZECI: datum je godina-mesec-dan. Važi samo za taj dan. */
   praznici: [                      // TODO: potvrditi
-    { datum: "2026-12-31", radi: "9-1", naziv: "Doček Nove godine" },
-    { datum: "2027-01-01", radi: "zatvoreno", naziv: "Nova godina" },
-    { datum: "2027-01-07", radi: "zatvoreno", naziv: "Božić" }
+    { datum: "2026-12-31", radi: "9-1", naziv: "Doček Nove godine", en: "New Year’s Eve", hu: "Szilveszter" },
+    { datum: "2027-01-01", radi: "zatvoreno", naziv: "Nova godina", en: "New Year’s Day", hu: "Újév" },
+    { datum: "2027-01-07", radi: "zatvoreno", naziv: "Božić", en: "Orthodox Christmas", hu: "Ortodox karácsony" }
   ],
 
-  /* MENI: naziv, opis, cena u dinarima. bezMesa: true dodaje list pored jela. */
+  /* REZERVACIJE: poslednji sto koliko sati pre zatvaranja i koliko dana unapred se prima. */
+  rezervacije: { krajPre: 1.5, danaUnapred: 21, najviseGostiju: 40 },
+
+  /* MENI: naziv, opis, cena u dinarima. bezMesa: true dodaje list pored jela.
+     samoUSali: true znači da se ne može poručiti za poneti. en i hu su prevodi: [naziv, opis]. */
   meni: [
-    { grupa: "Za početak", jela: [
-      { naziv: "Goveđa supa sa domaćim rezancima", opis: "Kuva se od jutra, sa korenom peršuna i celera.", cena: 420 },
-      { naziv: "Krem čorba od vrganja", opis: "Sa kašikom pavlake i prepečenim hlebom.", cena: 450, bezMesa: true },
-      { naziv: "Pogačice sa čvarcima i kajmak", opis: "Pečemo ih dvaput dnevno.", cena: 390 },
-      { naziv: "Namaz od kulena i somborski sir", opis: "Uz topao hleb i kiselu papriku.", cena: 890 },
-      { naziv: "Pečena paprika sa belim lukom", opis: "Hladna salata, najbolja uz meso.", cena: 320, bezMesa: true }
+    { grupa: "Za početak", en: "To start", hu: "Előételek és levesek", jela: [
+      { naziv: "Goveđa supa sa domaćim rezancima", opis: "Kuva se od jutra, sa korenom peršuna i celera.", cena: 420,
+        en: ["Beef broth with homemade noodles", "Simmered since morning with parsley root and celeriac."], hu: ["Marhahúsleves házi tésztával", "Reggel óta fő, petrezselyemgyökérrel és zellerrel."] },
+      { naziv: "Krem čorba od pečuraka", opis: "Gusta, sa svežim začinskim biljem.", cena: 450, bezMesa: true,
+        en: ["Cream of mushroom soup", "Thick, with fresh herbs."], hu: ["Gombakrémleves", "Sűrű, friss fűszernövényekkel."] },
+      { naziv: "Pogačice sa čvarcima i kajmak", opis: "Pečemo ih dvaput dnevno.", cena: 390,
+        en: ["Pork crackling scones with kajmak", "Baked twice a day. Kajmak is our rich clotted cream."], hu: ["Tepertős pogácsa kajmakkal", "Naponta kétszer sütjük."] },
+      { naziv: "Namaz od kulena i somborski sir", opis: "Uz topao hleb i kiselu papriku.", cena: 890,
+        en: ["Kulen spread and Sombor cheese", "Spicy cured sausage, warm bread and pickled peppers."], hu: ["Kulenkrém zombori sajttal", "Meleg kenyérrel és savanyú paprikával."] },
+      { naziv: "Pečena paprika sa belim lukom", opis: "Hladna salata, najbolja uz meso.", cena: 320, bezMesa: true,
+        en: ["Roasted peppers with garlic", "Served cold, best with meat."], hu: ["Sült paprika fokhagymával", "Hidegen tálaljuk, húshoz a legjobb."] }
     ] },
-    { grupa: "Glavna jela", jela: [
-      { naziv: "Riblji paprikaš sa domaćim testom", opis: "Šaran i som, ljuto po želji.", cena: 1290 },
-      { naziv: "Teleći perkelt sa nokedlama", opis: "Dugo krčkan, sa kašikom pavlake.", cena: 1490 },
-      { naziv: "Pačji batak, crveni kupus i višnja", opis: "Pečen polako, dok kožica ne postane hrskava.", cena: 1890 },
-      { naziv: "Punjena paprika", opis: "U sosu od paradajza, uz pire krompir.", cena: 1090 },
-      { naziv: "Smuđ, pire od celera i kopar", opis: "Pečen na koži, sa limunovim puterom.", cena: 1990 },
-      { naziv: "Sataraš sa pečenim kozjim sirom", opis: "Paprika i paradajz iz okoline Sombora.", cena: 990, bezMesa: true },
-      { naziv: "Biftek „Tri bođoša“", opis: "Dvesta pedeset grama, sa vrganjima i umakom od crnog vina.", cena: 2790 }
+    { grupa: "Glavna jela", en: "Mains", hu: "Főételek", jela: [
+      { naziv: "Riblji paprikaš sa domaćim testom", opis: "Šaran i som, ljuto po želji.", cena: 1290,
+        en: ["Fish paprikash with homemade pasta", "Carp and catfish, as hot as you like it."], hu: ["Halpaprikás házi tésztával", "Ponty és harcsa, kívánság szerint csípősen."] },
+      { naziv: "Teleći perkelt", opis: "Dugo krčkan, uz domaći hleb.", cena: 1490,
+        en: ["Veal stew", "Slow-cooked, with homemade bread."], hu: ["Borjúpörkölt", "Lassan főzve, házi kenyérrel."] },
+      { naziv: "Pačji batak, crveni kupus i višnja", opis: "Pečen polako, dok kožica ne postane hrskava.", cena: 1890,
+        en: ["Duck leg, red cabbage and sour cherry", "Roasted slowly until the skin turns crisp."], hu: ["Kacsacomb, vörös káposzta, meggy", "Lassan sütjük, amíg a bőre ropogós nem lesz."] },
+      { naziv: "Punjena paprika", opis: "U sosu od paradajza, uz pire krompir.", cena: 1090,
+        en: ["Stuffed peppers", "In tomato sauce, with mashed potatoes."], hu: ["Töltött paprika", "Paradicsommártásban, burgonyapürével."] },
+      { naziv: "Smuđ, pire od celera i kopar", opis: "Pečen na koži, sa limunovim puterom.", cena: 1990,
+        en: ["Pike-perch, celeriac purée and dill", "Pan-fried on the skin, with lemon butter."], hu: ["Süllő, zellerpüré, kapor", "Bőrén sütve, citromos vajjal."] },
+      { naziv: "Sataraš sa pečenim kozjim sirom", opis: "Paprika i paradajz iz okoline Sombora.", cena: 990, bezMesa: true,
+        en: ["Pepper and tomato stew with baked goat’s cheese", "Peppers and tomatoes from around Sombor."], hu: ["Lecsó sült kecskesajttal", "Zombor környéki paprikából és paradicsomból."] },
+      { naziv: "Biftek „Tri bođoša“", opis: "Dvesta pedeset grama. Umak služimo posebno.", cena: 2790,
+        en: ["Tri bođoša steak", "250 g. The sauce is served separately."], hu: ["Tri bođoša bifsztek", "25 dkg. A mártást külön kínáljuk."] }
     ] },
-    { grupa: "Slatko", jela: [
-      { naziv: "Gomboce sa šljivama", opis: "Uz sladoled od maka.", cena: 590, bezMesa: true },
-      { naziv: "Rezanci sa makom i višnjom", opis: "Topli, sa kašikom meda.", cena: 490, bezMesa: true },
-      { naziv: "Krempita", opis: "Peče se svakog jutra, dok traje.", cena: 420, bezMesa: true }
+    { grupa: "Slatko", en: "Desserts", hu: "Desszertek", jela: [
+      { naziv: "Gomboce sa šljivama", opis: "Uz sladoled od maka.", cena: 590, bezMesa: true,
+        en: ["Plum dumplings", "With poppy seed ice cream."], hu: ["Szilvás gombóc", "Mákfagylalttal."] },
+      { naziv: "Rezanci sa makom i višnjom", opis: "Topli, sa kašikom meda.", cena: 490, bezMesa: true,
+        en: ["Poppy seed noodles with sour cherries", "Served warm with a spoonful of honey."], hu: ["Mákos metélt meggyel", "Melegen, egy kanál mézzel."] },
+      { naziv: "Krempita", opis: "Peče se svakog jutra, dok traje.", cena: 420, bezMesa: true,
+        en: ["Custard slice", "Baked every morning, until it runs out."], hu: ["Krémes", "Minden reggel frissen sütjük, amíg el nem fogy."] }
     ] },
-    { grupa: "Piće", jela: [
-      { naziv: "Vino sa Fruške gore, čaša 0,15 l", cena: 390 },
-      { naziv: "Vino iz Subotice, flaša 0,75 l", cena: 2200 },
-      { naziv: "Domaća dunjevača, 0,03 l", cena: 250 },
-      { naziv: "Točeno pivo, 0,5 l", cena: 350 },
-      { naziv: "Domaći sok od zove, 0,3 l", cena: 240 },
-      { naziv: "Domaća limunada, 0,3 l", cena: 290 },
-      { naziv: "Espreso", cena: 190 }
+    { grupa: "Piće", en: "Drinks", hu: "Italok", jela: [
+      { naziv: "Vino sa Fruške gore, čaša 0,15 l", cena: 390, samoUSali: true,
+        en: ["Fruška Gora wine, 0.15 l glass"], hu: ["Fruška gora-i bor, 1,5 dl"] },
+      { naziv: "Vino iz Subotice, flaša 0,75 l", cena: 2200, samoUSali: true,
+        en: ["Subotica wine, 0.75 l bottle"], hu: ["Szabadkai bor, 0,75 l"] },
+      { naziv: "Domaća dunjevača, 0,03 l", cena: 250, samoUSali: true,
+        en: ["Homemade quince brandy, 0.03 l"], hu: ["Házi birspálinka, 3 cl"] },
+      { naziv: "Točeno pivo, 0,5 l", cena: 350, samoUSali: true,
+        en: ["Draught beer, 0.5 l"], hu: ["Csapolt sör, 0,5 l"] },
+      { naziv: "Domaći sok od zove, 0,3 l", cena: 240,
+        en: ["Homemade elderflower drink, 0.3 l"], hu: ["Házi bodzaszörp, 3 dl"] },
+      { naziv: "Domaća limunada, 0,3 l", cena: 290,
+        en: ["Homemade lemonade, 0.3 l"], hu: ["Házi limonádé, 3 dl"] },
+      { naziv: "Espreso", cena: 190,
+        en: ["Espresso"], hu: ["Eszpresszó"] }
     ] }
   ]
 };
