@@ -26,7 +26,8 @@
 <script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main id="top">
-  <section class="vrh"><div class="wrap"><p class="label" style="margin-bottom:22px">Kontakt</p><h1>Prvi trening u <span class="v">LEGACY</span></h1><p class="muted">Ostavi ime i broj, pa ti se trener javi da dogovorite dan i vreme. Termin važi tek kad ga potvrdimo.</p></div></section>
+  <section class="vrh" style="--sl:url(img/v-kontakt.webp)"><div class="wrap"><h1>Prvi trening u <span class="v">LEGACY</span></h1><p class="muted">Ostavi ime i broj, pa ti se trener javi da dogovorite dan i vreme. Termin važi tek kad ga potvrdimo.</p></div></section>
+  <h2 class="skr">Kontakt</h2>
   <section class="sec" id="join"><div class="wrap upit-s">
     <div class="brzo"><span class="st" data-radi></span><a class="broj" href="tel:+381600000220">+381 60 000 0220</a><div class="kon__b"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Piši na Viber</a><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor%2C%20centar" target="_blank" rel="noopener">Mapa</a></div>
       <dl><div data-r="1"><dt>Ponedeljak – petak</dt><dd>06:00–23:00</dd></div><div data-r="6"><dt>Subota</dt><dd>08:00–20:00</dd></div><div data-r="0"><dt>Nedelja</dt><dd>09:00–14:00</dd></div><div><dt>Adresa</dt><dd>Centar Sombora</dd></div></dl></div>
@@ -39,7 +40,7 @@
       <p class="err" id="fErr" role="alert" hidden></p>
       <div class="posalji"><button class="btn btn-v" type="submit" value="viber">Pošalji na Viber</button><button class="btn btn-o" type="submit" value="mejl">Pošalji mejlom</button></div>
       <p class="pp-note" style="grid-column:1/-1;margin:0">Slanjem prihvataš <a href="privatnost.html">politiku privatnosti</a>.</p>
-      <div class="sprem" id="fOk" tabindex="-1" hidden><h3>Poruka je spremna</h3><p>Otvara se u aplikaciji koju si izabrao za slanje. Ako se ništa nije otvorilo, kopiraj tekst ili pozovi.</p><pre data-ne-prevodi></pre><button type="button" class="btn btn-o btn-sm" id="fKop">Kopiraj poruku</button></div>
+      <div class="sprem" id="fOk" tabindex="-1" hidden><h3>Poruka je spremna</h3><p>Otvara se u aplikaciji koju izabereš za slanje. Ako se ništa nije otvorilo, kopiraj tekst ili pozovi.</p><pre data-ne-prevodi></pre><button type="button" class="btn btn-o btn-sm" id="fKop">Kopiraj poruku</button></div>
     </form>
   </div></section>
 </main>

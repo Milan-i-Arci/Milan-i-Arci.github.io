@@ -26,7 +26,8 @@
 <script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main id="top">
-  <section class="vrh"><div class="wrap"><p class="label" style="margin-bottom:22px">Grupni treninzi</p><h1>Raspored za <span class="v">celu nedelju</span></h1><p class="muted">Trening traje sat vremena. Mesto u grupi čuvamo ako se javiš pre dolaska.</p></div></section>
+  <section class="vrh" style="--sl:url(img/sala.webp)"><div class="wrap"><h1>Raspored za <span class="v">celu nedelju</span></h1><p class="muted">Trening traje sat vremena. Mesto u grupi čuvamo ako se javiš pre dolaska.</p></div></section>
+  <h2 class="skr">Treninzi</h2>
   <section class="sec" id="raspored">
     <div class="wrap">
       <div class="dani" role="group" aria-label="Dan"><button type="button" data-d="1" aria-pressed="false">Pon</button><button type="button" data-d="2" aria-pressed="false">Uto</button><button type="button" data-d="3" aria-pressed="false">Sre</button><button type="button" data-d="4" aria-pressed="false">Čet</button><button type="button" data-d="5" aria-pressed="false">Pet</button><button type="button" data-d="6" aria-pressed="false">Sub</button></div>
@@ -40,14 +41,14 @@
       </div>
     </div>
   </section>
-  <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><p class="label">Pet vrsta treninga</p><h2>Pronađi <span class="v">svoj trening</span></h2></div><div class="rows">
-    <div class="row vt rv"><span class="n">01</span><h3>Snaga</h3><p>Čučanj, potisak, mrtvo dizanje i rad sa bučicama. Za početnike i one koji već dižu.</p></div>
-    <div class="row vt rv"><span class="n">02</span><h3>Funkcionalni</h3><p>Girje, trake i vežbe sa sopstvenom težinom, jedna za drugom. Celo telo za sat vremena.</p></div>
-    <div class="row vt rv"><span class="n">03</span><h3>Boks</h3><p>Udarci, rad nogu i džak, bez sparinga. Predznanje nije potrebno.</p></div>
-    <div class="row vt rv"><span class="n">04</span><h3>Kondicija</h3><p>Veslanje, bicikl i intervali, svako u svom tempu. Za više daha na stepenicama i na terenu.</p></div>
-    <div class="row vt rv"><span class="n">05</span><h3>Mobilnost</h3><p>Istezanje, disanje i vežbe za kukove, ramena i leđa. Prija posle sedenja i posle teškog treninga.</p></div>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Pronađi <span class="v">svoj trening</span></h2></div><div class="vrste">
+    <article class="rv"><img class="ft" src="img/snaga.webp" width="1200" height="900" alt="Čučanj sa šipkom" loading="lazy" decoding="async"><h3>Snaga</h3><p>Čučanj, potisak, mrtvo dizanje i rad sa bučicama. Za početnike i one koji već dižu.</p></article>
+    <article class="rv"><img class="ft" src="img/funkcionalni.webp" width="1200" height="900" alt="Vežba sa girjom" loading="lazy" decoding="async"><h3>Funkcionalni</h3><p>Girje, trake i vežbe sa sopstvenom težinom, jedna za drugom. Celo telo za sat vremena.</p></article>
+    <article class="rv"><img class="ft" src="img/boks.webp" width="960" height="1200" alt="Udarac u džak" loading="lazy" decoding="async"><h3>Boks</h3><p>Udarci, rad nogu i džak, bez sparinga. Predznanje nije potrebno.</p></article>
+    <article class="rv"><img class="ft" src="img/kondicija.webp" width="960" height="1200" alt="Veslanje na ergometru" loading="lazy" decoding="async"><h3>Kondicija</h3><p>Veslanje, bicikl i intervali, svako u svom tempu. Za više daha na stepenicama i na terenu.</p></article>
+    <article class="rv"><img class="ft" src="img/mobilnost.webp" width="960" height="1200" alt="Istezanje na podu sale" loading="lazy" decoding="async"><h3>Mobilnost</h3><p>Istezanje, disanje i vežbe za kukove, ramena i leđa. Prija posle sedenja i posle teškog treninga.</p></article>
   </div></div></section>
-  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sec-head"><p class="label">Pitanja</p><h2>Pre grupnog treninga</h2></div><div class="faq__list">
+  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sec-head"><h2>Pre grupnog treninga</h2></div><div class="faq__list">
     <details><summary>Da li moram da se javim za grupni trening?</summary><p>Da, jer u grupi ima mesta za 12 ljudi. Dovoljna je poruka ili poziv istog dana.</p></details>
     <details><summary>Šta da ponesem?</summary><p>Čistu obuću za salu, peškir i flašu za vodu. Rukavice za boks imamo mi.</p></details>
   </div></div></section>

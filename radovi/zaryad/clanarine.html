@@ -26,7 +26,8 @@
 <script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main id="top">
-  <section class="vrh"><div class="wrap"><p class="label" style="margin-bottom:22px">Članarine</p><h1>Izaberi svoju <span class="v">članarinu</span></h1><p class="muted">Mesečna članarina, bez upisnine. Uz plaćanje za celu godinu cena je 20% niža.</p></div></section>
+  <section class="vrh" style="--sl:url(img/v-clanarine.webp)"><div class="wrap"><h1>Izaberi svoju <span class="v">članarinu</span></h1><p class="muted">Mesečna članarina, bez upisnine. Uz plaćanje za celu godinu cena je 20% niža.</p></div></section>
+  <h2 class="skr">Članarine</h2>
   <section class="sec" id="plans">
     <div class="wrap">
       <div class="toggle" role="group" aria-label="Period plaćanja"><button type="button" data-p="m" aria-pressed="true">Mesečno</button><button type="button" data-p="y" aria-pressed="false">Godišnje<small>−20%</small></button></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
@@ -37,7 +38,7 @@
       </div>
     </div>
   </section>
-  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sec-head"><p class="label">Pitanja</p><h2>Pre učlanjenja</h2></div><div class="faq__list">
+  <section class="sec" id="faq" style="padding-top:0"><div class="wrap faq"><div class="sec-head"><h2>Pre učlanjenja</h2></div><div class="faq__list">
     <details><summary>Prvi put idem u teretanu. Odakle da krenem?</summary><p>Od probnog treninga. Trener ti pokaže sprave i osnovne vežbe, pa zajedno napravite plan za prvi mesec.</p></details>
     <details><summary>Mogu li da pauziram članarinu?</summary><p>Da, jednom godišnje do 30 dana, zbog puta, bolesti ili obaveza.</p></details>
     <details><summary>Kako se plaća članarina?</summary><p>Na recepciji, gotovinom ili karticom. Članarina važi od dana kada je platiš.</p></details>

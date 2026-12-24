@@ -26,7 +26,8 @@
 <script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
 
 <main id="top">
-  <section class="vrh"><div class="wrap"><p class="label" style="margin-bottom:22px">Treneri</p><h1>Ko će te <span class="v">trenirati</span></h1><p class="muted">Plan po tvom cilju i neko ko gleda kako radiš svaku vežbu.</p></div></section>
+  <section class="vrh" style="--sl:url(img/v-treneri.webp)"><div class="wrap"><h1>Ko će te <span class="v">trenirati</span></h1><p class="muted">Plan po tvom cilju i neko ko gleda kako radiš svaku vežbu.</p></div></section>
+  <h2 class="skr">Treneri</h2>
   <section class="sec" id="treneri">
     <div class="wrap">
       <div class="tim">
@@ -38,7 +39,7 @@
   </section>
   <section class="sec" id="path" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Prvi mesec</p><h2>Četiri nedelje <span class="v">za&nbsp;dobar početak</span></h2></div>
+      <div class="sec-head"><h2>Četiri nedelje <span class="v">za&nbsp;dobar početak</span></h2></div>
       <ol class="path">
         <li><span class="wk">Nedelja 1</span><span class="dot"><i></i></span><h3>Upoznavanje</h3><p>Obilazak teretane, razgovor o cilju i prvi lagani trening.</p></li>
         <li><span class="wk">Nedelja 2</span><span class="dot"><i></i></span><h3>Tehnika</h3><p>Osnovne vežbe sa malom težinom, dok pokret ne postane siguran.</p></li>
