@@ -87,6 +87,16 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 .filter button:hover{border-color:var(--ink)}
 .filter button:active{transform:scale(.97)}
 .filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pakets{display:grid;gap:64px}
+.paket[hidden]{display:none}
+.paket__h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding-top:18px;margin-bottom:26px;border-top:1.5px solid var(--ink)}
+.paket__h h3{font-size:clamp(22px,3vw,30px)}
+.paket__h p{margin:0;color:var(--muted);font-size:16px;flex:1 1 280px}
+.paket__h a{font:500 15px/1.4 Onest,sans-serif;color:var(--ink);text-underline-offset:4px;padding:10px 0}
+.tag.tag--p{font-weight:600}
+.tag.tag--maks{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tag.tag--pro{background:#D3D1CB;border-color:#D3D1CB;color:var(--ink)}
+.tag.tag--osnovni{background:var(--paper);color:var(--ink)}
 .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
 @media(min-width:720px){.works{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}}
 @media(min-width:1100px){.works{grid-template-columns:repeat(5,minmax(0,1fr));gap:52px 22px}}
@@ -105,6 +115,10 @@ h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.02em;
 @media(max-width:719px){.work p{display:none}.work h3{font-size:17px}.phone{border-radius:22px;padding:5px}.phone img{border-radius:18px}}
 .note{margin-top:40px;padding:18px 20px;border-radius:16px;background:var(--paper);color:var(--muted);font-size:15px;max-width:44em}
 .note b{color:var(--ink);font-weight:600}
+
+/* prazno mesto za primer u tri paketa */
+.prazno{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:860px;margin:0 auto}
+.prazno span{display:grid;place-items:center;aspect-ratio:390/720;border:2px dashed #BDBAB3;border-radius:26px;font:500 clamp(13px,2.4vw,24px)/1 Unbounded,sans-serif;color:var(--muted)}
 
 /* what */
 .cols{display:grid;gap:14px}
@@ -538,128 +552,9 @@ body{overflow-x:clip}
 
   <nav class="tb2" role="tablist" aria-label="Odeljci"><button type="button" role="tab" aria-selected="true" aria-controls="p-sajtovi" data-t="sajtovi">Sajtovi</button><button type="button" role="tab" aria-selected="false" aria-controls="p-mape" data-t="mape">Promocija na mapama</button><button type="button" role="tab" aria-selected="false" aria-controls="p-stalci" data-t="stalci">Naručite stalak</button></nav>
   <div class="panel" id="p-sajtovi" role="tabpanel" aria-labelledby="t-sajtovi">
-  <section class="sec" id="radovi">
-    <div class="sec__head">
-      <span class="eyebrow">Radovi</span>
-      <h2>Sedamnaest sajtova iz osam oblasti</h2>
-      <p>Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Najbolje se vidi na telefonu.</p>
-    </div>
-    <div class="filter" role="group" aria-label="Oblast">
-      <button type="button" aria-pressed="true" data-f="">Sve</button>
-      <button type="button" aria-pressed="false" data-f="ugost">Kafići i restorani</button>
-      <button type="button" aria-pressed="false" data-f="lepota">Lepota i moda</button>
-      <button type="button" aria-pressed="false" data-f="cvece">Cveće i pokloni</button>
-      <button type="button" aria-pressed="false" data-f="zdravlje">Zdravlje</button>
-      <button type="button" aria-pressed="false" data-f="turizam">Turizam</button>
-      <button type="button" aria-pressed="false" data-f="kursevi">Kursevi i zajednica</button>
-      <button type="button" aria-pressed="false" data-f="gradnja">Gradnja i majstori</button>
-      <button type="button" aria-pressed="false" data-f="pravo">Advokati</button>
-    </div>
-    <div class="works" id="works">
-      <a class="work" href="radovi/palma/index.html" data-g="ugost">
-        <div class="phone"><img src="img/palma.webp" alt="Sajt Caffe bar Palma na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Kafić</span><span class="tag tag--k">Koncept</span></div>
-        <h3>Caffe bar Palma</h3>
-        <p>Karta pića, oznaka „otvoreno sada“ i put do bašte na mapi.</p>
-      </a>
-      <a class="work" href="radovi/lipa/index.html" data-g="ugost">
-        <div class="phone"><img src="img/lipa.webp" alt="Sajt Lipa na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
-        <h3>Lipa</h3>
-        <p>Meni sa korpom za dostavu i rezervacija stola na planu sale.</p>
-      </a>
-      <a class="work" href="radovi/polok/index.html" data-g="ugost">
-        <div class="phone"><img src="img/polok.webp" alt="Sajt Polok na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Banja i restoran</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
-        <h3>Polok</h3>
-        <p>Raspored termina, meni masaža i proračun proslave. Četiri stranice.</p>
-      </a>
-      <a class="work" href="radovi/brica/index.html" data-g="lepota">
-        <div class="phone"><img src="img/brica.webp" alt="Sajt Brica na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Berbernica</span><span class="tag tag--k">Demo</span></div>
-        <h3>Brica</h3>
-        <p>Proba frizure, zakazivanje u tri koraka i kartica vernosti.</p>
-      </a>
-      <a class="work" href="radovi/etar/index.html" data-g="lepota">
-        <div class="phone"><img src="img/etar.webp" alt="Sajt Etar na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Parfimerija</span><span class="tag tag--k">Demo</span></div>
-        <h3>Etar</h3>
-        <p>Katalog sa pretragom, korpa sa dostavom i rezervacija u butiku.</p>
-      </a>
-      <a class="work" href="radovi/gromko/index.html" data-g="lepota">
-        <div class="phone"><img src="img/glasno.webp" alt="Sajt Glasno na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Prodavnica odeće</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
-        <h3>Glasno</h3>
-        <p>Online prodavnica: katalog, veličina po visini i težini, korpa.</p>
-      </a>
-      <a class="work" href="radovi/giftic/index.html" data-g="cvece">
-        <div class="phone"><img src="img/giftic.webp" alt="Sajt Giftić na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Poklon radnja</span><span class="tag tag--k">Koncept</span></div>
-        <h3>Giftić</h3>
-        <p>Poklon setovi po prilici i slaganje poklona sa gotovom porudžbinom.</p>
-      </a>
-      <a class="work" href="radovi/hederica/index.html" data-g="cvece">
-        <div class="phone"><img src="img/hederica.webp" alt="Sajt Cvećara Hederica na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Cvećara</span><span class="tag tag--k">Koncept</span></div>
-        <h3>Cvećara Hederica</h3>
-        <p>Buketi po prilici, slaganje svog buketa i korpa sa porudžbinom.</p>
-      </a>
-      <a class="work" href="radovi/ruza/index.html" data-g="zdravlje">
-        <div class="phone"><img src="img/ruza.webp" alt="Sajt Bio šop Ruža na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Zdrava hrana</span><span class="tag tag--k">Koncept</span></div>
-        <h3>Bio šop Ruža</h3>
-        <p>Ponuda po kategorijama, roba na meru i kutak saveta.</p>
-      </a>
-      <a class="work" href="radovi/juca/index.html" data-g="zdravlje">
-        <div class="phone"><img src="img/juca.webp" alt="Sajt Juca Optika na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Optika</span><span class="tag tag--k">Koncept</span></div>
-        <h3>Juca Optika</h3>
-        <p>Okviri i stakla, jasne cene i zakazivanje pregleda vida.</p>
-      </a>
-      <a class="work" href="radovi/tropa/index.html" data-g="turizam">
-        <div class="phone"><img src="img/staza.webp" alt="Sajt Staza na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Turistička agencija</span><span class="tag tag--k">Demo</span></div>
-        <h3>Staza</h3>
-        <p>Ture po Srbiji, mapa rute po danima i rezervacija mesta.</p>
-      </a>
-      <a class="work" href="radovi/zaryad/index.html" data-g="kursevi">
-        <div class="phone"><img src="img/naboj.webp" alt="Sajt Naboj na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Zajednica i kursevi</span><span class="tag tag--k">Demo</span></div>
-        <h3>Naboj</h3>
-        <p>Tajmer do starta, paketi sa godišnjim popustom i prijava.</p>
-      </a>
-      <a class="work" href="radovi/nebo/index.html" data-g="gradnja">
-        <div class="phone"><img src="img/nebo.webp" alt="Sajt Nebo na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Rastegljivi plafoni</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
-        <h3>Nebo</h3>
-        <p>3D soba koja menja plafon, kalkulator cene i zakazivanje merenja.</p>
-      </a>
-      <a class="work" href="radovi/kvadrat/index.html" data-g="gradnja">
-        <div class="phone"><img src="img/kvadrat.webp" alt="Sajt Kvadrat na telefonu" loading="lazy" width="600" height="1298"></div>
-        <div class="work__meta"><span class="tag">Građevinska firma</span><span class="tag tag--k">Demo</span></div>
-        <h3>Kvadrat</h3>
-        <p>Kuća se crta dok skrolujete, kalkulator i poziv inženjera.</p>
-      </a>
-      <a class="work" href="radovi/miskov/index.html" data-g="pravo">
-        <div class="phone"><img src="img/miskov.webp" alt="Sajt Advokatske kancelarije Miškov na telefonu" loading="lazy" width="450" height="974"></div>
-        <div class="work__meta"><span class="tag">Advokatska kancelarija</span><span class="tag">3 stranice</span></div>
-        <h3>Kancelarija Miškov</h3>
-        <p>Oblasti rada, predstavljanje kancelarije, radno vreme po danima i zakazivanje sastanka.</p>
-      </a>
-      <a class="work" href="radovi/budovalcev/index.html" data-g="pravo">
-        <div class="phone"><img src="img/budovalcev.webp" alt="Sajt advokata Aleksandra Budovalčeva na telefonu" loading="lazy" width="450" height="974"></div>
-        <div class="work__meta"><span class="tag">Advokat</span><span class="tag">Srpski i engleski</span></div>
-        <h3>Aleksandar Budovalčev</h3>
-        <p>Krivična odbrana i pomoć strancima. Poziv jednim dodirom, oznaka „otvoreno sada“ i verzija na engleskom.</p>
-      </a>
-      <a class="work" href="radovi/mitrovic/index.html" data-g="pravo">
-        <div class="phone"><img src="img/mitrovic.webp" alt="Sajt advokata Branimira i Pavla Mitrovića na telefonu" loading="lazy" width="450" height="974"></div>
-        <div class="work__meta"><span class="tag">Dva advokata</span><span class="tag">Vizitkarta</span></div>
-        <h3>Branimir i Pavle Mitrović</h3>
-        <p>Dva advokata na jednoj adresi: telefoni, radno vreme svakog od njih i kontakt koji se čuva u imeniku.</p>
-      </a>
-    </div>
-    <p class="note"><b>Koncept</b> je sajt koji smo sami napravili za postojeći lokal, da pokažemo kako bi mogao da izgleda. Tako su nastali i sajtovi za advokate. <b>Demo</b> je sajt za izmišljenu firmu, da se vidi šta sve sajt može; imena, adrese i brojevi telefona na njemu su izmišljeni.</p>
+  <section class="sec" id="primer">
+    <!-- PRAZNO: ovde ide jedan izmišljeni lokal u tri verzije. Ne objavljivati dok se ne popuni. -->
+    <div class="prazno"><span>Osnovni</span><span>Pro</span><span>Maks</span></div>
   </section>
 
   <section class="sec" id="paketi">
@@ -698,6 +593,146 @@ body{overflow-x:clip}
     <p class="note pk__n"><b>Domen</b> (na primer vaslokal.rs) plaća se posebno, jednom godišnje, po ceni registra. Održavanje i izmene posle objave dogovaramo posebno. U paketu Maks prvih mesec dana izmena je uključeno.</p>
     <p data-kurs></p>
   </section>
+
+  <section class="sec" id="radovi">
+    <div class="sec__head">
+      <span class="eyebrow">Radovi</span>
+      <h2>Sedamnaest sajtova iz osam oblasti</h2>
+      <p>Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Najbolje se vidi na telefonu.</p>
+    </div>
+    <div class="filter" role="group" aria-label="Oblast">
+      <button type="button" aria-pressed="true" data-f="">Sve</button>
+      <button type="button" aria-pressed="false" data-f="ugost">Kafići i restorani</button>
+      <button type="button" aria-pressed="false" data-f="lepota">Lepota i moda</button>
+      <button type="button" aria-pressed="false" data-f="cvece">Cveće i pokloni</button>
+      <button type="button" aria-pressed="false" data-f="zdravlje">Zdravlje</button>
+      <button type="button" aria-pressed="false" data-f="turizam">Turizam</button>
+      <button type="button" aria-pressed="false" data-f="kursevi">Kursevi i zajednica</button>
+      <button type="button" aria-pressed="false" data-f="gradnja">Gradnja i majstori</button>
+      <button type="button" aria-pressed="false" data-f="pravo">Advokati</button>
+    </div>
+    <div class="pakets" id="works">
+      <section class="paket" data-p="maks" aria-labelledby="g-maks">
+        <div class="paket__h"><h3 id="g-maks">Maks</h3><p>Sajtovi koji se pamte: 3D prikaz ili crtež koji oživi dok skrolujete, uz kalkulator cene.</p><a href="#paketi">Šta ulazi u paket</a></div>
+        <div class="works">
+          <a class="work" href="radovi/nebo/index.html" data-g="gradnja">
+            <div class="phone"><img src="img/nebo.webp" alt="Sajt Nebo na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--maks">Maks</span><span class="tag">Rastegljivi plafoni</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
+            <h3>Nebo</h3>
+            <p>3D soba koja menja plafon, kalkulator cene i zakazivanje merenja.</p>
+          </a>
+          <a class="work" href="radovi/kvadrat/index.html" data-g="gradnja">
+            <div class="phone"><img src="img/kvadrat.webp" alt="Sajt Kvadrat na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--maks">Maks</span><span class="tag">Građevinska firma</span><span class="tag tag--k">Demo</span></div>
+            <h3>Kvadrat</h3>
+            <p>Kuća se crta dok skrolujete, kalkulator i poziv inženjera.</p>
+          </a>
+        </div>
+      </section>
+      <section class="paket" data-p="pro" aria-labelledby="g-pro">
+        <div class="paket__h"><h3 id="g-pro">Pro</h3><p>Upečatljiviji sajtovi: jači dizajn, animacije i dodaci kao što su korpa, zakazivanje ili kalkulator.</p><a href="#paketi">Šta ulazi u paket</a></div>
+        <div class="works">
+          <a class="work" href="radovi/etar/index.html" data-g="lepota">
+            <div class="phone"><img src="img/etar.webp" alt="Sajt Etar na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Parfimerija</span><span class="tag tag--k">Demo</span></div>
+            <h3>Etar</h3>
+            <p>Katalog sa pretragom, korpa sa dostavom i rezervacija u butiku.</p>
+          </a>
+          <a class="work" href="radovi/lipa/index.html" data-g="ugost">
+            <div class="phone"><img src="img/lipa.webp" alt="Sajt Lipa na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Restoran</span><span class="tag tag--k">Demo</span></div>
+            <h3>Lipa</h3>
+            <p>Meni sa korpom za dostavu i rezervacija stola na planu sale.</p>
+          </a>
+          <a class="work" href="radovi/brica/index.html" data-g="lepota">
+            <div class="phone"><img src="img/brica.webp" alt="Sajt Brica na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Berbernica</span><span class="tag tag--k">Demo</span></div>
+            <h3>Brica</h3>
+            <p>Proba frizure, zakazivanje u tri koraka i kartica vernosti.</p>
+          </a>
+          <a class="work" href="radovi/hederica/index.html" data-g="cvece">
+            <div class="phone"><img src="img/hederica.webp" alt="Sajt Cvećara Hederica na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Cvećara</span><span class="tag tag--k">Koncept</span></div>
+            <h3>Cvećara Hederica</h3>
+            <p>Buketi po prilici, slaganje svog buketa i korpa sa porudžbinom.</p>
+          </a>
+          <a class="work" href="radovi/juca/index.html" data-g="zdravlje">
+            <div class="phone"><img src="img/juca.webp" alt="Sajt Juca Optika na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Optika</span><span class="tag tag--k">Koncept</span></div>
+            <h3>Juca Optika</h3>
+            <p>Okviri i stakla, jasne cene i zakazivanje pregleda vida.</p>
+          </a>
+          <a class="work" href="radovi/miskov/index.html" data-g="pravo">
+            <div class="phone"><img src="img/miskov.webp" alt="Sajt Advokatske kancelarije Miškov na telefonu" loading="lazy" width="450" height="974"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Advokatska kancelarija</span><span class="tag">3 stranice</span></div>
+            <h3>Kancelarija Miškov</h3>
+            <p>Oblasti rada, predstavljanje kancelarije, radno vreme po danima i zakazivanje sastanka.</p>
+          </a>
+          <a class="work" href="radovi/budovalcev/index.html" data-g="pravo">
+            <div class="phone"><img src="img/budovalcev.webp" alt="Sajt advokata Aleksandra Budovalčeva na telefonu" loading="lazy" width="450" height="974"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Advokat</span><span class="tag">Srpski i engleski</span></div>
+            <h3>Aleksandar Budovalčev</h3>
+            <p>Krivična odbrana i pomoć strancima. Poziv jednim dodirom, oznaka „otvoreno sada“ i verzija na engleskom.</p>
+          </a>
+          <a class="work" href="radovi/polok/index.html" data-g="ugost">
+            <div class="phone"><img src="img/polok.webp" alt="Sajt Polok na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Banja i restoran</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
+            <h3>Polok</h3>
+            <p>Raspored termina, meni masaža i proračun proslave. Četiri stranice.</p>
+          </a>
+          <a class="work" href="radovi/gromko/index.html" data-g="lepota">
+            <div class="phone"><img src="img/glasno.webp" alt="Sajt Glasno na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--pro">Pro</span><span class="tag">Prodavnica odeće</span><span class="tag">4 stranice</span><span class="tag tag--k">Demo</span></div>
+            <h3>Glasno</h3>
+            <p>Online prodavnica: katalog, veličina po visini i težini, korpa.</p>
+          </a>
+        </div>
+      </section>
+      <section class="paket" data-p="osnovni" aria-labelledby="g-osnovni">
+        <div class="paket__h"><h3 id="g-osnovni">Osnovni</h3><p>Jednostavniji i pregledni sajtovi: ponuda, radno vreme i lak put do kontakta.</p><a href="#paketi">Šta ulazi u paket</a></div>
+        <div class="works">
+          <a class="work" href="radovi/palma/index.html" data-g="ugost">
+            <div class="phone"><img src="img/palma.webp" alt="Sajt Caffe bar Palma na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Kafić</span><span class="tag tag--k">Koncept</span></div>
+            <h3>Caffe bar Palma</h3>
+            <p>Karta pića, oznaka „otvoreno sada“ i put do bašte na mapi.</p>
+          </a>
+          <a class="work" href="radovi/mitrovic/index.html" data-g="pravo">
+            <div class="phone"><img src="img/mitrovic.webp" alt="Sajt advokata Branimira i Pavla Mitrovića na telefonu" loading="lazy" width="450" height="974"></div>
+            <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Dva advokata</span><span class="tag">Vizitkarta</span></div>
+            <h3>Branimir i Pavle Mitrović</h3>
+            <p>Dva advokata na jednoj adresi: telefoni, radno vreme svakog od njih i kontakt koji se čuva u imeniku.</p>
+          </a>
+          <a class="work" href="radovi/ruza/index.html" data-g="zdravlje">
+            <div class="phone"><img src="img/ruza.webp" alt="Sajt Bio šop Ruža na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Zdrava hrana</span><span class="tag tag--k">Koncept</span></div>
+            <h3>Bio šop Ruža</h3>
+            <p>Ponuda po kategorijama, roba na meru i kutak saveta.</p>
+          </a>
+          <a class="work" href="radovi/giftic/index.html" data-g="cvece">
+            <div class="phone"><img src="img/giftic.webp" alt="Sajt Giftić na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Poklon radnja</span><span class="tag tag--k">Koncept</span></div>
+            <h3>Giftić</h3>
+            <p>Poklon setovi po prilici i slaganje poklona sa gotovom porudžbinom.</p>
+          </a>
+          <a class="work" href="radovi/tropa/index.html" data-g="turizam">
+            <div class="phone"><img src="img/staza.webp" alt="Sajt Staza na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Turistička agencija</span><span class="tag tag--k">Demo</span></div>
+            <h3>Staza</h3>
+            <p>Ture po Srbiji, mapa rute po danima i rezervacija mesta.</p>
+          </a>
+          <a class="work" href="radovi/zaryad/index.html" data-g="kursevi">
+            <div class="phone"><img src="img/naboj.webp" alt="Sajt Naboj na telefonu" loading="lazy" width="600" height="1298"></div>
+            <div class="work__meta"><span class="tag tag--p tag--osnovni">Osnovni</span><span class="tag">Zajednica i kursevi</span><span class="tag tag--k">Demo</span></div>
+            <h3>Naboj</h3>
+            <p>Tajmer do starta, paketi sa godišnjim popustom i prijava.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+    <p class="note"><b>Koncept</b> je sajt koji smo sami napravili za postojeći lokal, da pokažemo kako bi mogao da izgleda. Tako su nastali i sajtovi za advokate. <b>Demo</b> je sajt za izmišljenu firmu, da se vidi šta sve sajt može; imena, adrese i brojevi telefona na njemu su izmišljeni.</p>
+  </section>
+
   <section class="sec" id="sta">
     <div class="sec__head">
       <span class="eyebrow">Šta dobijate</span>
@@ -865,7 +900,8 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
 (function(){var bs=document.querySelectorAll('.filter button'),ws=document.querySelectorAll('#works .work');
 [].forEach.call(bs,function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');
 [].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b)});
-[].forEach.call(ws,function(w){w.hidden=!!f&&w.getAttribute('data-g')!==f})})})})();
+[].forEach.call(ws,function(w){w.hidden=!!f&&w.getAttribute('data-g')!==f});
+[].forEach.call(document.querySelectorAll('.paket'),function(g){g.hidden=!g.querySelector('.work:not([hidden])')})})})})();
 </script>
 <script>
 (function(){
@@ -950,7 +986,7 @@ var o=c.querySelector('.hot');if(o)o.classList.remove('hot');if(vis.length)vis[M
 function on(){var r=box.getBoundingClientRect();sk.set({scroll:Math.max(0,Math.min(.6,-r.top/Math.max(1,r.height)))})}addEventListener('scroll',on,{passive:true});on()})();</script>
 <script>
 (function(){
-var keys=['sajtovi','mape','stalci'],alias={radovi:'sajtovi',paketi:'sajtovi',sta:'sajtovi',naruci:'stalci'};
+var keys=['sajtovi','mape','stalci'],alias={primer:'sajtovi',radovi:'sajtovi',paketi:'sajtovi',sta:'sajtovi',naruci:'stalci'};
 var btns=document.querySelectorAll('[data-t]');
 function show(k,scroll){
   keys.forEach(function(x){document.getElementById('p-'+x).hidden=x!==k});
