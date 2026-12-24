@@ -37,7 +37,7 @@ window.PREVODI={
 "NFC stalak za recenzije":["NFC stand for reviews","NFC-állvány értékelésekhez","NFC-Aufsteller für Bewertungen","NFC-подставка для отзывов","NFC stojanček na recenzie","Suport NFC pentru recenzii"],
 
 /* radovi */
-"Šesnaest sajtova iz osam oblasti":["Sixteen websites across eight industries","Tizenhat weboldal nyolc ágazatból","Sechzehn Websites aus acht Branchen","Шестнадцать сайтов из восьми сфер","Šestnásť webov z ôsmich odvetví","Șaisprezece site-uri din opt domenii"],
+"Sedamnaest sajtova iz devet oblasti":["Seventeen websites across nine industries","Tizenhét weboldal kilenc ágazatból","Siebzehn Websites aus neun Branchen","Семнадцать сайтов из девяти сфер","Sedemnásť webov z deviatich odvetví","Șaptesprezece site-uri din nouă domenii"],
 "Svaki radi kao pravi: listajte meni, zakažite termin, napunite korpu. Podjednako dobro radi na telefonu i na laptopu.":["Each one works like the real thing: browse the menu, book an appointment, fill the basket. They work equally well on a phone and on a laptop.","Mindegyik úgy működik, mint egy igazi oldal: lapozza át az étlapot, foglaljon időpontot, tegyen termékeket a kosárba. Telefonon és laptopon egyformán jól működnek.","Jede funktioniert wie eine echte: Speisekarte durchblättern, Termin buchen, Warenkorb füllen. Auf dem Handy und auf dem Laptop gleich gut.","Каждый работает как настоящий: листайте меню, выбирайте время записи, наполняйте корзину. Одинаково хорошо на телефоне и на ноутбуке.","Každý funguje ako skutočný: listujte v menu, rezervujte si termín, naplňte košík. Rovnako dobre na telefóne aj na notebooku.","Fiecare funcționează ca unul real: răsfoiți meniul, faceți o programare, umpleți coșul. La fel de bine pe telefon și pe laptop."],
 "Sve":["All","Összes","Alle","Все","Všetko","Toate"],
 "Kafići i restorani":["Cafés and restaurants","Kávézók és éttermek","Cafés und Restaurants","Кафе и рестораны","Kaviarne a reštaurácie","Cafenele și restaurante"],
@@ -48,6 +48,12 @@ window.PREVODI={
 "Kursevi i zajednica":["Courses and community","Tanfolyamok és közösség","Kurse und Community","Курсы и сообщества","Kurzy a komunita","Cursuri și comunitate"],
 "Gradnja i majstori":["Building and trades","Építőipar és szakemberek","Bau und Handwerk","Стройка и мастера","Stavebníctvo a remeslá","Construcții și meseriași"],
 "Advokati":["Lawyers","Ügyvédek","Anwälte","Адвокаты","Advokáti","Avocați"],
+"Klubovi":["Clubs","Klubok","Vereine","Клубы","Kluby","Cluburi"],
+"Aeroklub":["Aero club","Repülőklub","Aeroclub","Аэроклуб","Aeroklub","Aeroclub"],
+"10 jezika":["10 languages","10 nyelv","10 Sprachen","10 языков","10 jazykov","10 limbi"],
+"Aeroklub Sombor":["Aeroklub Sombor","Aeroklub Sombor","Aeroklub Sombor","Aeroklub Sombor","Aeroklub Sombor","Aeroklub Sombor"],
+"Sajt Aerokluba Sombor na telefonu":["The Aeroklub Sombor website on a phone","Az Aeroklub Sombor weboldala telefonon","Website des Aeroklub Sombor auf dem Handy","Сайт Aeroklub Sombor на телефоне","Web Aeroklub Sombor v telefóne","Site-ul Aeroklub Sombor pe telefon"],
+"3D modeli koji se rastavljaju, igra letenja, kalendar takmičenja i prijava za članstvo.":["3D models that come apart, a flying game, a contest calendar and a membership form.","Szétszedhető 3D modellek, repülős játék, versenynaptár és tagsági jelentkezés.","3D-Modelle zum Zerlegen, ein Flugspiel, Wettbewerbskalender und Mitgliedsantrag.","3D-модели, которые разбираются на части, игра с полётами, календарь соревнований и заявка на вступление.","3D modely, ktoré sa dajú rozobrať, letecká hra, kalendár súťaží a prihláška za člena.","Modele 3D care se demontează, un joc de zbor, calendarul concursurilor și înscrierea ca membru."],
 "Kafić":["Café","Kávézó","Café","Кафе","Kaviareň","Cafenea"],
 "Karta pića, oznaka „otvoreno sada“ i put do bašte na mapi.":["Drinks menu, an “open now” label and directions to the terrace on the map.","Itallap, „most nyitva” jelzés és útvonal a kerthelyiséghez a térképen.","Getränkekarte, Anzeige „jetzt geöffnet“ und der Weg zur Terrasse auf der Karte.","Карта напитков, отметка «сейчас открыто» и маршрут до летней террасы на карте.","Nápojový lístok, označenie „teraz otvorené“ a cesta na terasu na mape.","Lista de băuturi, mențiunea „deschis acum” și drumul spre terasă pe hartă."],
 "Restoran":["Restaurant","Étterem","Restaurant","Ресторан","Reštaurácia","Restaurant"],
