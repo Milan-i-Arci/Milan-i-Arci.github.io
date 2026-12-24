@@ -301,7 +301,7 @@ body{overflow-x:clip}
 <link rel="stylesheet" href="js/meni.css">
 <link rel="stylesheet" href="js/jezik.css">
 <script src="js/jezik-rano.js"></script>
-</head>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}</style></head>
 <body>
 <div class="wrap">
   <a class="skip" href="#sajtovi">Preskoči na sadržaj</a>
@@ -850,7 +850,7 @@ body{overflow-x:clip}
         <p class="ord__err" id="ordErr" aria-live="polite" aria-atomic="true"></p>
         <button class="btn btn--ink" type="submit">Pošaljite upit na WhatsApp</button>
         <span class="pkc__r">Viber ili poziv: +381 62 189 2689</span>
-      </form>
+      <p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p></form>
     </div>
     <p class="note"><b>Demo.</b> Kafić Lastavica je izmišljen, a stalak pokazuje kako bi izgledao za vaš lokal. Svaka sličnost sa stvarnim lokalima je slučajna.</p>
   </section>
@@ -872,7 +872,7 @@ body{overflow-x:clip}
 
   <footer>
     <span>Milan i Arči · Sombor</span>
-    <span>Fotografije u primerima: Unsplash</span>
+    <span>Fotografije u primerima: Unsplash<span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></span>
   </footer>
 </div>
 
@@ -1013,6 +1013,7 @@ function setShape(sh,from){shape=sh==='t'?'t':'l';
 })();
 </script>
 <script src="js/prevodi.js"></script>
+<script src="js/privatnost.js"></script>
 <script src="js/jezik.js"></script>
 </body>
 </html>

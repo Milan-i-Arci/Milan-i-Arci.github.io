@@ -96,7 +96,7 @@ p{margin:0}
 <style>/* izbor jezika u zaglavlju */
 @media (max-width:1060px){html .hdr .jezik{margin-left:auto}}html .row{min-width:0}html .row span:first-child{flex:0 1 auto;min-width:0}html .row i{min-width:12px}html .row b{flex:none}@media (max-width:374px){html .row{font-size:14px;gap:8px}}@media (max-width:374px){html .topbar{font-size:12.5px}html .topbar nav{gap:12px}html .badge b{white-space:normal}}html .badge b{flex:none}</style>
 <script src="../../js/jezik-rano.js" data-sajt="juca"></script>
-</head>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}</style></head>
 <body>
 <div style="background:#2b211c;color:#fff;text-align:center;font:600 14px/1.4 Manrope,sans-serif;padding:8px 16px">Predlog sajta za Juca Optiku, nije zvanični sajt. Cene i tekstovi su za prikaz.</div>
 
@@ -584,7 +584,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive);b
           <button class="btn btn-o" type="button" id="copy">Kopiraj poruku</button>
         </div>
       </div>
-    </form>
+    <p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p></form>
   </div>
 </section>
 
@@ -658,7 +658,7 @@ footer .logo{color:var(--cream)}footer .logo .o{color:#A8998A}
       <div><h4>Radno vreme</h4><ul><li>Pon–Pet: 08:30–13:00</li><li>i 17:00–19:00</li><li>Subota: 09:00–12:00</li><li>Nedelja: neradna</li></ul></div>
       <div><h4>Kontakt</h4><ul><li>Kralja Petra I 22, Sombor</li><li><a href="tel:+38162477888">062 477 888</a></li><li><a href="mailto:info@jucaoptika.rs">info@jucaoptika.rs</a></li><li><a href="https://www.instagram.com/optikajuca/" target="_blank" rel="noopener">Instagram @optikajuca</a></li></ul></div>
     </div>
-    <div class="fb"><span>© <span id="yr">2026</span> Juca Optika, Sombor. Sva prava zadržana.</span><span>Fotografije: <a href="https://unsplash.com/?utm_source=juca_optika&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span></div>
+    <div class="fb"><span>© <span id="yr">2026</span> Juca Optika, Sombor. Sva prava zadržana.<span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></span><span>Fotografije: <a href="https://unsplash.com/?utm_source=juca_optika&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span></div>
   </div>
 </footer>
 <div class="fab" aria-label="Brzi kontakt">
@@ -827,6 +827,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ a{color:inherit}img{max-width:100%;display:block}
 <style>/* izbor jezika u zaglavlju */
 html[lang^="en"] tr.today td:first-child::after{content:" · today"}html[lang^="hu"] tr.today td:first-child::after{content:" · ma"}html[lang^="de"] tr.today td:first-child::after{content:" · heute"}html[lang^="ru"] tr.today td:first-child::after{content:" · сегодня"}html[lang^="sk"] tr.today td:first-child::after{content:" · dnes"}html[lang^="ro"] tr.today td:first-child::after{content:" · azi"}</style>
 <script src="../../js/jezik-rano.js" data-sajt="ruza"></script>
-</head>
+<style id="pp-css">.pp-note{font-size:13px;line-height:1.45;margin:10px 0 0;opacity:.72}.pp-note a,a.pp-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.pp-note a:hover,a.pp-link:hover{text-decoration-color:currentColor}</style></head>
 <body>
 <div style="background:#f2b705;color:#1d3b2a;text-align:center;font:600 14px/1.4 Figtree,sans-serif;padding:8px 16px">Predlog sajta za Bio šop „Ruža“, nije zvanični sajt. Cene i tekstovi su za prikaz.</div>
 
@@ -174,7 +174,7 @@ textarea{min-height:96px;resize:vertical}
   <label for="proizvod">Koji proizvod tražite?<textarea id="proizvod" placeholder="Naziv, proizvođač, pakovanje…"></textarea></label>
   <label for="kol">Okvirna količina<select id="kol"><option>Jedno pakovanje</option><option>Nekoliko pakovanja</option><option>Redovno, svakog meseca</option></select></label>
   <div class="fb"><button class="btn p" type="submit">Sastavi poruku</button><span class="small">Ništa se ne šalje automatski.</span></div>
-  <div id="out" data-ne-prevodi aria-live="polite"></div>
+  <p class="pp-note">Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p><div id="out" data-ne-prevodi aria-live="polite"></div>
   <div class="fb" id="outb" hidden><button class="btn o" type="button" id="copy">Kopiraj poruku</button><a class="btn o" href="tel:+38125440011">Pozovi 025 440 011</a></div>
  </form>
 </div></section>
@@ -269,7 +269,7 @@ footer b{color:#fff}
 </style>
 <footer><div class="in">
  <div><b>Bio šop „Ruža"</b><br>Ružica Grbić PR Trgovina na malo Bio šop Ruža Sombor<br>Alekse Šantića 11, 25000 Sombor · MB 64456091 · PIB 109827419</div>
- <div>Fotografije: Unsplash<br>© <span id="yr">2026</span> Bio šop „Ruža"</div>
+ <div>Fotografije: Unsplash<br>© <span id="yr">2026</span> Bio šop „Ruža"<span aria-hidden="true"> · </span><a class="pp-link" href="privatnost.html">Politika privatnosti</a></div>
 </div></footer>
 
 <script>
@@ -342,6 +342,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 
 <script src="prevodi.js"></script>
+<script src="../../js/privatnost.js"></script>
 <script src="../../js/jezik.js"></script>
 </body>
 </html>
