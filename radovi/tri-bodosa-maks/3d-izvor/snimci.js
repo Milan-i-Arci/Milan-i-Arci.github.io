@@ -1,0 +1,4 @@
+// unapred iscrtane slike iste scene (providna pozadina)
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+for(const [w,h,n] of [[1680,1050,''],[640,1280,'-m']]){const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log(e.message));await p.goto('file:///home/user/maks/probna.html');await p.waitForFunction('window.ok',null,{timeout:90000});
+for(const [i,k] of [[1,0],[2,.47],[3,1]]){const d=await p.evaluate(k=>{S.crtaj(k,2000);S.crtaj(k,2000);return document.querySelector('canvas').toDataURL('image/webp',.86)},k);fs.writeFileSync(`/home/user/maks/sajt/assets/img/jelo-${i}${n}.webp`,Buffer.from(d.split(',')[1],'base64'))}}await b.close()})()
