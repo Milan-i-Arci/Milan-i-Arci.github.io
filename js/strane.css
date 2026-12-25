@@ -280,7 +280,7 @@ body{overflow-x:clip}
 .str{padding:20px 0 8px}
 .str h1{font-size:clamp(32px,6vw,60px);max-width:14em}
 .str p{margin:16px 0 0;color:var(--muted);max-width:36em;font-size:clamp(17px,2vw,19px)}
-.top--l{justify-content:space-between}
+.top.top--l{justify-content:space-between}
 .top__b{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:500}
 .top__b svg{width:18px;height:18px}
 .skok{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}

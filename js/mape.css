@@ -1,0 +1,132 @@
+/* Promocija na mapama: odeljak na početnoj i strana mape.html. Ponašanje je u js/mape.js. */
+.sc{--t:.7s cubic-bezier(.2,.7,.2,1);position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:28px;background:#20282b;color:#F3F2EE;display:grid;gap:30px;padding:30px 22px 0;margin-top:4px}
+.sc__m{position:absolute;inset:0;z-index:-1;transform-origin:50% 55%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.sc__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc.je-posle .sc__m{transform:scale(1.07)}
+.sc__t{display:grid;gap:16px;align-content:start;position:relative}
+.sc__t h2{font-size:clamp(30px,8.4vw,42px);text-wrap:balance}
+.sc__t p{margin:0;color:#D2D5D3;max-width:27em}
+.sc .btn{background:#F3F2EE;color:#141414;justify-self:start}
+.sw{justify-self:start;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:rgba(12,16,17,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);position:relative}
+.sw::before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:99px;background:#F3F2EE;transition:inset var(--t)}
+.je-posle .sw::before{inset:4px 4px 4px 50%}
+.sw button{position:relative;min-height:44px;padding:0 24px;border:0;background:none;font:600 16px/1 Onest,sans-serif;color:#F3F2EE;cursor:pointer;border-radius:99px;transition:color .3s}
+.sw button[aria-pressed=true]{color:#141414}
+.sw button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* pribadače */
+.pn{position:absolute;z-index:1;left:var(--x);top:var(--y);width:0;height:0}
+.pn i{position:absolute;left:-15px;bottom:9px;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D9A441;box-shadow:0 0 0 2px #20282b}
+.pn i::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#20282b}
+.pn::before{content:"";position:absolute;left:-13px;top:-5px;width:26px;height:10px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px)}
+.pv i{background:#8C9694;transition:opacity .3s,transform var(--t);transform-origin:0 100%}
+.pv b{position:absolute;left:-46px;bottom:18px;width:92px;height:92px;border-radius:50%;border:4px solid #fff;overflow:hidden;box-shadow:0 14px 26px -8px rgba(0,0,0,.7);transform:translateY(16px) scale(.2);transform-origin:50% 118%;opacity:0;transition:transform .8s cubic-bezier(.2,1.5,.4,1),opacity .25s}
+.pv b img{width:100%;height:100%;object-fit:cover}
+.pv u{position:absolute;z-index:1;left:-8px;bottom:4px;width:16px;height:16px;background:#fff;transform:rotate(45deg) scale(0);transition:transform .4s .1s}
+.je-posle .pv i{opacity:0}
+.je-posle .pv b{opacity:1;transform:none}
+.je-posle .pv u{transform:rotate(45deg)}
+/* telefon sa karticom */
+.tl{position:relative;justify-self:center;width:min(100%,306px);border-radius:42px 42px 0 0;padding:9px 9px 0;background:#0b0d0e;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px -20px rgba(0,0,0,.8);margin-bottom:-26px}
+.tl__e{display:grid;height:470px;border-radius:33px 33px 0 0;overflow:hidden;background:#fff;color:#1b1b1b}
+.kt{grid-area:1/1;display:grid;grid-template-rows:auto 1fr;font-size:14.5px;line-height:1.35;transition:opacity .45s,visibility .45s}
+.kt--pre{opacity:1}.kt--posle{opacity:0;visibility:hidden}
+.je-posle .kt--pre{opacity:0;visibility:hidden}.je-posle .kt--posle{opacity:1;visibility:visible}
+.kt__s{overflow:hidden;overflow:clip;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,88px);gap:3px;background:#fff}
+.kt__s>*{width:100%;height:100%;object-fit:cover;min-width:0;border-radius:0}
+.kt__s>:first-child{grid-row:1/3}
+.kt__s span{background:#E9E8E4}
+.kt--posle .kt__s img{transform:scale(1.25);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.je-posle .kt--posle .kt__s img{transform:none;opacity:1}
+.je-posle .kt--posle .kt__s img:nth-child(2){transition-delay:.15s}.je-posle .kt--posle .kt__s img:nth-child(3){transition-delay:.3s}
+.kt__b{padding:14px 16px 44px;display:grid;gap:9px;align-content:start}
+.kt__n{font:600 20px/1.2 Onest,sans-serif}
+.kt__o{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;color:#5F5D58}
+.kt__o b{color:#1b1b1b;font-weight:600}
+.kt__o i{font-style:normal;color:transparent;background:linear-gradient(90deg,#D98E04 92%,#D8D6D0 92%);-webkit-background-clip:text;background-clip:text;letter-spacing:1px}
+.kt__r{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #E9E8E4;padding-top:9px}
+.kt__r span:first-child{color:#5F5D58;flex:none}
+.kt__r span:last-child{text-align:right;font-weight:500}
+.kt__r .da{color:#1C7A33;font-weight:600}
+.kt--pre .kt__r span:last-child{color:#A33A2A}
+.kt__d{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 3px}
+.kt__d span{padding:8px 13px;border-radius:99px;background:#E4EFEA;color:#12503A;font-weight:600;font-size:13.5px;line-height:1.2}
+.kt__d span:first-child{background:#12503A;color:#fff}
+.kt--pre .kt__d span:first-child{background:#ECEBE7;color:#45433E}
+.sc__n{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.sc__n a{text-underline-offset:2px;text-decoration-thickness:1px}
+@media(min-width:900px){
+ .sc{grid-template-columns:minmax(0,1fr) 324px;gap:40px;min-height:620px;padding:52px 64px 0 52px}
+ .sc__t{padding-bottom:44px;grid-template-rows:auto auto auto 1fr}
+ .sc__t h2{font-size:clamp(38px,4.3vw,54px);max-width:11em}
+ .sc__t p{font-size:19px}
+ .sc .btn{align-self:end}
+ .tl{align-self:end;width:324px;margin-top:20px}
+ .sc__m::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(26,33,36,.94) 0,rgba(26,33,36,.8) 28%,rgba(26,33,36,0) 58%)}
+ .pn{transform:scale(1.15)}
+}
+@media(max-width:899px){
+ .p3{display:none}
+ .sc__m::after{content:"";position:absolute;inset:0;background:linear-gradient(#20282b 0,rgba(32,40,43,.86) 34%,rgba(32,40,43,0) 58%)}
+ .sc__t p{font-size:17px}
+ .tl{margin-top:152px}
+}
+/* poređenje fotografija */
+.por{display:grid;gap:26px}
+@media(min-width:900px){.por{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:center}}
+.por__t{display:grid;gap:14px}
+.por__t h2{font-size:clamp(26px,4vw,42px);text-wrap:balance}
+.por__t p{margin:0;color:var(--muted);max-width:32em}
+.por__t .por__c{color:var(--ink);border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.ub{--p:50%;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:1500/880;background:#222;touch-action:pan-y}
+@media(max-width:560px){.ub{aspect-ratio:1/1}}
+.ub img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ub img+img{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ub::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--p) - 1.5px);width:3px;background:#fff}
+.ub::after{content:"";position:absolute;z-index:1;top:50%;left:var(--p);width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ub input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ub:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.pk--k.pk--2{max-width:none}
+.str h1{text-wrap:balance}
+/* mape.html: male scene pored opisa */
+.kol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-radius:24px;overflow:hidden}
+.kol img{aspect-ratio:1;border-radius:0}
+.kol img:first-child{grid-column:1/5;aspect-ratio:3/2}
+@media(min-width:760px){.kol{grid-template-columns:2fr 1fr 1fr}.kol img:first-child{grid-column:1;grid-row:1/3;aspect-ratio:auto;height:100%}}
+.kc{border-radius:20px;overflow:hidden;background:#DFDDD7;aspect-ratio:4/3;display:grid;place-items:center;padding:16px;position:relative}
+.kc>.fo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.kc__l{position:relative;width:100%;max-width:310px;background:#fff;color:#1b1b1b;border-radius:16px;box-shadow:0 16px 30px -18px rgba(0,0,0,.55);font-size:14.5px;line-height:1.35;overflow:hidden}
+.sl .kc__l span,.sl .kc__l small{color:#5F5D58;font-size:14.5px;line-height:1.35}
+.sl .kc__l b{font:600 15px/1.3 Onest,sans-serif;letter-spacing:0;color:#1b1b1b}
+.kc__p{padding:12px 14px;display:grid;gap:3px}
+.kc__l .rd{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid #E9E8E4}
+.kc__l .rd:first-child{border-top:0}
+.kc__l .rd span:last-child,.kc__l .rd b:last-child{text-align:right}
+.sl .kc__l .rd.je span{color:#1b1b1b;font-weight:600}
+.kc__l .jl{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:11px;padding:7px 14px 7px 7px;border-top:1px solid #E9E8E4}
+.kc__l .jl:first-child{border-top:0}
+.kc__l .jl img{width:46px;height:46px;aspect-ratio:1;border-radius:10px}
+.kc__l .ob{width:100%;height:auto;aspect-ratio:2.3;border-radius:0}
+.zv{color:#D98E04;letter-spacing:1px}
+.odg{margin:0 14px 13px;padding:10px 12px;border-radius:12px;background:#EFEEEA;display:grid;gap:2px}
+.trz{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #E9E8E4}
+.trz svg{width:19px;height:19px;flex:none;color:#5F5D58}
+.sl .trz span{color:#1b1b1b;font-size:15px}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.sl .lk.kc__l span{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#E4EFEA;color:#12503A;font-weight:600}
+.qr{position:relative;background:#fff;border-radius:18px;padding:16px 16px 12px;display:grid;gap:10px;justify-items:center;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);max-width:200px}
+.qr svg{width:118px;height:118px;display:block}
+.sl .qr b{font:600 15px/1.25 Onest,sans-serif;letter-spacing:0;color:#141414;text-align:center}
+.moz{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px;background:#fff}
+.sl .moz img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.dv{position:absolute;inset:0}
+.dv .fo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.dvk{position:relative;display:grid;gap:10px;width:100%;max-width:290px}
+.dvk .kc__l .kc__p{padding:10px 14px}
+@media(prefers-reduced-motion:reduce){.sc *,.sc *::before{transition:none!important}}
+/* mesta pribadača na mapi: na telefonu iznad telefona u sceni, na laptopu između teksta i telefona */
+.pn{top:auto;bottom:var(--d)}
+.p1{--x:15%;--d:524px}.p2{--x:85%;--d:566px}.p3{--x:97%;--d:300px}.pv{--x:50%;--d:497px}
+@media(min-width:900px){.pn{top:var(--y);bottom:auto}.p1{--x:33%;--y:52%}.p2{--x:61%;--y:84%}.p3{--x:38%;--y:80%}.pv{--x:53%;--y:62%}}
+.sl3--k{grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.sl3--k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.sl3--k{grid-template-columns:repeat(3,minmax(0,1fr))}}
