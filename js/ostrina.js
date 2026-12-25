@@ -27,15 +27,15 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   function slojevi(d, sp, so, ceo) {
     if (sp) { o.sloj('pozadina'); deo(0, 0, poz.width, poz.height, sp, px); }
     else if (pozRed.length) { const t = pozRed.shift(); o.sloj('pozadina'); deo(...t, 2, px); if (!ceo) x.drawImage(poz, ...t, ...t); }
-    if (sp || ceo) x.drawImage(poz, 0, 0); else for (const [X, Y, w, h] of d) x.drawImage(poz, X, Y, w, h, X, Y, w, h);
-    o.sloj('predmet'); /* platno taman za najveći deo: Chrome pri svakom prenosu čita celo */ if (!ceo && !sp) velicina(Math.max(...d.map(r => r[2] * so * (r[4] || 1))), Math.max(...d.map(r => r[3] * so * (r[4] || 1))), true); for (const [X, Y, w, h, m = 1] of d) deo(X, Y, w, h, ceo || sp ? so : so * m);
+    if (sp || ceo) x.drawImage(poz, 0, 0); else for (const r of d) x.drawImage(poz, ...r, ...r);
+    o.sloj('predmet'); /* platno taman za najveći deo: Chrome pri svakom prenosu čita celo */ if (!ceo && !sp) velicina(Math.max(...d.map(r => r[2] * so)), Math.max(...d.map(r => r[3] * so)), true); for (const r of d) deo(...r, so);
   }
   /* okviri u tačkama platna; bliski se spajaju, a daleki ostaju odvojeni, da se prazan prostor između ne crta */
   function delovi(l) {
-    let r = l.map(([X, Y, w, h, m = 1]) => [Math.max(0, Math.floor(X * K)), Math.max(0, Math.floor(Y * K)), Math.min(platno.width, Math.ceil((X + w) * K)), Math.min(platno.height, Math.ceil((Y + h) * K)), m]).filter(a => a[2] > a[0] && a[3] > a[1]);
-    const P = a => (a[2] - a[0]) * (a[3] - a[1]), U = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3]), Math.max(a[4], b[4])];
+    let r = l.map(([X, Y, w, h]) => [Math.max(0, Math.floor(X * K)), Math.max(0, Math.floor(Y * K)), Math.min(platno.width, Math.ceil((X + w) * K)), Math.min(platno.height, Math.ceil((Y + h) * K))]).filter(a => a[2] > a[0] && a[3] > a[1]);
+    const P = a => (a[2] - a[0]) * (a[3] - a[1]), U = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
     for (let radi = true; radi;) { radi = false; for (let i = 0; i < r.length && !radi; i++) for (let j = i + 1; j < r.length; j++) { const u = U(r[i], r[j]); if (P(u) < (P(r[i]) + P(r[j])) * 1.12) { r[i] = u; r.splice(j, 1); radi = true; break; } } }
-    return r.map(a => [a[0], a[1], a[2] - a[0], a[3] - a[1], a[4]]);
+    return r.map(a => [a[0], a[1], a[2] - a[0], a[3] - a[1]]);
   }
   function uci(v, t, a, b) { return Math.max(a, Math.min(b, v * (1 + (Math.sqrt(CILJ / Math.max(4, t)) - 1) * .35))); }
   function stani() { clearTimeout(mir); if (posao) { cancelAnimationFrame(posao); posao = 0; } }
