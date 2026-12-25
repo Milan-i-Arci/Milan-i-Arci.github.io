@@ -1,0 +1,65 @@
+@font-face{font-family:'Tenor Sans';font-display:swap;font-weight:400;src:url(fonts/tenor-sans-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Tenor Sans';font-display:swap;font-weight:400;src:url(fonts/tenor-sans-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:'Tenor Sans';font-display:swap;font-weight:400;src:url(fonts/tenor-sans-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Golos Text';font-display:swap;font-weight:400;src:url(fonts/golos-text-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-display:swap;font-weight:400;src:url(fonts/golos-text-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:'Golos Text';font-display:swap;font-weight:400;src:url(fonts/golos-text-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Golos Text';font-display:swap;font-weight:600;src:url(fonts/golos-text-cyrillic-600.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-display:swap;font-weight:600;src:url(fonts/golos-text-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:'Golos Text';font-display:swap;font-weight:600;src:url(fonts/golos-text-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+ul,ol,dl{list-style:none;padding:0}dd{margin:0}address{font-style:normal}
+button{font:inherit;color:inherit;cursor:pointer}
+.preskoci{position:absolute;left:12px;top:-90px;z-index:40;background:#fff;color:#111;padding:10px 16px}.preskoci:focus{top:12px}
+.napomena{text-align:center;font-size:15px;line-height:1.35;padding:7px 16px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center;cursor:pointer;border:0}
+.dugme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dugmad{display:flex;flex-wrap:wrap;gap:12px}
+.traka{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* Božičković: gips i kosine. Hladna bela, tamna zelenosiva, narandžasta drška gletera */
+:root{--t:#1d3336;--b:#f1f4f4;--s:#d9e1e1;--n:#e2541b;--rub:clamp(20px,5vw,88px)}
+body{background:var(--b);color:#16282a;font:400 18px/1.6 'Golos Text','Segoe UI',sans-serif}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+h1,h2,h3,.broj,.logo span{font-family:'Tenor Sans',Optima,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(36px,4.800vw,74px)}h3{font-size:clamp(23px,2vw,30px);line-height:1.15}
+.vrh{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(10px,2vw,28px);min-height:72px;padding:6px var(--rub);background:var(--b)}
+.logo{display:flex;align-items:baseline;gap:12px;padding:10px 0;margin-right:auto;text-decoration:none;white-space:nowrap}.logo span{font-size:29px}.logo small{font-size:16px;color:#466063}
+.dugme{min-height:54px;padding:0 24px;background:var(--t);color:#fff;font:600 17.500px/1.15 'Golos Text',sans-serif;transition:background .2s}.dugme:hover{background:#31545a}
+.dugme.nar{background:#c94410}.dugme.nar:hover{background:#a93708}.vrh .cta{min-height:46px;padding:0 18px}
+.uvod{position:relative;height:min(calc(100svh - 72px),880px);min-height:600px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 9vw))}
+.uvod>img{height:100%;object-fit:cover}
+.uvod>div{position:absolute;left:var(--rub);top:clamp(30px,6vw,96px);width:min(620px,48vw);background:var(--t);color:#fff;padding:clamp(28px,3.600vw,56px)}
+.uvod h1{font-size:clamp(48px,6.200vw,98px);line-height:.98}.uvod p{margin:20px 0 26px;font-size:20px;color:#d2dfdf;max-width:24em}
+.uvod .dugme:not(.nar){background:#35575c}
+.usluge{padding:clamp(48px,6vw,96px) var(--rub) clamp(64px,8vw,130px)}
+.usluge ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4vw,62px) clamp(24px,5vw,84px);margin-top:clamp(30px,4vw,64px)}
+.usluge li{border-top:7px double #8fa6a7;padding-top:18px}.usluge li p{margin-top:8px;max-width:24em;color:#3b5356}
+.potk{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);align-items:end;background:var(--t);color:#fff}
+.kos{clip-path:polygon(0 0,100% 22%,100% 100%,0 100%);margin-top:-1px}.kos img{height:min(84vh,780px);object-fit:cover}
+.potk>div:last-child{padding:clamp(28px,5vw,88px) var(--rub) clamp(36px,5vw,88px) clamp(22px,4vw,64px)}.potk p{margin-top:18px;color:#cddbdb;max-width:28em}
+.ruke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ruke img{height:clamp(280px,40vw,620px);object-fit:cover}
+.kako{padding:clamp(64px,8vw,130px) var(--rub)}.kako h2{max-width:11em}
+.kako ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(30px,4vw,60px);counter-reset:k}
+.kako li{counter-increment:k;background:var(--s);padding:28px clamp(20px,2.400vw,38px) 40px}.kako li:nth-child(2){background:#c6d2d2;margin-top:clamp(0px,2.600vw,40px)}.kako li:nth-child(3){background:#aec0c0;margin-top:clamp(0px,5.200vw,80px)}
+.kako li::before{content:counter(k);font:400 64px/1 'Tenor Sans',serif;display:block;margin-bottom:30px}.kako li p{margin-top:8px}
+.gde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff}.gde img{height:100%;min-height:480px;object-fit:cover}
+.gde>div{padding:clamp(40px,6vw,110px) var(--rub) clamp(40px,6vw,110px) clamp(22px,5vw,84px);align-self:center}.gde h2{font-size:clamp(28px,2.800vw,44px)}
+.broj{display:inline-block;font-size:clamp(42px,5.400vw,84px);white-space:nowrap;text-decoration:none;color:#b53c0c;margin:12px 0 16px;font-variant-numeric:lining-nums}.broj:hover{text-decoration:underline}
+.gde p{margin-bottom:24px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding:26px var(--rub);font-size:16px;background:var(--t);color:#cddbdb}footer>span:first-child{max-width:44em}
+@media(max-width:820px){
+ .vrh .cta{display:none}.vrh{min-height:62px}.logo{flex-direction:column;gap:2px;padding:6px 0}.logo span{font-size:25px}.logo small{font-size:14px;line-height:1.1}
+ .uvod{height:auto;min-height:0;clip-path:none}.uvod>img{height:48svh;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 15vw))}.uvod>div{position:static;width:auto;background:none;color:inherit;padding:8px var(--rub) 10px}.uvod p{color:inherit;margin:14px 0 18px}.uvod .dugmad .nar{display:none}.uvod .dugme:not(.nar){background:var(--t)}
+ .usluge ul,.potk,.kako ol,.gde{grid-template-columns:minmax(0,1fr)}.usluge ul{gap:26px}
+ .kos img{height:auto;aspect-ratio:1/1}.ruke img{height:62vw}.gde img{min-height:0;aspect-ratio:3/2;height:auto}
+ .kako li,.kako li:nth-child(n){margin-top:0}.kako li::before{margin-bottom:10px;font-size:48px}
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .traka{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1.300fr 1fr 1fr;background:var(--t);padding-bottom:env(safe-area-inset-bottom)}
+ .traka .dugme{min-height:62px;padding:0 6px;gap:8px}.traka .prvo{background:#c94410}
+}

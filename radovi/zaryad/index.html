@@ -2,117 +2,47 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
-<title>LEGACY — teretana i grupni treninzi</title>
-<meta name="description" content="Demo sajt teretane: članarine, raspored grupnih treninga, treneri, radno vreme i upit za probni trening.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>LEGACY, teretana u Somboru</title>
+<meta name="description" content="Demo sajt teretane: sala i oprema, članarine, dnevna karta, grupni treninzi i radno vreme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&display=swap">
 <script>if(self!==top)document.documentElement.classList.add("embed")</script>
-<style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <link rel="stylesheet" href="../../js/meni.css">
 <link rel="stylesheet" href="legacy.css">
 <script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
-<header class="hdr">
-  <div class="wrap hdr__bar">
-    <a class="logo" href="index.html"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M11 0 0 13h7l-2 9L18 8h-7l0-8z" fill="#d4ff3a"/></svg>LEGACY</a>
-    <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html" aria-current="page">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a></nav>
-    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="kontakt.html#join">Probni trening</a><button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-  </div>
-</header>
-<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
-
-<main id="top">
-  <section class="hero">
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="cd-red"><span class="st" data-radi></span><div class="cd"><span class="label" id="sled">Funkcionalni · počinje za</span>
-        <div class="cd__t" aria-live="off"><span><b id="cd">0</b><small>d</small></span><span><b id="ch">00</b><small>h</small></span><span><b id="cm">00</b><small>m</small></span><span><b id="cs">00</b><small>s</small></span></div>
-      </div></div>
-      <p class="mega" aria-hidden="true"><span>L</span><span>E</span><span>G</span><span>A</span><span>C</span><span>Y</span></p>
-      <div class="hero__row">
-        <h1>Teretana u koju se rado&nbsp;vraćaš</h1>
-        <p class="lead">Slobodni tegovi, sprave, grupni treninzi do 12 ljudi i treneri koji ti pokažu kako se vežba radi. Prvi trening je besplatan.</p>
-        <div class="act"><a class="btn btn-v" href="kontakt.html#join">Dođi na probni trening <span class="arrow">→</span></a><a class="btn btn-o" href="treninzi.html">Pogledaj raspored</a></div>
-      </div>
-      <div class="facts">
-        <div><b>06–23</b><span>radnim danom</span></div>
-        <div><b id="brTr">17</b><span>grupnih treninga nedeljno</span></div>
-        <div><b>0 din</b><span>prvi trening</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="tape" aria-hidden="true"><div class="tape__in">
-    <span>Snaga</span><span>Kardio</span><span>Funkcionalni</span><span>Boks</span><span>Mobilnost</span><span>Slobodni tegovi</span><span>Kondicija</span><span>Istezanje</span>
-    <span>Snaga</span><span>Kardio</span><span>Funkcionalni</span><span>Boks</span><span>Mobilnost</span><span>Slobodni tegovi</span><span>Kondicija</span><span>Istezanje</span>
-  </div></div>
-
-  <section class="sec" aria-label="Zašto ovde">
-    <div class="wrap">
-      <p class="label" style="margin-bottom:32px">Zašto ovde</p>
-      <p class="mani" id="mani" data-ne-prevodi>Najteži deo treninga je da dođeš. Zato ti pokažemo prve vežbe, napišemo plan i <em class="v" style="font-style:normal">primetimo kad te nema</em>.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="inside" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head"><h2>Sve za <span class="v">dobar trening</span> na&nbsp;jednom mestu</h2></div>
-      <div class="sl-red"><div class="rows">
-        <div class="row rv"><h3>Slobodni tegovi</h3><p>Stalci za čučanj, klupe, šipke i bučice do 50 kg.</p></div>
-        <div class="row rv"><h3>Sprave i kardio zona</h3><p>Sprave za celo telo, trake, bicikli i veslački ergometri.</p></div>
-        <div class="row rv"><h3>Grupni treninzi</h3><p>Snaga, funkcionalni, boks, kondicija i mobilnost, najviše 12 ljudi u grupi.</p></div>
-        <div class="row rv"><h3>Rad sa trenerom</h3><p>Plan po tvom cilju i neko ko gleda kako radiš svaku vežbu.</p></div>
-        <div class="row rv"><h3>Svlačionice i tuševi</h3><p>Ormarići sa ključem, topla voda i mesto da ostaviš stvari.</p></div>
-      </div><img class="ft" src="img/kondicija.webp" width="960" height="1200" alt="Veslanje na ergometru" loading="lazy" decoding="async"></div>
-      <div class="free rv">
-        <div><h3>Prvi trening besplatno</h3><p>Dođi, probaj sprave i popričaj sa trenerom, pa odluči.</p></div>
-        <a class="btn" href="kontakt.html#join">Javi se <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2>Šta je <span class="v">na redu</span></h2></div>
-    <div class="nar" id="nar"><article><time>Ponedeljak · 07:00</time><h3>Funkcionalni</h3><p data-ne-prevodi>Mina</p></article><article><time>Ponedeljak · 18:00</time><h3>Snaga</h3><p data-ne-prevodi>Vuk</p></article><article><time>Ponedeljak · 19:30</time><h3>Boks</h3><p data-ne-prevodi>Relja</p></article></div>
-    <a class="btn btn-o" href="treninzi.html">Ceo raspored <span class="arrow">→</span></a>
-  </div></section>
-  <section class="sec" id="charge" style="padding-top:0">
-    <div class="wrap charge">
-      <div class="charge__orb">
-        <canvas id="orb" aria-hidden="true"></canvas>
-        <div class="pct"><div><b id="pct">0%</b><span>tvoja energija danas</span></div></div>
-      </div>
-      <div class="charge__ui">
-        <div class="sec-head" style="margin-bottom:28px"><h2>Koliko <span class="v">energije</span> imaš?</h2><p class="muted">Označi šta je danas odrađeno. Dobar trening počinje i pre ulaska u teretanu.</p></div>
-        <div class="habits" id="habits"></div>
-        <p class="msg" id="msg" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2>Članarine od <span class="v">2.900 din</span></h2></div>
-    <div class="rows cen"><a class="row" href="clanarine.html"><h3>Start</h3><p>Da kreneš</p><b>2.900 din</b></a><a class="row" href="clanarine.html"><h3>Pun pristup</h3><p>Teretana i grupni treninzi</p><b>3.900 din</b></a><a class="row" href="clanarine.html"><h3>Uz trenera</h3><p>Kad želiš nekog pored sebe</p><b>14.900 din</b></a></div>
-    <a class="btn btn-o" href="clanarine.html">Uporedi članarine <span class="arrow">→</span></a>
-  </div></section>
-  <div class="wrap traka-sl"><img class="ft" src="img/sala.webp" width="2000" height="1100" alt="Tamna sala teretane sa spravama" loading="lazy" decoding="async"></div>
-  <section class="sec" id="kontakt" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head"><h2>Svrati ili <span class="v">pozovi</span></h2></div>
-      <div class="kon">
-        <div class="kon__k"><p><span class="st" data-radi></span></p>
-          <dl><div data-r="1"><dt>Ponedeljak – petak</dt><dd>06:00–23:00</dd></div><div data-r="6"><dt>Subota</dt><dd>08:00–20:00</dd></div><div data-r="0"><dt>Nedelja</dt><dd>09:00–14:00</dd></div></dl></div>
-        <div class="kon__k"><dl><div><dt>Adresa</dt><dd>Centar Sombora</dd></div><div><dt>Telefon</dt><dd><a href="tel:+381600000220">+381 60 000 0220</a></dd></div></dl>
-          <div class="kon__b"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Piši na Viber</a></div></div>
-      </div>
-    </div>
-  </section>
+<header class="hdr"><div class="w hdr__in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 24" aria-hidden="true"><path fill="#c8202b" d="M7 0h5v24H7zM28 0h5v24h-5z"/><path fill="currentColor" d="M3 5h3v14H3zM34 5h3v14h-3zM0 10.5h2v3H0zM13 10.5h14v3H13zM38 10.5h2v3h-2z"/></svg><b data-ne-prevodi>LEGACY</b><span>teretana</span></a>
+  <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html" aria-current="page">Početna</a><a href="sala.html">Sala</a><a href="treninzi.html">Treninzi</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a></nav>
+  <div data-jezik class="kratko"></div>
+  <a class="b b-c hdr__b" href="kontakt.html#upit">Probni trening</a>
+  <button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="uv"><img src="img/uvod.webp" width="2200" height="1320" alt="Teretana sa stalcima, šipkama i spravama" class="uv__s" fetchpriority="high">
+<div class="w uv__in"><h1>Teretana u centru Sombora</h1><p>Slobodni tegovi, sprave, kardio i grupni treninzi. Radnim danom od 6 do 23 h.</p>
+<div class="dug"><a class="b b-c" href="kontakt.html#upit">Dođi na probni trening</a><a class="b b-b" href="clanarine.html">Vidi članarine</a></div></div></section>
+<section class="tabla"><div class="w tabla__in"><div><span>Radno vreme</span><b data-radi>06:00–23:00</b></div><div><span>Dnevna karta</span><b>500 din</b></div><div><span>Mesečna od</span><b>2.900 din</b></div><div><span>Telefon</span><b data-ne-prevodi><a href="tel:+381600000220">060 000 0220</a></b></div></div></section>
+<section class="s"><div class="w"><div class="gl"><h2>Šta imamo u sali</h2><p>Pet delova sale, od stalaka za čučanj do svlačionica.</p></div>
+<div class="zone"><a class="zn" href="sala.html#tegovi"><img src="img/bucice.webp" width="1200" height="900" alt="Red bučica na stalku" loading="lazy" decoding="async"><span><h3>Slobodni tegovi</h3><p>4 stalka za čučanj, 6 klupa i bučice od 2 do 50 kg</p></span></a><a class="zn" href="sala.html#sprave"><img src="img/sprave.webp" width="1200" height="900" alt="Sprave za vežbanje" loading="lazy" decoding="async"><span><h3>Sprave</h3><p>14 sprava za noge, leđa, grudi i ramena</p></span></a><a class="zn" href="sala.html#kardio"><img src="img/kardio.webp" width="1200" height="900" alt="Trake za trčanje u sali" loading="lazy" decoding="async"><span><h3>Kardio zona</h3><p>8 traka, 6 bicikala i 3 veslačka ergometra</p></span></a><a class="zn" href="sala.html#boks"><img src="img/funkcionalni.webp" width="1200" height="900" alt="Vežba sa girjom" loading="lazy" decoding="async"><span><h3>Boks i funkcionalni deo</h3><p>3 džaka, girje, trake i prostirke</p></span></a><a class="zn" href="sala.html#svlacionice"><img src="img/svlacionica.webp" width="1200" height="900" alt="Svlačionica sa ormarićima" loading="lazy" decoding="async"><span><h3>Svlačionice i tuševi</h3><p>Ormarići sa ključem, tuševi i fenovi</p></span></a></div>
+<a class="b b-o" href="sala.html">Pogledaj svu opremu</a></div></section>
+<section class="s s-b"><div class="w"><div class="gl"><h2>Članarine</h2><p>Bez upisnine i bez ugovora na godinu dana.</p></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div><div class="plan"><article class="pk"><svg class="pl " viewBox="0 0 200 200" aria-hidden="true" data-ne-prevodi><circle cx="100" cy="100" r="99" fill="#f0b400"/><circle cx="100" cy="100" r="88" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="33" fill="#c9ccd1"/><circle cx="100" cy="100" r="33" fill="none" stroke="#8d9299" stroke-width="2"/><circle cx="100" cy="100" r="15" fill="#2a2c30"/><g fill="#17181b" font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" text-anchor="middle"><text x="100" y="47" font-size="38">15</text><text x="100" y="180" font-size="30">KG</text></g></svg><h3>Prepodne</h3><p>Teretana do 16 h</p><div class="cena" data-m="2900">2.900 din<small> / mes.</small></div><ul><li>Dolazak radnim danom od 6 do 16 h</li><li>Slobodni tegovi, sprave i kardio zona</li><li>Uvodni trening sa trenerom</li></ul><a class="b b-o" href="kontakt.html?plan=pre#upit">Izaberi</a></article><article class="pk pk--n"><svg class="pl " viewBox="0 0 200 200" aria-hidden="true" data-ne-prevodi><circle cx="100" cy="100" r="99" fill="#1d4e9e"/><circle cx="100" cy="100" r="88" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="33" fill="#c9ccd1"/><circle cx="100" cy="100" r="33" fill="none" stroke="#8d9299" stroke-width="2"/><circle cx="100" cy="100" r="15" fill="#2a2c30"/><g fill="#fff" font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" text-anchor="middle"><text x="100" y="47" font-size="38">20</text><text x="100" y="180" font-size="30">KG</text></g></svg><h3>Ceo dan</h3><p>Teretana i svi grupni treninzi</p><div class="cena" data-m="3900">3.900 din<small> / mes.</small></div><ul><li>Dolazak kad god je teretana otvorena</li><li>Slobodni tegovi, sprave i kardio zona</li><li>Svih 17 grupnih treninga nedeljno</li></ul><a class="b b-c" href="kontakt.html?plan=dan#upit">Izaberi</a><span class="oz">Najčešći izbor</span></article><article class="pk"><svg class="pl " viewBox="0 0 200 200" aria-hidden="true" data-ne-prevodi><circle cx="100" cy="100" r="99" fill="#c8202b"/><circle cx="100" cy="100" r="88" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="33" fill="#c9ccd1"/><circle cx="100" cy="100" r="33" fill="none" stroke="#8d9299" stroke-width="2"/><circle cx="100" cy="100" r="15" fill="#2a2c30"/><g fill="#fff" font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" text-anchor="middle"><text x="100" y="47" font-size="38">25</text><text x="100" y="180" font-size="30">KG</text></g></svg><h3>Sa trenerom</h3><p>Osam treninga mesečno 1 na 1</p><div class="cena" data-m="14900">14.900 din<small> / mes.</small></div><ul><li>Sve iz članarine „Ceo dan“</li><li>Plan treninga i merenje jednom mesečno</li><li>Dogovor o terminima porukom</li></ul><a class="b b-o" href="kontakt.html?plan=trener#upit">Izaberi</a></article></div></div></section>
+<section class="s s-g"><div class="w dva"><div><div class="gl"><h2>Sledeći grupni treninzi</h2><p>Najviše 12 ljudi u grupi, sa trenerom.</p></div><div class="red" id="red"></div><a class="b b-b" href="treninzi.html">Ceo raspored</a></div><img src="img/grupa.webp" width="1200" height="1000" alt="Grupni trening u sali" loading="lazy" decoding="async"></div></section>
+<section class="crv"><div class="w crv__in"><svg class="pl crv__pl" viewBox="0 0 200 200" aria-hidden="true" data-ne-prevodi><circle cx="100" cy="100" r="99" fill="#c8202b"/><circle cx="100" cy="100" r="88" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/><circle cx="100" cy="100" r="33" fill="#c9ccd1"/><circle cx="100" cy="100" r="33" fill="none" stroke="#8d9299" stroke-width="2"/><circle cx="100" cy="100" r="15" fill="#2a2c30"/><g fill="#fff" font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" text-anchor="middle"><text x="100" y="47" font-size="38">25</text><text x="100" y="180" font-size="30">KG</text></g></svg><div><h2>Prvi put kod nas?</h2><p class="vel">Prvi trening je besplatan.</p>
+<ol><li>Ponesi čistu obuću za salu, peškir i vodu.</li><li>Trener te provede kroz salu i pokaže osnovne vežbe.</li><li>Odradiš lagan trening, pa odlučiš da li ti odgovara.</li></ol>
+<a class="b b-g" href="kontakt.html#upit">Dođi na probni trening</a></div></div></section>
+<section class="s"><div class="w dva dva--i"><div><h2>Gde smo i kad radimo</h2><table class="sat"><tbody><tr data-r="1"><th scope="row">Ponedeljak – petak</th><td>06:00–23:00</td></tr><tr data-r="6"><th scope="row">Subota</th><td>08:00–20:00</td></tr><tr data-r="0"><th scope="row">Nedelja</th><td>09:00–14:00</td></tr></tbody></table><p class="adr"><b>Centar Sombora</b><br><a href="tel:+381600000220" data-ne-prevodi>+381 60 000 0220</a></p><div class="dug"><a class="b b-c" href="tel:+381600000220">Pozovi</a><a class="b b-o" href="viber://chat?number=%2B381600000220">Piši na Viber</a><a class="b b-o" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor%2C%20centar" target="_blank" rel="noopener">Prikaži na mapi</a></div></div><img src="img/stalci.webp" width="1200" height="900" alt="Teretana sa stalcima, šipkama i spravama" loading="lazy" decoding="async"></div></section>
 </main>
-<footer><div class="wrap"><nav class="fut" aria-label="Sekcije"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav></div><div class="wrap"><span>Demo projekat, teretana je izmišljena.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči</a></span></div></footer>
-<div class="traka"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="btn btn-o" href="kontakt.html#join">Upit</a></div>
-<script src="charge.js?v=13"></script>
+<footer class="fut"><div class="w fut__in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 24" aria-hidden="true"><path fill="#c8202b" d="M7 0h5v24H7zM28 0h5v24h-5z"/><path fill="currentColor" d="M3 5h3v14H3zM34 5h3v14h-3zM0 10.5h2v3H0zM13 10.5h14v3H13zM38 10.5h2v3h-2z"/></svg><b data-ne-prevodi>LEGACY</b><span>teretana</span></a>
+  <nav aria-label="Sekcije"><a href="index.html">Početna</a><a href="sala.html">Sala</a><a href="treninzi.html">Treninzi</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav>
+  <p>Demo projekat, teretana je izmišljena.</p><p><span>Dizajn i izrada:</span> <a href="../../index.html#radovi">Milan i Arči</a></p>
+</div></footer>
+<div class="dno"><a class="b b-c" href="tel:+381600000220">Pozovi</a><a class="b b-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="b b-o" href="kontakt.html#upit">Upit</a></div>
 <script src="legacy.js"></script>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
