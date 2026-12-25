@@ -29,7 +29,7 @@ window.PREVODI={
 "Jezero Perućac, kanjon Drine i noćenja na obali.":["Lake Perućac, the Drina canyon and nights on the shore.","A Perućac-tó, a Drina-kanyon és éjszakák a parton.","Der Perućac-See, die Drina-Schlucht und Nächte am Ufer.","Озеро Перучац, каньон Дрины и ночёвки на берегу.","Jazero Perućac, kaňon Driny a noci na brehu.","Lacul Perućac, canionul Drinei și nopți pe mal."],
 "Težina":["Difficulty","Nehézség","Schwierigkeit","Сложность","Náročnosť","Dificultate"],
 "/ os.":["/ person","/ fő","/ Pers.","/ чел.","/ os.","/ pers."],
-"Izaberi":["Choose","Válassz","Wählen","Выбери","Vyber si","Alege"],
+"Izaberi":["Choose","Válasszon","Wählen","Выбери","Vyber si","Alege"],
 "6 dana":["6 days","6 nap","6 Tage","6 дней","6 dní","6 zile"],
 "Kanjon Uvca":["Uvac Canyon","Uvac-kanyon","Uvac-Schlucht","Каньон Уваца","Kaňon Uvac","Canionul Uvac"],
 "Meandri Uvca, Ledena pećina i beloglavi supovi.":["The meanders of the Uvac, the Ice Cave and griffon vultures.","Az Uvac kanyarulatai, a Jég-barlang és a fakó keselyűk.","Die Mäander des Uvac, die Eishöhle und Gänsegeier.","Меандры Уваца, Ледяная пещера и белоголовые сипы.","Meandre Uvacu, Ľadová jaskyňa a supy bielohlavé.","Meandrele Uvacului, Peștera de Gheață și vulturii suri."],
@@ -205,5 +205,7 @@ window.PREVODI={
 "Rezerviši *":["Reserve *","Foglalás: *","* reservieren","Забронировать *","Rezervovať *","Rezervă *"],
 "Izaberi *":["Choose *","Ezt választom: *","* wählen","Выбрать *","Vybrať *","Alege *"],
 "dizajn: *":["design: *","dizájn: *","Design: *","дизайн: *","dizajn: *","design: *"],
-"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"]
+"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"],
+"Vidikovac Molitva":["Molitva viewpoint","Molitva kilátó","Aussichtspunkt Molitva","Смотровая площадка Молитва","Vyhliadka Molitva","Belvederea Molitva"],
+"Zlatibor i Gostilje":["Zlatibor and Gostilje","Zlatibor és Gostilje","Zlatibor und Gostilje","Златибор и Гостилье","Zlatibor a Gostilje","Zlatibor și Gostilje"]
 };
