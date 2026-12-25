@@ -2,50 +2,48 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
-<title>LEGACY — kontakt i upit za probni trening</title>
-<meta name="description" content="Ostavi ime i broj, pa ti se trener javi da dogovorite dan i vreme.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>LEGACY, kontakt i probni trening</title>
+<meta name="description" content="Ostavi ime i broj. Trener ti se javi da dogovorite dan i vreme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&display=swap">
 <script>if(self!==top)document.documentElement.classList.add("embed")</script>
-<style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <link rel="stylesheet" href="../../js/meni.css">
 <link rel="stylesheet" href="legacy.css">
 <script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna. <a class="pp-link pp-top" href="privatnost.html">Politika privatnosti</a></div>
-<header class="hdr">
-  <div class="wrap hdr__bar">
-    <a class="logo" href="index.html"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M11 0 0 13h7l-2 9L18 8h-7l0-8z" fill="#d4ff3a"/></svg>LEGACY</a>
-    <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html" aria-current="page">Kontakt</a></nav>
-    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="#join">Probni trening</a><button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-  </div>
-</header>
-<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
-
-<main id="top">
-  <section class="vrh" style="--sl:url(img/v-kontakt.webp)"><div class="wrap"><h1>Prvi trening u <span class="v">LEGACY</span></h1><p class="muted">Ostavi ime i broj, pa ti se trener javi da dogovorite dan i vreme. Termin važi tek kad ga potvrdimo.</p></div></section>
-  <h2 class="skr">Kontakt</h2>
-  <section class="sec" id="join"><div class="wrap upit-s">
-    <div class="brzo"><span class="st" data-radi></span><a class="broj" href="tel:+381600000220">+381 60 000 0220</a><div class="kon__b"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Piši na Viber</a><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor%2C%20centar" target="_blank" rel="noopener">Mapa</a></div>
-      <dl><div data-r="1"><dt>Ponedeljak – petak</dt><dd>06:00–23:00</dd></div><div data-r="6"><dt>Subota</dt><dd>08:00–20:00</dd></div><div data-r="0"><dt>Nedelja</dt><dd>09:00–14:00</dd></div><div><dt>Adresa</dt><dd>Centar Sombora</dd></div></dl></div>
-    <form id="form" novalidate>
-      <div class="fld"><label for="fName">Ime</label><input id="fName" autocomplete="given-name"></div>
-      <div class="fld"><label for="fTg">Telefon ili Viber</label><input id="fTg" type="tel" inputmode="tel" autocomplete="tel" placeholder="+381 6x xxx xxxx"></div>
-      <div class="fld full"><label for="fGoal">Šta ti je cilj?</label><select id="fGoal"><option>Prvi koraci u teretani</option><option>Snaga i mišići</option><option>Bolja kondicija</option><option>Manje kilograma</option><option>Povratak posle pauze</option></select></div>
-      <div class="fld full"><label for="fPlan">Članarina koja te zanima</label><select id="fPlan"><option>Još ne znam</option><option data-k="start">Start</option><option data-k="pun">Pun pristup</option><option data-k="trener">Uz trenera</option></select></div>
-      <div class="fld full"><label for="fNote">Napomena <small>nije obavezno</small></label><textarea id="fNote" rows="3" placeholder="Povreda, vreme koje ti odgovara…"></textarea></div>
-      <p class="err" id="fErr" role="alert" hidden></p>
-      <div class="posalji"><button class="btn btn-v" type="submit" value="viber">Pošalji na Viber</button><button class="btn btn-o" type="submit" value="mejl">Pošalji mejlom</button></div>
-      <p class="pp-note" style="grid-column:1/-1;margin:0">Slanjem prihvataš <a href="privatnost.html">politiku privatnosti</a>.</p>
-      <div class="sprem" id="fOk" tabindex="-1" hidden><h3>Poruka je spremna</h3><p>Otvara se u aplikaciji koju izabereš za slanje. Ako se ništa nije otvorilo, kopiraj tekst ili pozovi.</p><pre data-ne-prevodi></pre><button type="button" class="btn btn-o btn-sm" id="fKop">Kopiraj poruku</button></div>
-    </form>
-  </div></section>
+<header class="hdr"><div class="w hdr__in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 24" aria-hidden="true"><path fill="#c8202b" d="M7 0h5v24H7zM28 0h5v24h-5z"/><path fill="currentColor" d="M3 5h3v14H3zM34 5h3v14h-3zM0 10.5h2v3H0zM13 10.5h14v3H13zM38 10.5h2v3h-2z"/></svg><b data-ne-prevodi>LEGACY</b><span>teretana</span></a>
+  <nav class="nav" id="nav" aria-label="Glavni meni"><a href="index.html">Početna</a><a href="sala.html">Sala</a><a href="treninzi.html">Treninzi</a><a href="clanarine.html">Članarine</a><a href="kontakt.html" aria-current="page">Kontakt</a></nav>
+  <div data-jezik class="kratko"></div>
+  <a class="b b-c hdr__b" href="#upit">Probni trening</a>
+  <button class="brg" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="s kon" id="upit"><div class="w dva dva--k"><div><h1>Dođi na besplatan probni trening</h1><p class="uvp">Ostavi ime i broj. Trener ti se javi da dogovorite dan i vreme.</p>
+<img src="img/trener2.webp" width="1200" height="800" alt="Trener pokazuje vežbu" fetchpriority="high"></div>
+<form id="form" novalidate aria-label="Upit za probni trening">
+<div class="po"><label for="fName">Ime</label><input id="fName" autocomplete="given-name"></div>
+<div class="po"><label for="fTg">Telefon ili Viber</label><input id="fTg" type="tel" inputmode="tel" autocomplete="tel" placeholder="+381 6x xxx xxxx"></div>
+<div class="po"><label for="fGoal">Šta ti je cilj?</label><select id="fGoal"><option>Prvi koraci u teretani</option><option>Snaga i mišići</option><option>Bolja kondicija</option><option>Manje kilograma</option><option>Povratak posle pauze</option></select></div>
+<div class="po"><label for="fPlan">Članarina koja te zanima</label><select id="fPlan"><option>Još ne znam</option><option data-k="dnevna">Dnevna karta</option><option data-k="pre">Prepodne</option><option data-k="dan">Ceo dan</option><option data-k="trener">Sa trenerom</option></select></div>
+<div class="po"><label for="fNote"><span>Napomena</span> <small>nije obavezno</small></label><textarea id="fNote" rows="3" placeholder="Povreda, vreme koje ti odgovara…"></textarea></div>
+<p class="gre" id="fErr" role="alert" hidden></p>
+<div class="dug"><button class="b b-c" type="submit" value="viber">Pošalji na Viber</button><button class="b b-o" type="submit" value="mejl">Pošalji mejlom</button></div>
+<p class="sit">Slanjem prihvataš <a href="privatnost.html">politiku privatnosti</a>.</p>
+<div class="spr" id="fOk" tabindex="-1" hidden><h2>Poruka je spremna</h2><p>Otvara se u aplikaciji koju izabereš za slanje. Ako se ništa nije otvorilo, kopiraj tekst ili pozovi.</p><pre data-ne-prevodi></pre><button type="button" class="b b-o" id="fKop">Kopiraj poruku</button></div>
+</form></div></section>
+<section class="s s-b"><div class="w dva"><div><h2>Gde smo i kad radimo</h2><p class="stt" data-radi></p><table class="sat"><tbody><tr data-r="1"><th scope="row">Ponedeljak – petak</th><td>06:00–23:00</td></tr><tr data-r="6"><th scope="row">Subota</th><td>08:00–20:00</td></tr><tr data-r="0"><th scope="row">Nedelja</th><td>09:00–14:00</td></tr></tbody></table><p class="adr"><b>Centar Sombora</b><br><a href="tel:+381600000220" data-ne-prevodi>+381 60 000 0220</a></p><div class="dug"><a class="b b-c" href="tel:+381600000220">Pozovi</a><a class="b b-o" href="viber://chat?number=%2B381600000220">Piši na Viber</a><a class="b b-o" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor%2C%20centar" target="_blank" rel="noopener">Prikaži na mapi</a></div></div><img src="img/stalci.webp" width="1200" height="900" alt="Teretana sa stalcima, šipkama i spravama" loading="lazy" decoding="async"></div></section>
 </main>
-<footer><div class="wrap"><nav class="fut" aria-label="Sekcije"><a href="index.html">Početna</a><a href="treninzi.html">Treninzi</a><a href="treneri.html">Treneri</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav></div><div class="wrap"><span>Demo projekat, teretana je izmišljena.</span><span>Dizajn i izrada: <a href="../../index.html#radovi">Milan i Arči</a></span></div></footer>
-<div class="traka"><a class="btn btn-v" href="tel:+381600000220">Pozovi</a><a class="btn btn-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="btn btn-o" href="#join">Upit</a></div>
+<footer class="fut"><div class="w fut__in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 24" aria-hidden="true"><path fill="#c8202b" d="M7 0h5v24H7zM28 0h5v24h-5z"/><path fill="currentColor" d="M3 5h3v14H3zM34 5h3v14h-3zM0 10.5h2v3H0zM13 10.5h14v3H13zM38 10.5h2v3h-2z"/></svg><b data-ne-prevodi>LEGACY</b><span>teretana</span></a>
+  <nav aria-label="Sekcije"><a href="index.html">Početna</a><a href="sala.html">Sala</a><a href="treninzi.html">Treninzi</a><a href="clanarine.html">Članarine</a><a href="kontakt.html">Kontakt</a><a href="privatnost.html">Privatnost</a></nav>
+  <p>Demo projekat, teretana je izmišljena.</p><p><span>Dizajn i izrada:</span> <a href="../../index.html#radovi">Milan i Arči</a></p>
+</div></footer>
+<div class="dno"><a class="b b-c" href="tel:+381600000220">Pozovi</a><a class="b b-o" href="viber://chat?number=%2B381600000220">Viber</a><a class="b b-o" href="#upit">Upit</a></div>
 <script src="legacy.js"></script>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
