@@ -19,6 +19,7 @@ var ZAJ={
 "Svi radovi":["All projects","Összes munkánk","Alle Projekte","Все работы","Všetky práce","Toate lucrările"],
 "Nazad na Milan i Arči — svi radovi":["Back to Milan and Archie — all projects","Vissza: Milán és Arcsi — összes munkánk","Zurück zu Milan und Archie — alle Projekte","Назад: Милан и Арчи — все работы","Späť na Milan a Arči — všetky práce","Înapoi la Milan și Arci — toate lucrările"],
 "Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.":["Demo website from the Milan and Archie portfolio. The business, names, addresses and phone numbers are fictional; any resemblance to real people or businesses is coincidental.","Bemutató weboldal Milán és Arcsi portfóliójából. A cég, a nevek, a címek és a telefonszámok kitaláltak; bármilyen hasonlóság valós személyekkel vagy cégekkel a véletlen műve.","Demo-Website aus dem Portfolio von Milan und Archie. Firma, Namen, Adressen und Telefonnummern sind frei erfunden; jede Ähnlichkeit mit realen Personen oder Unternehmen ist zufällig.","Демосайт из портфолио «Милан и Арчи». Компания, имена, адреса и номера вымышлены; любое сходство с реальными людьми и компаниями случайно.","Ukážkový web z portfólia Milan a Arči. Firma, mená, adresy a telefónne čísla sú vymyslené; akákoľvek podobnosť so skutočnými osobami a firmami je náhodná.","Site demonstrativ din portofoliul Milan și Arci. Firma, numele, adresele și numerele de telefon sunt fictive; orice asemănare cu persoane sau firme reale este întâmplătoare."],
+"Kopirano":["Copied","Másolva","Kopiert","Скопировано","Skopírované","Copiat"],
 "Izaberite jezik":["Choose language","Nyelv kiválasztása","Sprache wählen","Выберите язык","Vyberte jazyk","Alegeți limba"],
 "Izaberite valutu":["Choose currency","Pénznem kiválasztása","Währung wählen","Выберите валюту","Vyberte menu","Alegeți moneda"],
 "Valuta":["Currency","Pénznem","Währung","Валюта","Mena","Moneda"],
@@ -137,10 +138,12 @@ function prikaz(s,n){
 }
 
 /* ---------- ispis ---------- */
+var IZV={}; /* prevod -> srpski: kad skripta prepiše već preveden tekst na drugo mesto (npr. opis uvećane slike), pamti se srpski, pa i to prati promenu jezika */
 function put(node,name,c,set,f){
   var m=src.get(node);if(!m)src.set(node,m={});
-  var x=m[name];if(!x||x.r!==c)x=m[name]={o:c};
-  x.r=f(x.o);if(x.r!==c)set(x.r);
+  var x=m[name];if(!x||x.r!==c){var k=norm(c);x=m[name]={o:ima_(IZV,k)&&!nadji(k)?IZV[k]:c}}
+  x.r=f(x.o);if(x.r!==x.o&&/[^\s\d.,]{3}/.test(x.r))IZV[norm(x.r)]=x.o;
+  if(x.r!==c)set(x.r);
 }
 function preskoci(el){if(el.closest('script,style,.code,.jezik,[data-pocetno],[data-ne-prevodi],[data-no-tr]'))return true;var l=el.closest('[lang]');return !!l&&l!==document.documentElement&&!/^sr/.test(l.getAttribute('lang'))}
 function text(n){

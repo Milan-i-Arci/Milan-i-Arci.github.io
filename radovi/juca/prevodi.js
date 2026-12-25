@@ -403,7 +403,7 @@ window.PREVODI={
 "h":["h","ó","h","ч","h","h"],
 "m":["m","p","m","м","m","m"],
 "* — rezerviši probu":["* — book a fitting","* — próba foglalása","* — Anprobe reservieren","* — забронировать примерку","* — rezervovať skúšku","* — rezervă o probă"],
-"Odgovara ti *.":["Your size is *.","A te méreted: *.","Dir passt *.","Тебе подойдёт *.","Sedí ti *.","Ți se potrivește *."],
+"Odgovara ti *.":["Your size is *.","Az Ön mérete: *.","Dir passt *.","Тебе подойдёт *.","Sedí ti *.","Ți se potrivește *."],
 "Fotografije: *":["Photos: *1","Fotók: *1","Fotos: *1","Фотографии: *1","Fotografie: *1","Fotografii: *1"],
 "Rezerviši *":["Reserve *","Foglalás: *","* reservieren","Забронировать *","Rezervovať *","Rezervă *"],
 "Zakaži: *":["Book: *","Foglalás: *","Buchen: *","Записаться: *","Rezervovať: *","Rezervă: *"],

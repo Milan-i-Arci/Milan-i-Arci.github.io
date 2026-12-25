@@ -330,5 +330,8 @@ window.PREVODI={
 "* (danas)":["* (today)","* (ma)","* (heute)","* (сегодня)","* (dnes)","* (azi)"],
 "dizajn: *":["design: *","dizájn: *","Design: *","дизайн: *","dizajn: *","design: *"],
 "Dodaj: *":["Add: *","Hozzáadás: *","Hinzufügen: *","Добавить: *","Pridať: *","Adaugă: *"],
-"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"]
+"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"],
+"nema mesta":["fully booked","betelt","ausgebucht","мест нет","obsadené","ocupat"],
+"porcija":["portion","adag","Portion","порция","porcia","porție"],
+"Sok od brusnice":["Cranberry juice","Áfonyalé","Preiselbeersaft","Брусничный морс","Brusnicová šťava","Suc de merișoare"]
 };
