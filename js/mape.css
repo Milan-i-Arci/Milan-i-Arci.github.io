@@ -59,8 +59,7 @@
  .sc__t{padding-bottom:44px;grid-template-rows:auto auto auto 1fr}
  .sc__t h2{font-size:clamp(38px,4.3vw,54px);max-width:11em}
  .sc__t p{font-size:19px}
- .sc__t .btn{margin-top:6px}
- .sw{align-self:end}
+ .sc .btn{align-self:end}
  .tl{align-self:end;width:324px;margin-top:20px}
  .sc__m::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(26,33,36,.94) 0,rgba(26,33,36,.8) 28%,rgba(26,33,36,0) 58%)}
  .pn{transform:scale(1.15)}
@@ -128,7 +127,7 @@
 /* mesta pribadača na mapi: na telefonu iznad telefona u sceni, na laptopu između teksta i telefona */
 .pn{top:auto;bottom:var(--d)}
 .p1{--x:15%;--d:524px}.p2{--x:85%;--d:566px}.p3{--x:97%;--d:300px}.pv{--x:50%;--d:497px}
-@media(min-width:900px){.pn{top:var(--y);bottom:auto}.p1{--x:27%;--y:71%}.p2{--x:61%;--y:84%}.p3{--x:38%;--y:80%}.pv{--x:53%;--y:62%}}
+@media(min-width:900px){.pn{top:var(--y);bottom:auto}.p1{--x:34%;--y:58%}.p2{--x:61%;--y:84%}.p3{--x:38%;--y:80%}.pv{--x:53%;--y:62%}}
 .sl3--k{grid-template-columns:minmax(0,1fr)}
 @media(min-width:600px){.sl3--k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.sl3--k{grid-template-columns:repeat(3,minmax(0,1fr))}}
