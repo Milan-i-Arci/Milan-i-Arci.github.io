@@ -36,7 +36,7 @@
   /* --- Slike se otkriju kad uđu u ekran; prelaz uvek ide do kraja */
   function otkrivanje() {
     if (mirno || !window.IntersectionObserver) return;
-    var o = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('ceka-pogled'); o.unobserve(x.target); } }); }, { threshold: .2 });
+    var o = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('ceka-pogled'); o.unobserve(x.target); } }); }, { threshold: .06 });
     $$('[data-otkrij]').forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight * .9) { e.classList.add('ceka-pogled'); o.observe(e); } });
   }
 
@@ -150,14 +150,58 @@
     });
   })();
 
-  /* --- Izbor frizure: slika i upit prate izabrano ime */
+  /* --- Izbor frizure: oštrica skine staru sliku, nova ostane; upit prati izabrano ime */
   (function () {
     var b = $$('[data-friz]'), a = $('[data-friz-link]'); if (!a) return;
+    var o = $('.izbor .sl'), sat = 0;
     b.forEach(function (x) { x.addEventListener('click', function () {
+      if (x.getAttribute('aria-pressed') === 'true') return;
       b.forEach(function (y) { y.setAttribute('aria-pressed', y === x); });
-      $$('[data-slika]').forEach(function (s) { s.classList.toggle('on', s.dataset.slika === x.dataset.friz); });
+      var sl = $$('[data-slika]'), n = sl.filter(function (s) { return s.dataset.slika === x.dataset.friz; })[0], im = $('img', n);
+      function pokazi() {
+        if (x.getAttribute('aria-pressed') !== 'true') return;
+        sl.forEach(function (s) { s.classList.toggle('pre', !mirno && s.classList.contains('on') && s !== n); s.classList.toggle('on', s === n); });
+        if (mirno) return;
+        o.style.setProperty('--sir', o.offsetWidth + 'px'); o.classList.remove('radi'); void o.offsetWidth; o.classList.add('radi');
+        clearTimeout(sat); sat = setTimeout(function () { o.classList.remove('radi'); sl.forEach(function (s) { s.classList.remove('pre'); }); }, 800);
+      }
+      im.loading = 'eager'; if (im.decode) im.decode().then(pokazi, pokazi); else pokazi();
       a.href = 'kontakt.html?usluga=' + x.dataset.friz;
     }); });
+  })();
+
+  /* --- Brijanje: skrol bira korak, a prelaz se uvek odigra do kraja */
+  (function () {
+    var s = $('[data-brijanje]'); if (!s) return;
+    if (mirno) { s.classList.add('mirno'); return; }
+    var kd = $$('.kd', s), li = $$('li', s), o = $('.ostrica', s), bio = 0, zauzet = false;
+    function korak() {
+      var r = s.getBoundingClientRect(), put = r.height - innerHeight, q = Math.max(0, Math.min(1, -r.top / put)), n = q < .34 ? 0 : q < .67 ? 1 : 2;
+      if (r.top < innerHeight * 1.5) $$('img', s).forEach(function (i) { i.loading = 'eager'; });
+      if (n === bio || zauzet) return;
+      var sl = bio + (n > bio ? 1 : -1), nap = sl > bio; bio = sl; zauzet = true;
+      kd.forEach(function (k, i) { k.classList.toggle('on', i <= sl); });
+      li.forEach(function (k, i) { k.classList.toggle('on', i === sl); });
+      if (o.animate) { var w = o.parentNode.offsetWidth; o.animate([{ opacity: 1, transform: 'translate3d(' + (nap ? 0 : w) + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(' + (nap ? w : 0) + 'px,0,0)' }], { duration: 950, easing: 'cubic-bezier(.65,0,.2,1)' }); }
+      setTimeout(function () { zauzet = false; korak(); }, 980);
+    }
+    addEventListener('scroll', korak, { passive: true }); addEventListener('resize', korak); korak();
+  })();
+
+  /* --- Naslovi, redovi cena i traka stuba kad uđu u ekran */
+  (function () {
+    if (mirno || !window.IntersectionObserver) return;
+    var o = new IntersectionObserver(function (z) { z.forEach(function (x) { if (!x.isIntersecting) return; var e = x.target; e.classList.remove('ceka'); if (e.hasAttribute('data-brij')) { e.classList.add('ide'); setTimeout(function () { e.classList.remove('ide'); }, 1000); } o.unobserve(e); }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('[data-brij],.cen li,.majst li').forEach(function (e) {
+      if (e.getBoundingClientRect().top < innerHeight * .92) return;
+      if (e.tagName === 'LI') e.style.setProperty('--k', [].indexOf.call(e.parentNode.children, e) % 3 * .08 + 's');
+      e.classList.add('ceka'); o.observe(e);
+    });
+    var t = new IntersectionObserver(function (z) { z.forEach(function (x) { x.target.classList.toggle('vidi', x.isIntersecting); }); });
+    $$('.stub').forEach(function (e) { t.observe(e); });
+    /* portret u uvodu ostaje malo iza stranice */
+    var k = $('[data-klizi]'), c = 0; if (!k) return;
+    addEventListener('scroll', function () { if (c) return; c = requestAnimationFrame(function () { c = 0; if (scrollY < innerHeight * 1.2) k.style.transform = 'translate3d(0,' + Math.round(scrollY * .1) + 'px,0)'; }); }, { passive: true });
   })();
 })();
 
