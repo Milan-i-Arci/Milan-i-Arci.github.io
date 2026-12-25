@@ -14,3 +14,5 @@ Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene
 | ordinacija | https://www.pexels.com/video/dentist-doing-a-dental-treatment-to-a-patient-5889024/ | Pexels License |
 
 Slova: wix-madefor-display, wix-madefor-display-latin, wix-madefor-text, wix-madefor-text-latin (SIL Open Font License, preko @fontsource).
+
+Snimak i fotografije su izvezeni iz originala u punoj rezoluciji. Nastavci: `-m` telefon, bez nastavka laptop, `-v` veliki i gusti ekrani.

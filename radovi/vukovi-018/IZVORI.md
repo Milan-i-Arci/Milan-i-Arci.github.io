@@ -13,6 +13,8 @@ Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene
 | bandaze | https://www.pexels.com/photo/close-up-shot-of-a-person-wearing-hand-bondage-8736750/ | Pexels License |
 | trening-1 | https://www.pexels.com/photo/woman-punching-a-focus-mitt-5750809/ | Pexels License |
 | trening-2 | https://www.pexels.com/photo/man-and-woman-doing-a-sparring-on-a-boxing-ring-9944594/ | Pexels License |
-| trening | https://www.pexels.com/video/a-man-punching-a-heavy-bag-9945107/ | Pexels License |
+| trening | https://www.pexels.com/video/4804853/ | Pexels License |
 
 Slova: ibm-plex-sans, ibm-plex-sans-latin, oswald, oswald-latin (SIL Open Font License, preko @fontsource).
+
+Snimak i fotografije su izvezeni iz originala u punoj rezoluciji. Nastavci: `-m` telefon, bez nastavka laptop, `-v` veliki i gusti ekrani.

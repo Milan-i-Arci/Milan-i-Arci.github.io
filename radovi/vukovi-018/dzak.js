@@ -1,10 +1,11 @@
 /* Džak u 3D: njiše se od udaraca, a runda zadaje kombinacije. */
 import * as T from '../../js/tri-d.js';
+import { ostrina, ravnaSenka } from '../../js/ostrina.js';
 const kut = document.querySelector('[data-dzak]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI, $ = s => kut.querySelector(s);
-const scena = new T.Scene(), kam = new T.PerspectiveCamera(30, 1, .5, 60), crtac = new T.WebGLRenderer({ canvas: platno, antialias: true, powerPreference: 'low-power' });
+const scena = new T.Scene(), kam = new T.PerspectiveCamera(30, 1, .5, 60), ekran = ostrina(T, platno, scena, kam, { sloj: s => sloj(s) }), crtac = ekran.crtac;
 crtac.outputColorSpace = T.SRGBColorSpace; crtac.toneMapping = T.NeutralToneMapping; crtac.shadowMap.enabled = true; crtac.shadowMap.type = T.PCFShadowMap; scena.background = new T.Color(0x12171d); scena.fog = new T.Fog(0x12171d, 11, 24);
 { const pm = new T.PMREMGenerator(crtac); scena.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; scena.environmentIntensity = .32; }
-const sv = new T.DirectionalLight(0xdfeaff, 3.4); sv.position.set(-4.5, 5.5, 4); sv.castShadow = true; sv.shadow.mapSize.set(1024, 1024); sv.shadow.normalBias = .03; Object.assign(sv.shadow.camera, { left: -4, right: 4, top: 5, bottom: -4, near: 1, far: 20 }); const kontra = new T.DirectionalLight(0xffa21a, 4.2); kontra.position.set(5, 1.5, -3.5); scena.add(sv, kontra);
+const sv = new T.DirectionalLight(0xdfeaff, 3.4); sv.position.set(-4.5, 5.5, 4); sv.castShadow = true; sv.shadow.mapSize.setScalar(ekran.slab ? 1024 : 2048); sv.shadow.normalBias = .03; Object.assign(sv.shadow.camera, { left: -4, right: 4, top: 5, bottom: -4, near: 1, far: 20 }); const kontra = new T.DirectionalLight(0xffa21a, 4.2); kontra.position.set(5, 1.5, -3.5); scena.add(sv, kontra);
 
 /* koža sa šavovima i znakom kluba, nacrtana u pregledaču */
 function koza() { const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d'); x.fillStyle = '#23272c'; x.fillRect(0, 0, 2048, 1024);
@@ -21,19 +22,23 @@ const R = .56, V = 3.1; { const t = []; for (let i = 0; i <= 8; i++) { const a =
 /* ring iza džaka */
 { const pod = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshLambertMaterial({ color: 0x4b5866 })); pod.rotation.x = -PI / 2; pod.position.y = -2.25; pod.receiveShadow = true; scena.add(pod); const plat = new T.Mesh(new T.BoxGeometry(12, .7, 7), new T.MeshLambertMaterial({ color: 0x2b333c })); plat.position.set(0, -1.9, -7.6); scena.add(plat); const uz = new T.MeshLambertMaterial({ color: 0xd9dee3 }), zu = new T.MeshLambertMaterial({ color: 0xffab0a }), cr = new T.MeshLambertMaterial({ color: 0xa81f1c }); for (const y of [-.75, .05, .85]) { const g = new T.Mesh(new T.CylinderGeometry(.045, .045, 10.4, 8), y > 0 && y < .5 ? cr : uz); g.rotation.z = PI / 2; g.position.set(0, y, -4.6); scena.add(g); for (const s of [-1, 1]) { const h = new T.Mesh(new T.CylinderGeometry(.045, .045, 5.6, 8), y > 0 && y < .5 ? cr : uz); h.rotation.x = PI / 2; h.position.set(s * 5.1, y, -7.4); scena.add(h); } } for (const s of [-1, 1]) { const st = new T.Mesh(new T.BoxGeometry(.34, 2.7, .34), s < 0 ? zu : cr); st.position.set(s * 5.1, -.2, -4.6); st.rotation.y = PI / 4; scena.add(st); } }
 
-/* slabiji računar: manja oštrina i senka, da njihanje ostane glatko */
-let nivo = 0, spor = []; function olaksaj() { nivo++; if (nivo === 1) { sv.shadow.mapSize.set(512, 512); if (sv.shadow.map) { sv.shadow.map.dispose(); sv.shadow.map = null; } } crtac.setPixelRatio([1, 1, .75, .6][nivo]); crtac.setSize(W, H, false); }
 /* njihanje: dva klatna sa prigušenjem */
 let ax = 0, az = 0, vx = 0, vz = 0, W = 0, H = 0, traje = false, zad = 0, okr = 0, vo = 0, vidljiv = true;
 const mete = [...kut.querySelectorAll('[data-m]')].map(e => { const [x, y, z] = e.dataset.gde.split(',').map(Number); return { e, p: new T.Vector3(x, y, z), n: new T.Vector3(x, 0, z).normalize() }; }), v = new T.Vector3();
-const TAC = 1.35; function slika() { visi.rotation.set(ax, 0, az); dz.rotation.y = okr; const usk = W / H < 1, D = usk ? 11 : 9.4; kam.position.set(0, .25, D); kam.lookAt(0, .12, 0); crtac.render(scena, kam); scena.updateMatrixWorld(); for (const m of mete) { v.copy(m.p); dz.localToWorld(v); v.project(kam); m.e.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px)`; } }
-function kadar(t) { if (nivo < 3 && t - zad > 4 && t - zad < 400) { spor.push(t - zad); if (spor.length > 14) { spor.sort((a, b) => a - b); if (spor[7] > 27) olaksaj(); spor = []; } }
-  const dt = Math.max(0, Math.min(.05, (t - zad) / 1000)); zad = t; for (let i = 0; i < 2; i++) { const h = dt / 2; vx += (-9.6 * ax - 1.15 * vx) * h; vz += (-9.6 * az - 1.15 * vz) * h; vo += (-14 * okr - 2 * vo) * h; ax += vx * h; az += vz * h; okr += vo * h; }
+/* bez grafičke kartice: ring se iscrta jednom, a u svakom kadru samo džak i njegova senka */
+let senka = null; if (ekran.slab) { crtac.shadowMap.enabled = false; crtac.setClearColor(0, 0); senka = ravnaSenka(T, scena, [visi], sv, -2.25, .62); }
+const NEBO = scena.background, ring = scena.children.filter(c => c.isMesh); function sloj(s) { const p = s === 'pozadina'; ring.forEach(m => { m.visible = p; }); scena.background = p ? NEBO : null; visi.visible = !p; senka.g.visible = !p; if (!p) senka.osvezi(); }
+/* deo ekrana u kome se džak njiše (sa lancem i senkom na podu): samo on se ponovo crta */
+let pros = null; function okvir() { let a = 1e9, c = -1e9; scena.updateMatrixWorld(); kam.updateMatrixWorld(); for (const y of [-1.75, 1.6, 3.1]) for (const x of [-.7, .7]) for (const z of [-.7, .7]) { v.set(x, y, z); dz.localToWorld(v); v.project(kam); const X = (v.x + 1) / 2 * W; a = Math.min(a, X); c = Math.max(c, X); }
+  for (const y of [-1.55, 1.55]) for (const x of [-.6, .6]) { v.set(x, y, 0); dz.localToWorld(v); const h = v.y + 2.25; v.set(v.x - sv.position.x / sv.position.y * h, -2.25, v.z - sv.position.z / sv.position.y * h).project(kam); c = Math.max(c, (v.x + 1) / 2 * W); }
+  const n = [a, c], o = pros && pros[2] === W ? [Math.min(a, pros[0]), Math.max(c, pros[1])] : [0, W]; pros = [a, c, W]; return [o[0] - 4, 0, o[1] - o[0] + 8, H]; }
+const TAC = 1.35; function slika() { visi.rotation.set(ax, 0, az); dz.rotation.y = okr; const usk = W / H < 1, D = usk ? 11 : 9.4; kam.position.set(0, .25, D); kam.lookAt(0, .12, 0); ekran.crtaj(okvir()); scena.updateMatrixWorld(); for (const m of mete) { v.copy(m.p); dz.localToWorld(v); v.project(kam); m.e.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px)`; } }
+function kadar(t) {  const dt = Math.max(0, Math.min(.05, (t - zad) / 1000)); zad = t; for (let i = 0; i < 2; i++) { const h = dt / 2; vx += (-9.6 * ax - 1.15 * vx) * h; vz += (-9.6 * az - 1.15 * vz) * h; vo += (-14 * okr - 2 * vo) * h; ax += vx * h; az += vz * h; okr += vo * h; }
   const zivo = Math.abs(ax) + Math.abs(az) + Math.abs(vx) + Math.abs(vz) + Math.abs(okr) + Math.abs(vo) > .003; if (vidljiv) slika(); if (runda) sat(t); traje = (zivo || !!runda) && vidljiv; if (traje) requestAnimationFrame(kadar); }
 const kreni = () => { if (!traje && W) { traje = true; zad = performance.now(); requestAnimationFrame(kadar); } };
 function udari(nx, nz, y, jak = 1) { const k = (MIRNO ? .2 : .58) * jak * (.55 + .28 * (1.2 - y)), g = a => Math.max(-.85, Math.min(.85, a)); vx = g(vx - nz * k); vz = g(vz - nx * k); vo += nx * nz * 1.2 * k; kreni(); }
 new IntersectionObserver(l => { vidljiv = l[l.length - 1].isIntersecting; if (vidljiv) kreni(); }).observe(platno);
-new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; crtac.setPixelRatio([Math.min(devicePixelRatio, 1.5), 1, .75, .6][nivo]); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); if (!traje) slika(); }).observe(platno.parentElement);
+new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; ekran.mera(W, H); kreni(); if (!traje) slika(); }).observe(platno.parentElement);
 
 /* zvuk: udarac i gong, samo ako ga korisnik uključi */
 let ton = null; const sum = () => { if (!ton) return; const t = ton.currentTime, o = ton.createOscillator(), g = ton.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .22); };

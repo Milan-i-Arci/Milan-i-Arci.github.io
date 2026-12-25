@@ -1,7 +1,8 @@
 /* Mapa zuba u 3D: dodirnete zub koji vas muči, a broj ide uz zakazivanje. Svaki zub je izračunat prema vrsti. */
 import * as T from '../../js/tri-d.js';
+import { ostrina } from '../../js/ostrina.js';
 const kut = document.querySelector('[data-zubi]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI;
-const scena = new T.Scene(), kam = new T.PerspectiveCamera(28, 1, .5, 80), crtac = new T.WebGLRenderer({ canvas: platno, antialias: true, alpha: true, powerPreference: 'low-power' });
+const scena = new T.Scene(), kam = new T.PerspectiveCamera(28, 1, .5, 80), ekran = ostrina(T, platno, scena, kam, { alpha: true }), crtac = ekran.crtac;
 crtac.outputColorSpace = T.SRGBColorSpace; crtac.toneMapping = T.NeutralToneMapping; crtac.toneMappingExposure = 1.02;
 { const pm = new T.PMREMGenerator(crtac); scena.environment = pm.fromScene(new T.RoomEnvironment(), .03).texture; scena.environmentIntensity = .62; }
 const sv = new T.DirectionalLight(0xfff6ee, 1.9), sv2 = new T.DirectionalLight(0xc9f1ff, .8); scena.add(sv, sv2);
@@ -31,12 +32,12 @@ for (const k of ['g', 'd']) { const f = luk(k), gr = vilice.g === vilice[k] ? 'g
 const POG = { usta: { n: .1, z: 1.35, g: 1, d: 1, r: 1 }, osmeh: { n: .06, z: 0, g: 1, d: 1, r: .9 }, gornji: { n: -1.12, z: 0, g: 1, d: 0, r: 1 }, donji: { n: 1.08, z: 0, g: 0, d: 1, r: 1 } };
 let W = 0, H = 0, traje = false, vidljiv = true; const st = { u: -.42, n: .1, z: 1.35, g: 1, d: 1, r: 1 }, cilj = { ...st, u: -.42 };
 function slika() { const usk = W / H < 1.05, R = (usk ? 19.5 : 16.5) * st.r; vilice.g.position.y = st.z * .5 + .78 + (1 - st.g) * 9; vilice.d.position.y = -st.z * .5 - .78 - (1 - st.d) * 9; vilice.g.rotation.x = -st.z * .09; vilice.d.rotation.x = st.z * .13; vilice.g.visible = st.g > .02; vilice.d.visible = st.d > .02;
-  const cz = 1.5 + Math.max(0, Math.abs(st.n) - .1) * .75; kam.position.set(Math.sin(st.u) * Math.cos(st.n) * R, Math.sin(st.n) * R, cz + Math.cos(st.u) * Math.cos(st.n) * R); kam.up.set(0, 1, 0); kam.lookAt(0, 0, cz); sv.position.copy(kam.position).add(new T.Vector3(-6, 7, 1)); sv2.position.copy(kam.position).add(new T.Vector3(9, -4, 0)); crtac.render(scena, kam); }
+  const cz = 1.5 + Math.max(0, Math.abs(st.n) - .1) * .75; kam.position.set(Math.sin(st.u) * Math.cos(st.n) * R, Math.sin(st.n) * R, cz + Math.cos(st.u) * Math.cos(st.n) * R); kam.up.set(0, 1, 0); kam.lookAt(0, 0, cz); sv.position.copy(kam.position).add(new T.Vector3(-6, 7, 1)); sv2.position.copy(kam.position).add(new T.Vector3(9, -4, 0)); ekran.crtaj(); }
 let pret = 0; function kadar(sad) { const dt = Math.min(90, Math.max(0, sad - pret)) || 16; pret = sad; const kl = MIRNO ? 1 : 1 - Math.pow(.87, dt / 16.7); let jos = false; for (const k in st) { const d = cilj[k] - st[k]; if (Math.abs(d) < .0012) st[k] = cilj[k]; else { st[k] += d * kl; jos = true; } } for (const z of zubi) { const c = z.userData.c || 0, e = z.userData.on ? 1 : z.userData.pre ? .35 : 0, d = e - c; if (Math.abs(d) > .01) { z.userData.c = c + d * .25; jos = true; } else z.userData.c = e; boja(z); } if (vidljiv) slika(); traje = jos && vidljiv; if (traje) requestAnimationFrame(kadar); }
 const BEO = new T.Color(0xfbf6ea), BOL = new T.Color(0xff3f5e), TAMNO = new T.Color(0x000000), SJAJ = new T.Color(0x7a0a20); const boja = z => { z.material.color.lerpColors(BEO, BOL, z.userData.c); z.material.emissive.lerpColors(TAMNO, SJAJ, z.userData.c * .7); };
 const kreni = () => { if (!traje && W) { traje = true; requestAnimationFrame(kadar); } };
 new IntersectionObserver(l => { vidljiv = l[l.length - 1].isIntersecting; if (vidljiv) kreni(); }).observe(platno);
-new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; crtac.setPixelRatio(Math.min(devicePixelRatio, 1.75)); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); }).observe(platno.parentElement);
+new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; ekran.mera(W, H); kreni(); }).observe(platno.parentElement);
 
 /* izbor zuba: dodirom na modelu ili brojem */
 const natpis = kut.querySelector('[data-natpis]'), dug = {}; kut.querySelectorAll('[data-z]').forEach(b => { dug[b.dataset.z] = b; b.addEventListener('click', () => promeni(+b.dataset.z)); });

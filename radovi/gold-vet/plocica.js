@@ -19,10 +19,10 @@ function pokreni(kut) {
   const sv = new T.DirectionalLight(0xfff1d0, 1.6); sv.position.set(-3, 4, 6); sc.add(sv);
 
   /* platna za gravuru */
-  const V = 1024, R = 1.36, px = V / (2 * R);
+  const V = 2048, R = 1.36, px = 1024 / (2 * R);
   const Tek = new T.TextureLoader().load('data:image/gif;base64,R0lGODlhAQABAAAAACw=').constructor;
   function strana() {
-    const o = {}; for (const k of ['boja', 'dub']) { const c = document.createElement('canvas'); c.width = c.height = V; const t = new Tek(c); if (k === 'boja') t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; o[k] = { c, x: c.getContext('2d'), t }; }
+    const o = {}; for (const k of ['boja', 'dub']) { const c = document.createElement('canvas'); c.width = c.height = V; const t = new Tek(c); if (k === 'boja') t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; o[k] = { c, x: c.getContext('2d'), t }; }
     o.m = new T.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .24, map: o.boja.t, bumpMap: o.dub.t, bumpScale: 2.2 }); return o;
   }
   const napred = strana(), nazad = strana(), ivica = new T.MeshStandardMaterial({ color: 0xf0ac26, metalness: 1, roughness: .16 }), celik = new T.MeshStandardMaterial({ color: 0xd9dde2, metalness: 1, roughness: .22 });
@@ -31,8 +31,8 @@ function pokreni(kut) {
   function gravura(s, crtaj) {
     for (const [k, pod, t] of [['boja', '#f0ac26', '#4a2600'], ['dub', '#fff', '#000']]) {
       const { x } = s[k]; x.shadowBlur = 0; x.fillStyle = pod; x.fillRect(0, 0, V, V);
-      if (k === 'dub') { x.lineWidth = 1.5; x.strokeStyle = 'rgba(0,0,0,.016)'; for (let i = 0; i < 90; i++) { x.beginPath(); x.arc(V / 2, V / 2, 20 + i * 7.7, 0, 7); x.stroke(); } }
-      x.fillStyle = x.strokeStyle = t; x.textAlign = 'center'; x.textBaseline = 'middle'; x.save(); x.translate(V / 2, V / 2); crtaj(x); x.restore(); s[k].t.needsUpdate = true;
+      if (k === 'dub') { x.lineWidth = 1.5; x.strokeStyle = 'rgba(0,0,0,.016)'; for (let i = 0; i < 180; i++) { x.beginPath(); x.arc(V / 2, V / 2, 20 + i * 7.7, 0, 7); x.stroke(); } }
+      x.fillStyle = x.strokeStyle = t; x.textAlign = 'center'; x.textBaseline = 'middle'; x.save(); x.translate(V / 2, V / 2); x.scale(V / 1024, V / 1024); crtaj(x); x.restore(); s[k].t.needsUpdate = true;
     }
   }
   function red(x, t, y, sir, max) { let v = max; x.font = `700 ${v}px ${F()}`; const w = x.measureText(t).width; if (w > sir) { v = v * sir / w; x.font = `700 ${v}px ${F()}`; } x.fillText(t, 0, y); }
@@ -63,21 +63,23 @@ function pokreni(kut) {
   /* njihanje i okretanje: opruge koje se smire, pa crtanje stane */
   let nj = 0, vnj = 0, ok = 0, vok = 0, cilj = 0, nagib = 0, raf = 0, pre = 0, vuce = false, spor = 0;
   function crtaj() { vis.rotation.z = nj; telo.rotation.y = ok - .3; telo.rotation.x = nagib - .06; alka.rotation.z = 1.05 + ok * .12; r.render(sc, cam); const g = r.domElement; if (plat.width !== g.width || plat.height !== g.height) { plat.width = g.width; plat.height = g.height; } else px2.clearRect(0, 0, g.width, g.height); px2.drawImage(g, 0, 0); }
+  /* kad se smiri, nacrta se jednom u duploj gustini, pa su gravura i ivice oštre */
+  function ostro() { const g = Math.min(3, Math.max(2, (devicePixelRatio || 1) * 1.5)); r.setPixelRatio(g); crtaj(); r.setPixelRatio(gust); }
   function korak(t) {
     raf = 0; const dt = Math.min(.034, (t - pre) / 1000 || .016); if (slab && t - pre < 30) { raf = requestAnimationFrame(korak); return; }
     if (t - pre > 70 && ++spor === 8 && gust > .7) { gust = Math.max(.7, gust * .7); mera(); } pre = t;
     for (let i = 0; i < 2; i++) { const h = dt / 2; vnj += (-46 * nj - 1.9 * vnj) * h; nj += vnj * h; if (!vuce) { vok += (-30 * (ok - cilj) - 5.2 * vok) * h; ok += vok * h; } }
     nagib += (Math.abs(vnj) * .02 - nagib) * .2; crtaj();
-    if (vuce || Math.abs(vnj) + Math.abs(nj) * 5 + Math.abs(vok) + Math.abs(ok - cilj) * 5 > .02) raf = requestAnimationFrame(korak); else { nj = vnj = vok = 0; ok = cilj; crtaj(); }
+    if (vuce || Math.abs(vnj) + Math.abs(nj) * 5 + Math.abs(vok) + Math.abs(ok - cilj) * 5 > .02) raf = requestAnimationFrame(korak); else { nj = vnj = vok = 0; ok = cilj; ostro(); }
   }
   function budi() { if (!raf) { pre = performance.now() - 16; raf = requestAnimationFrame(korak); } }
-  function gurni(a, b) { if (MIRNO) { ok = cilj; crtaj(); return; } vnj += a; vok += b || 0; budi(); }
-  function mera() { const w = kut.clientWidth, h = kut.clientHeight; if (!w) return; r.setPixelRatio(gust); r.setSize(w, h, false); cam.aspect = w / h; const sirina = 3.3, vis2 = sirina * h / w, d = vis2 / 2 / Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, -vis2 / 2 + .06, d); cam.lookAt(0, -vis2 / 2 + .06, 0); cam.updateProjectionMatrix(); crtaj(); }
+  function gurni(a, b) { if (MIRNO) { ok = cilj; ostro(); return; } vnj += a; vok += b || 0; budi(); }
+  function mera() { const w = kut.clientWidth, h = kut.clientHeight; if (!w) return; r.setPixelRatio(gust); r.setSize(w, h, false); cam.aspect = w / h; const sirina = 3.3, vis2 = sirina * h / w, d = vis2 / 2 / Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, -vis2 / 2 + .06, d); cam.lookAt(0, -vis2 / 2 + .06, 0); cam.updateProjectionMatrix(); if (raf) crtaj(); else ostro(); }
   /* prevlačenje okreće pločicu; pusti se, pa stane na bližu stranu */
   const c = plat; let x0 = 0, x1 = 0, put = 0;
   c.addEventListener('pointerdown', e => { vuce = true; x0 = x1 = e.clientX; put = 0; c.setPointerCapture(e.pointerId); budi(); });
   c.addEventListener('pointermove', e => { if (!vuce) return; const d = e.clientX - x1; x1 = e.clientX; put += Math.abs(d); ok += d * .013; vok = d * .8; vnj += d * .012; });
-  const pusti = () => { if (!vuce) return; vuce = false; cilj = put < 6 ? cilj + Math.PI : Math.round((ok + vok * .12) / Math.PI) * Math.PI; if (MIRNO) { ok = cilj; crtaj(); } else budi(); };
+  const pusti = () => { if (!vuce) return; vuce = false; cilj = put < 6 ? cilj + Math.PI : Math.round((ok + vok * .12) / Math.PI) * Math.PI; if (MIRNO) { ok = cilj; ostro(); } else budi(); };
   c.addEventListener('pointerup', pusti); c.addEventListener('pointercancel', pusti);
   addEventListener('plocica', e => {
     const n = Object.assign({}, st, e.detail), ob = n.oblik !== st.oblik, im = n.ime !== st.ime, za = n.zadnja !== st.zadnja; Object.assign(st, n); if (!ob && !im && !za && !n.lice) return;
