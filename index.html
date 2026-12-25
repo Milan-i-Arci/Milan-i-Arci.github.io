@@ -462,7 +462,7 @@
         <h3>Želite ovakav meni?</h3>
         <p>Napišite nam ime lokala i broj stolova, pa vam šaljemo ponudu.</p>
       </div>
-      <div class="mcta"><a class="btn btn--ink" id="mUpit" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20elektronski%20meni%20sa%20QR%20kodom.">Pošaljite upit na WhatsApp</a><a class="btn btn--line" href="radovi/tri-bodosa-pro/meni.html">Pogledajte primer menija</a></div>
+      <div class="mcta"><a class="btn btn--ink" id="mUpit" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20elektronski%20meni%20sa%20QR%20kodom.">Pošaljite upit na WhatsApp</a><a class="btn btn--line" id="primer-meni" href="radovi/tri-bodosa-pro/meni.html">Pogledajte primer menija</a></div>
     </div>
     <p class="note"><b>Demo.</b> Restoran Tri bođoša je izmišljen, a pločica pokazuje kako bi izgledala za vaš lokal. Karta na stalku: © OpenStreetMap contributors.</p>
   </section>
@@ -617,8 +617,9 @@ var mu=document.getElementById('mUpit');if(mu)mu.addEventListener('click',functi
 })();
 </script>
 <script>
-/* primeri Pro i Maks postoje i na engleskom i mađarskom: link i slike prate izabrani jezik */
-document.addEventListener('jezik',function(e){var l=e.detail.jezik,x=l==='en'||l==='hu'?l:'';
+/* primeri Pro i Maks postoje na srpskom, engleskom i mađarskom: link i slike prate izabrani jezik, a za ostale jezike otvara se engleski */
+document.addEventListener('jezik',function(e){var l=e.detail.jezik,x=l==='sr'?'':l==='hu'?l:'en';
+document.getElementById('primer-meni').setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/'+(x==='hu'?'etlap':'menu'):'meni')+'.html');
 document.getElementById('primer-pro').setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/':'')+'index.html');
 ['primer-maks','film-maks'].forEach(function(i){document.getElementById(i).setAttribute('href','radovi/tri-bodosa-maks/'+(x||'index')+'.html')});
 [].forEach.call(document.querySelectorAll('#primer-pro img'),function(m){var s=m.getAttribute('src').replace(/(-en|-hu)?\.webp$/,(x?'-'+x:'')+'.webp');if(m.getAttribute('src')!==s)m.src=s})});
