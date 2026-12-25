@@ -103,15 +103,15 @@
   setInterval(osvezi, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 
-  /* --- Bočica: 48 unapred iscrtanih kadrova, bez grafičke kartice. Prevlačenje, strelice i jedan okret na početku. */
+  /* --- Bočica: 72 unapred iscrtana kadra (na telefonu manja), bez grafičke kartice. Uvek se vidi jedan ceo kadar, bez preklapanja, pa je oštra i dok se okreće. Prevlačenje, strelice i jedan okret na početku. */
   function bocica() {
     var k = $('[data-bocica]'); if (!k) return;
-    var N = 48, POC = 44, c = $('canvas', k), x = c.getContext('2d'), sl = [], ima = 0, ugao = POC, brz = 0, vuce = false, px = 0, rad = false, uvodT = 0;
+    var N = 72, POC = 66, mali = innerWidth * Math.min(devicePixelRatio || 1, 2) < 900, c = $('canvas', k), x = c.getContext('2d'), sl = [], ima = 0, ugao = POC, brz = 0, vuce = false, px = 0, rad = false, uvodT = 0, bio = null;
     function crtaj() {
-      var a = ((ugao % N) + N) % N, i = Math.floor(a), d = a - i, A = sl[i], B = sl[(i + 1) % N];
+      var A = sl[((Math.round(ugao) % N) + N) % N];
       if (!A || !A.naturalWidth) return;
-      x.globalAlpha = 1; x.clearRect(0, 0, 720, 900); x.drawImage(A, 0, 0);
-      if (d > .02 && B && B.naturalWidth) { x.globalAlpha = d; x.drawImage(B, 0, 0); }
+      if (c.width !== A.naturalWidth) { c.width = A.naturalWidth; c.height = A.naturalHeight; } else if (A === bio) return;
+      bio = A; x.clearRect(0, 0, c.width, c.height); x.drawImage(A, 0, 0);
       k.classList.add('radi-se');
     }
     function korak(t) {
@@ -126,7 +126,7 @@
     function kreni() { if (!rad) { rad = true; requestAnimationFrame(korak); } }
     function ucitaj() {
       for (var i = 0; i < N; i++) (function (i) {
-        var s = new Image(); s.decoding = 'async'; s.src = 'img/b' + ('0' + i).slice(-2) + '.webp'; sl[i] = s;
+        var s = new Image(); s.decoding = 'async'; s.src = 'img/' + (mali ? 'bm' : 'b') + ('0' + i).slice(-2) + '.webp'; sl[i] = s;
         (s.decode ? s.decode() : new Promise(function (r) { s.onload = r; })).then(function () { if (++ima === N && !mirno && !vuce && !rad && scrollY < innerHeight * .5) { uvodT = performance.now(); kreni(); } }, function () {});
       })(i);
     }
@@ -142,7 +142,7 @@
   function video() {
     var v = $('[data-video]'), b = $('[data-pauza]'); if (!v) return; var hoce = !mirno;
     function stanje() { b.classList.toggle('stoji', v.paused); b.setAttribute('aria-label', v.paused ? 'Pusti video' : 'Zaustavi video'); }
-    function pusti() { if (!v.src) v.src = v.dataset.video; var p = v.play(); if (p) p.catch(stanje); }
+    function pusti() { if (!v.src) v.src = innerWidth < 700 ? v.dataset.mob : innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video; var p = v.play(); if (p) p.catch(stanje); }
     v.addEventListener('play', stanje); v.addEventListener('pause', stanje); stanje();
     b.addEventListener('click', function () { hoce = v.paused; if (hoce) pusti(); else v.pause(); });
     new IntersectionObserver(function (z) { if (z[0].isIntersecting) { if (hoce) pusti(); } else v.pause(); }).observe(v);
