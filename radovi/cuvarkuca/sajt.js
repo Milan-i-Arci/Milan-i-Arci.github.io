@@ -10,7 +10,7 @@
     dugme.addEventListener('click', function () { stanje(dugme.getAttribute('aria-expanded') !== 'true'); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') { stanje(false); dugme.focus(); } });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) stanje(false); });
-    matchMedia('(min-width:1001px)').addEventListener('change', function () { stanje(false); });
+    matchMedia('(min-width:1181px)').addEventListener('change', function () { stanje(false); });
   }
 
   /* slike se otkriju kad uđu u ekran; prelaz ide po vremenu, pa se uvek završi.
