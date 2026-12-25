@@ -1,0 +1,81 @@
+@font-face{font-family:'El Messiri';font-display:swap;font-weight:700;src:url(fonts/el-messiri-cyrillic-700.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'El Messiri';font-display:swap;font-weight:700;src:url(fonts/el-messiri-latin-ext-700.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:'El Messiri';font-display:swap;font-weight:700;src:url(fonts/el-messiri-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Alegreya Sans';font-display:swap;font-weight:400;src:url(fonts/alegreya-sans-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Alegreya Sans';font-display:swap;font-weight:400;src:url(fonts/alegreya-sans-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:'Alegreya Sans';font-display:swap;font-weight:400;src:url(fonts/alegreya-sans-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Alegreya Sans';font-display:swap;font-weight:700;src:url(fonts/alegreya-sans-cyrillic-700.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Alegreya Sans';font-display:swap;font-weight:700;src:url(fonts/alegreya-sans-latin-ext-700.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:'Alegreya Sans';font-display:swap;font-weight:700;src:url(fonts/alegreya-sans-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html,main{overflow-x:clip}body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+ul,ol,dl{list-style:none;padding:0}dd{margin:0}address{font-style:normal}
+button{font:inherit;color:inherit;cursor:pointer}
+.preskoci{position:absolute;left:12px;top:-90px;z-index:40;background:#fff;color:#111;padding:10px 16px}.preskoci:focus{top:12px}
+.napomena{text-align:center;font-size:15px;line-height:1.35;padding:7px 16px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center;cursor:pointer;border:0}
+.dugme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dugmad{display:flex;flex-wrap:wrap;gap:12px}
+.traka{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* Bife Platan: kora platana (krpe svetle i tamne masline) i boja borovnice. */
+:root{--mas:#e2e7cf;--mas-2:#c5cda6;--mas-3:#97a374;--tam:#1d3a2c;--tam-2:#12261d;--bor:#43309a;--bor-2:#5a44bd;--tekst:#14241c;--rub:clamp(18px,5vw,88px)}
+html{scrollbar-color:var(--tam) var(--mas)}
+body{background:var(--mas);color:var(--tekst);font:400 20px/1.5 'Alegreya Sans','Segoe UI',sans-serif}
+::selection{background:var(--bor);color:#fff}:focus-visible{outline:3px solid var(--bor);outline-offset:3px}
+.uvod :focus-visible,.vreme :focus-visible,.traka :focus-visible{outline-color:#fff}
+h1,h2,.logo{font-family:'El Messiri',Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.025em}
+h2{font-size:clamp(38px,5.4vw,88px)}
+.vrh{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;padding:16px var(--rub);color:#fff;--jz-h:48px;--jz-r:16px}
+.stanje{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:700;min-height:48px}.stanje::before{content:"";width:12px;height:12px;border-radius:50%;background:#e9a07e}.stanje.radi::before{background:#b8f06c}
+.dugme{min-height:56px;padding:0 26px;border-radius:26px 20px 28px 18px;background:var(--tam);color:#fff;font:700 20px/1.1 'Alegreya Sans',sans-serif;transition:background .2s,border-radius .5s cubic-bezier(.16,1,.3,1)}
+.dugme:hover{background:#2b5140;border-radius:18px 28px 20px 26px}.dugme.bor{background:var(--bor)}.dugme.bor:hover{background:var(--bor-2)}.dugme.svet{background:var(--mas);color:var(--tekst)}.dugme.svet:hover{background:#fff}
+.vrh .cta{min-height:48px;padding:0 20px}
+.uvod{position:relative;min-height:100svh;display:grid;align-items:end;background:var(--tam-2);color:#fff;overflow:hidden}
+.uvod>img{position:absolute;inset:0;height:100%;object-fit:cover}
+.kora{position:absolute;inset:0;width:100%;height:100%}.kora.u{display:none}
+.kora path{transform-box:fill-box;transform-origin:50% 50%}
+.js .kora .pada{animation:pad 1.5s cubic-bezier(.5,0,.75,.4) both;animation-delay:calc(.35s + var(--k)*1s)}
+@keyframes pad{0%{transform:none}14%{transform:rotate(calc(var(--r)*.12)) scale(1.03)}100%{transform:translate(calc(var(--x)*1px),1900px) rotate(var(--r))}}
+.kora .pada{visibility:hidden}.js .kora .pada{visibility:visible}
+.kora .stoji{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.uvod>div{position:relative;z-index:2;padding:110px var(--rub) clamp(40px,5vw,84px);max-width:min(100%,900px)}
+h1{font-size:clamp(76px,12.6vw,214px);line-height:.8;letter-spacing:-.045em}
+.uvod p{font-size:clamp(20px,1.7vw,27px);line-height:1.4;max-width:23em;margin:clamp(22px,2.4vw,38px) 0 28px}
+.pice{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(30px,6vw,110px);padding:clamp(64px,8vw,136px) var(--rub)}
+.pice h2{margin-bottom:clamp(26px,3.4vw,54px)}
+.pice li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:clamp(10px,1vw,16px) 0;border-bottom:2px solid var(--mas-2);font-family:'El Messiri',serif;font-weight:700;font-size:clamp(26px,2.9vw,48px);line-height:1.1;letter-spacing:-.02em;transition:color .2s,padding .5s cubic-bezier(.16,1,.3,1)}
+.pice li>span:last-child{font:700 clamp(20px,1.6vw,26px)/1 'Alegreya Sans',sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.pice li.sad{color:var(--bor);padding-left:14px}.pice li[data-s]{cursor:pointer}
+.okvir{position:sticky;top:7vh;height:min(86vh,820px);align-self:start}
+.okvir img{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:path('M0 0');opacity:0}
+.okvir svg{position:absolute;inset:0;width:100%;height:100%}.okvir image{opacity:0;transition:opacity .45s}.okvir image.tu{opacity:1}
+.jz-cene{margin:26px 0 0}.nap{font-size:18px;margin-top:12px;max-width:40em}
+.drvo{background:var(--tam);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch}
+.drvo>img{height:100%;min-height:clamp(420px,56vw,900px);object-fit:cover}
+.drvo>div{padding:clamp(56px,7vw,120px) var(--rub) clamp(56px,7vw,120px) clamp(28px,5vw,88px);display:flex;flex-direction:column;justify-content:center;gap:24px}.drvo p{max-width:28em;font-size:clamp(20px,1.55vw,24px)}
+.drvo div img{width:min(300px,60%);aspect-ratio:4/5;object-fit:cover;border-radius:120px 90px 140px 80px;margin-top:14px}
+.vreme{background:var(--bor);color:#fff;padding:clamp(60px,8vw,132px) var(--rub)}
+.v-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px clamp(30px,6vw,110px);align-items:end}
+.v-g p{font-size:clamp(20px,1.6vw,25px);max-width:26em}
+.dan{position:relative;margin:clamp(70px,7vw,110px) 0 clamp(56px,6vw,90px);height:clamp(64px,6vw,96px);border-radius:40px 34px 44px 30px;background:#2f2075}
+.dan i{position:absolute;inset:0 calc(100%/24) 0 calc(800%/24);background:var(--mas);border-radius:34px 40px 30px 44px}
+.dan b{position:absolute;top:calc(100% + 12px);font:700 20px/1 'Alegreya Sans',sans-serif;transform:translateX(-50%);font-variant-numeric:lining-nums}
+.dan u{position:absolute;top:-34px;bottom:-10px;left:calc(var(--t)*100%);width:4px;margin-left:-2px;background:#fff;border-radius:3px;text-decoration:none}
+.dan u::before{content:"";position:absolute;left:-8px;top:0;width:20px;height:20px;border-radius:50%;background:#fff}
+.v-d{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px 60px;align-items:center}.v-d address{font:700 clamp(25px,2.4vw,38px)/1.2 'El Messiri',serif}
+footer{background:var(--tam-2);color:var(--mas);padding:30px var(--rub);display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:18px}
+@media(max-width:820px){
+ .kora.p{display:none}.kora.u{display:block}.uvod>div{padding-bottom:118px}h1{font-size:25.5vw}
+ .vrh .cta{display:none}.pice,.drvo,.v-g{grid-template-columns:minmax(0,1fr)}
+ .okvir{order:-1;position:relative;top:0;height:104vw;margin-bottom:44px}.pice li.sad{padding-left:0}
+ .drvo>img{min-height:0;height:78vw}.drvo>div{padding:52px var(--rub)}
+ .dan b:nth-of-type(even){display:none}
+ .traka{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--tam-2)}
+ .traka .dugme{min-height:52px;padding:0 8px;font-size:18px;background:var(--tam);gap:7px}.traka .prvo{background:var(--mas);color:var(--tekst)}footer{padding-bottom:104px}
+}
