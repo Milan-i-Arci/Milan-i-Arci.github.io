@@ -86,3 +86,6 @@ th{transition:color .2s}tr:hover th{transform:translate3d(12px,0,0)}
 @media(max-width:820px){.frizure{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){html:lang(hu) td,html:lang(ru) td,html:lang(ro) td{white-space:normal}th,td{overflow-wrap:break-word}}
 @media(prefers-reduced-motion:reduce){.sl.ceka i{transform:scaleY(0)}html.js .cene tr.ceka>*{opacity:1;transform:none!important}}
+.cene{overflow-x:clip}
+@media(max-width:560px){html:lang(hu) .cene h2{font-size:clamp(20px,6.4vw,36px)}}
+@media(max-width:360px){html:lang(hu) th{font-size:18px}html:lang(hu) td:last-child{font-size:17px;padding-left:10px}}
