@@ -399,9 +399,8 @@
     </div>
     <div class="stbar">
       <div class="seg" role="radiogroup" aria-label="Oblik stalka"><label><input type="radio" name="vOblik" value="l" checked>L, za šank</label><label><input type="radio" name="vOblik" value="t">T, za sto</label></div>
-      <div class="price"><b id="stPrice">2.500 din</b><span id="stPriceTxt">L stalak, sa dizajnom, NFC čipom i QR kodom</span><div data-valuta></div></div>
+      <div class="price"><b>Cena uskoro</b><span id="stPriceTxt">L stalak, sa dizajnom, NFC čipom i QR kodom</span></div>
     </div>
-    <p data-kurs></p>
     <div class="stands">
       <figure class="stand">
         <iframe src="nfc/model.html?v=day&amp;r=3" title="3D model stalka, svetla boja" data-v="svetla boja" loading="lazy"></iframe>
@@ -422,14 +421,13 @@
     <div class="ord" id="naruci">
       <div>
         <h3>Naručite stalak</h3>
-        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. L stalak je 2.500 din, T stalak 3.000 din, sa dizajnom, NFC čipom i QR kodom. U paketu Maks jedan stalak je uključen.</p>
+        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. U paketu Maks jedan stalak je uključen.</p>
       </div>
       <form id="ordForm" novalidate>
         <label for="oLokal">Naziv lokala<input type="text" id="oLokal" name="lokal" autocomplete="organization" placeholder="npr. Kafić Ugao"></label>
         <fieldset><legend>Boja</legend><div class="seg"><label><input type="radio" name="boja" id="oSvetla" value="svetla" checked>Svetla</label><label><input type="radio" name="boja" id="oTamna" value="tamna">Tamna</label></div></fieldset>
         <fieldset><legend>Oblik</legend><div class="seg"><label><input type="radio" name="oblik" id="oL" value="L (za šank)" checked>L, za šank</label><label><input type="radio" name="oblik" id="oT" value="T (za sto)">T, za sto</label></div></fieldset>
         <label for="oKom">Broj stalaka<input type="number" id="oKom" name="kom" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
-        <p class="ord__sum" id="ordSum" aria-live="polite">Ukupno: <b>2.500 din</b></p>
         <p class="ord__err" id="ordErr" aria-live="polite" aria-atomic="true"></p>
         <button class="btn btn--ink" type="submit">Pošaljite upit na WhatsApp</button>
         <span class="pkc__r">Viber ili poziv: +381 62 189 2689</span>
@@ -597,14 +595,9 @@ if(!n){err.textContent='Upišite naziv lokala.';document.getElementById('oLokal'
 if(!(q>=1&&q<=50)){err.textContent='Broj stalaka mora biti od 1 do 50.';document.getElementById('oKom').focus();return}
 err.textContent='';var v=f.querySelector('input[name=boja]:checked').value,o=f.querySelector('input[name=oblik]:checked').value;
 var P=window.prevedi||function(x){return x};
-var txt=P('Zdravo! Želim stalak za recenzije.')+'\n'+P('Lokal:')+' '+n+'\n'+P('Boja:')+' '+P(v)+'\n'+P('Oblik:')+' '+P(o)+'\n'+P('Broj stalaka:')+' '+q+'\n'+P('Ukupno:')+' '+P(din(q*unit()));
+var txt=P('Zdravo! Želim stalak za recenzije.')+'\n'+P('Lokal:')+' '+n+'\n'+P('Boja:')+' '+P(v)+'\n'+P('Oblik:')+' '+P(o)+'\n'+P('Broj stalaka:')+' '+q;
 location.href='https://wa.me/381621892689?text='+encodeURIComponent(txt)});
 ['oLokal','oKom'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){document.getElementById('ordErr').textContent=''})})}
-function din(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' din'}
-var sum=document.getElementById('ordSum'),kom=document.getElementById('oKom');
-function unit(){var t=document.getElementById('oT');return t&&t.checked?3000:2500}
-function upSum(){var q=parseInt(kom.value,10);sum.innerHTML=q>=1&&q<=50?'Ukupno: <b>'+din(q*unit())+'</b>':'Ukupno: <b>—</b>'}
-if(kom&&sum){kom.addEventListener('input',upSum);upSum()}
 var shape='l',frames=document.querySelectorAll('#stalci .stand iframe'),hint=document.getElementById('stHint');
 function setShape(sh,from){shape=sh==='t'?'t':'l';
  [].forEach.call(frames,function(fr){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}});
@@ -612,8 +605,7 @@ function setShape(sh,from){shape=sh==='t'?'t':'l';
  [].forEach.call(frames,function(fr){fr.title='3D model '+shape.toUpperCase()+' stalka, '+fr.getAttribute('data-v')});
  if(from!=='v'){var r=document.querySelector('input[name=vOblik][value='+shape+']');if(r)r.checked=true}
  if(from!=='o'){var o=document.getElementById(shape==='t'?'oT':'oL');if(o)o.checked=true}
- var sp=document.getElementById('stPrice'),st=document.getElementById('stPriceTxt');if(sp)sp.textContent=shape==='t'?'3.000 din':'2.500 din';if(st)st.textContent=(shape==='t'?'T':'L')+' stalak, sa dizajnom, NFC čipom i QR kodom';
- if(sum&&kom)upSum()}
+ var st=document.getElementById('stPriceTxt');if(st)st.textContent=(shape==='t'?'T':'L')+' stalak, sa dizajnom, NFC čipom i QR kodom'}
 [].forEach.call(frames,function(fr){fr.addEventListener('load',function(){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}})});
 [].forEach.call(document.querySelectorAll('input[name=vOblik]'),function(r){r.addEventListener('change',function(){if(r.checked)setShape(r.value,'v')})});
 ['oL','oT'].forEach(function(id){var o=document.getElementById(id);if(o)o.addEventListener('change',function(){if(o.checked)setShape(id==='oT'?'t':'l','o')})});
