@@ -1,6 +1,6 @@
 /* Osnovni korak u 3D: dva para cipela na parketu. Modeli su izračunati, zvuk pravi sam pregledač. */
 import * as T from '../../js/tri-d.js';
-import { ostrina, ravnaSenka } from '../../js/ostrina.js';
+import { ostrina, ravnaSenka, spoji } from '../../js/ostrina.js';
 const kut = document.querySelector('[data-korak]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI;
 /* onaj ko vodi gleda od nas (-z). n: noga, x/z: gde staje, t: trajanje u otkucajima, b: šta se broji, o: opis za vodi, p: opis za prati */
 const L = -.24, R = .24;
@@ -49,7 +49,7 @@ let podG;
   for (const k of [0, 1]) for (let r = 0; r < 8; r++) { const deo = zrna.filter((q, i) => q[2] === k && (i * 7 + (i >> 3) * 3) % 8 === r), gm = new T.BoxGeometry(1, .05, 1), uv = gm.attributes.uv, ps = gm.attributes.position; for (let i = 0; i < uv.count; i++) { const duz = (k ? ps.getZ(i) : ps.getX(i)) + .5, pop = (k ? ps.getX(i) : ps.getZ(i)) + .5; uv.setXY(i, duz, (r + .04 + pop * .92) / 8); }
     const m = new T.InstancedMesh(gm, mp, deo.length); deo.forEach(([X, Y], i) => { o.position.set(X, -.025, Y); o.scale.set(k ? w - .008 : l - .008, 1, k ? l - .008 : w - .008); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.07 + rnd() * .018, .52 + rnd() * .1, .21 + rnd() * .12)); }); m.receiveShadow = true; g.add(m); } g.rotation.y = PI / 4; scena.add(g); podG = g; }
 
-const noge = {}; for (const [k, f] of [['v', muska], ['p', zenska]]) for (const n of ['L', 'R']) { const g = f(n === 'L' ? 1 : -1); g.traverse(m => { if (m.isMesh) m.castShadow = true; }); const o = new T.Group(); o.add(g); if (k === 'p') o.rotation.y = PI; scena.add(o); noge[k + n] = { g: o, u: g }; }
+const noge = {}; for (const [k, f] of [['v', muska], ['p', zenska]]) for (const n of ['L', 'R']) { const g = f(n === 'L' ? 1 : -1); g.traverse(m => { if (m.isMesh) m.castShadow = true; }); spoji(T, g); const o = new T.Group(); o.add(g); if (k === 'p') o.rotation.y = PI; scena.add(o); noge[k + n] = { g: o, u: g }; }
 /* bez grafičke kartice: pod se iscrta jednom, a u svakom kadru samo cipele i njihove senke */
 let senka = null; if (ekran.slab) { crtac.shadowMap.enabled = false; crtac.setClearColor(0, 0); senka = ravnaSenka(T, scena, Object.values(noge).map(n => n.g), sv, 0, .46); }
 const NEBO = scena.background; function sloj(s) { const p = s === 'pozadina'; podG.visible = otisci.visible = p; scena.background = p ? NEBO : null; for (const k in noge) noge[k].u.visible = !p; senka.g.visible = !p; if (!p) senka.osvezi(); }
@@ -71,13 +71,14 @@ function dalje() { const k = PLES[ime].k[gde]; poz[k[0]] = [k[1], k[2]]; gde = (
 function kucni() { if (!ton) return; const k = PLES[ime].k[gde], jak = k[4][0] === '1', t = ton.currentTime, o = ton.createOscillator(), g = ton.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(jak ? 196 : 392, t); o.frequency.exponentialRampToValueAtTime(jak ? 130 : 330, t + .12); g.gain.setValueAtTime(jak ? .5 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + (jak ? .32 : .16)); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .4); }
 /* deo ekrana u kome se cipele i njihove senke kreću kroz ceo ples: samo on se ponovo crta */
 const tacka = new T.Vector3(); let pros = null;
-/* svaka cipela sa senkom ima svoj okvir, prošireno za mesto gde je bila u prethodnom kadru */
-const TELO = [[-.24, 0, .66], [.24, 0, .66], [.62, 0, .5], [.62, 0, -1], [-.24, 0, -.66], [.2, 0, -1], [-.24, .9, .66], [.24, .9, .66], [-.24, .9, -.66], [.24, .9, -.66]];
+/* svaka cipela sa senkom ima svoj okvir, prošireno za mesto gde je bila u prethodnom kadru; cipela koja stoji se ne crta ponovo */
+for (const k in noge) { const u = noge[k].u, n = [1e9, 1e9, 1e9], x = [-1e9, -1e9, -1e9]; u.traverse(m => { if (!m.isMesh) return; m.updateMatrix(); const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { tacka.fromBufferAttribute(p, i).applyMatrix4(m.matrix); ['x', 'y', 'z'].forEach((o, j) => { n[j] = Math.min(n[j], tacka[o]); x[j] = Math.max(x[j], tacka[o]); }); } });
+  noge[k].uglovi = [0, 1, 2, 3, 4, 5, 6, 7].map(i => new T.Vector3(i & 1 ? x[0] : n[0], i & 2 ? x[1] : n[1], i & 4 ? x[2] : n[2])); }
 function okvir() { const novi = {}, l = []; kam.updateMatrixWorld();
-  for (const k in noge) { if (!noge[k].g.visible) continue; const p = noge[k].g.position; let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
-    for (const [dx, y, dz] of TELO) { tacka.set(p.x + dx, y, p.z + dz).project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); }
-    novi[k] = [a, b, c, d]; const o = pros && pros[k]; if (o) { a = Math.min(a, o[0]); b = Math.min(b, o[1]); c = Math.max(c, o[2]); d = Math.max(d, o[3]); } l.push([a - 4, b - 4, c - a + 8, d - b + 8]); }
-  const prvi = !pros; pros = novi; return prvi || !l.length ? [0, 0, W, H] : l; }
+  for (const k in noge) { const N = noge[k]; if (!N.g.visible) continue; N.g.updateMatrixWorld(true); let a = 1e9, b = 1e9, c = -1e9, d = -1e9; const dodaj = () => { tacka.project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); };
+    for (const t of N.uglovi) { tacka.copy(t).applyMatrix4(N.u.matrixWorld); const h = tacka.y / sv.position.y, x = tacka.x - sv.position.x * h, z = tacka.z - sv.position.z * h; dodaj(); tacka.set(x, 0, z); dodaj(); }
+    novi[k] = [a, b, c, d]; const o = pros && pros[k]; if (o) { if (Math.abs(o[0] - a) + Math.abs(o[1] - b) + Math.abs(o[2] - c) + Math.abs(o[3] - d) < .05) { novi[k] = o; continue; } a = Math.min(a, o[0]); b = Math.min(b, o[1]); c = Math.max(c, o[2]); d = Math.max(d, o[3]); } l.push([a - 4, b - 4, c - a + 8, d - b + 8]); }
+  const prvi = !pros || Object.keys(pros).length !== Object.keys(novi).length; pros = novi; return prvi ? [0, 0, W, H] : l; }
 function slika(mirno) { if (!mirno) pros = null; const usk = kam.aspect < 1, R = usk ? 9.6 : 7.4, cx = .16, cz = -RAZMAK / 2 - .3; kam.position.set(cx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R, cz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(cx, 0, cz); ekran.crtaj(mirno ? okvir() : null); }
 let jedan = false;
 function kadar(t) {
