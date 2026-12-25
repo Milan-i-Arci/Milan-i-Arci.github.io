@@ -21,13 +21,4 @@
     k.animate([{ transform: 'none' }, { transform: 'translate(' + (z.left + z.width / 2 - a.left - 30) + 'px,' + (z.top + z.height / 2 - a.top - 30) + 'px) scale(.25)', opacity: .5 }], { duration: 620, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () { k.remove(); c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], 260); };
   });
   addEventListener('storage', function () { ucitaj(); prikazi(); }); addEventListener('pageshow', function (e) { if (e.persisted) { ucitaj(); prikazi(); } }); ucitaj(); prikazi();
-  /* velika slika jela uz miša */
-  var M = $('[data-karta]'); if (!M || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  var o = el('div', 'uz-mis'), sad = '', x = 0, y = 0, cx = 0, cy = 0, ide = 0, pre = 0; o.setAttribute('aria-hidden', 'true'); document.body.append(o);
-  function hod(t) { var dt = Math.min(.05, (t - pre) / 1000 || .016), a = MIRNO ? 1 : 1 - Math.exp(-dt * 16); pre = t; x += (cx - x) * a; y += (cy - y) * a; o.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; ide = sad && Math.abs(cx - x) + Math.abs(cy - y) > .4 ? requestAnimationFrame(hod) : 0; }
-  function skloni() { sad = ''; o.classList.remove('tu'); }
-  M.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return; var li = e.target.closest('li[data-sl]'); if (!li || e.target.closest('.plus')) return skloni(); var u = li.getBoundingClientRect(); cx = u.left > innerWidth * .45 ? u.left - 306 : u.right + 26; cx = Math.max(10, Math.min(innerWidth - 290, cx)); cy = Math.max(90, Math.min(innerHeight - 362, e.clientY - 175));
-    if (li.dataset.sl !== sad) { var nova = !sad; sad = li.dataset.sl; var i = new Image(); i.alt = ''; i.src = 'img/' + sad; if (nova) { x = cx; y = cy; o.textContent = ''; } o.append(i); while (o.children.length > 2) o.firstChild.remove(); o.classList.add('tu'); } if (!ide) { pre = performance.now(); ide = requestAnimationFrame(hod); }
-  }); M.addEventListener('pointerleave', skloni); addEventListener('scroll', function () { if (sad) skloni(); }, { passive: true });
 })();
