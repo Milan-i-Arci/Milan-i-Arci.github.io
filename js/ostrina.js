@@ -49,12 +49,12 @@ export function ostrina(T, platno, scena, kam, o = {}) {
     /* okvir: [x, y, š, v] u CSS tačkama, deo u kome se nešto pomera, ili spisak takvih delova; bez njega se crta cela slika */
     crtaj(okvir) {
       if (!platno.width) return; stani(); const t0 = performance.now(), razmak = t0 - zadnje; zadnje = t0; const znak = potpis(); let t, d = null;
-      if (!S && okvir && okvir[0].length) { const m = (i, f) => f(...okvir.map(i)), X = m(a => a[0], Math.min), Y = m(a => a[1], Math.min); okvir = [X, Y, m(a => a[0] + a[2], Math.max) - X, m(a => a[1] + a[3], Math.max) - Y]; }
+      if (!S && okvir && !okvir.length) return; if (!S && okvir && okvir[0].length) { const m = (i, f) => f(...okvir.map(i)), X = m(a => a[0], Math.min), Y = m(a => a[1], Math.min); okvir = [X, Y, m(a => a[0] + a[2], Math.max) - X, m(a => a[1] + a[3], Math.max) - Y]; }
       if (S) {
-        const C = [[0, 0, platno.width, platno.height]]; let e = C; if (okvir) { e = delovi(okvir[0].length ? okvir : [okvir]); if (!e.length) return; }
+        const C = [[0, 0, platno.width, platno.height]]; let e = C; if (okvir) e = okvir.length && okvir[0].length ? delovi(okvir) : okvir.length ? delovi([okvir]) : [];
         if (!okvir) { slojevi(C, q, Math.max(q, .7)); pozZnak = ''; q = uci(q, performance.now() - t0, MIN, 1); }
         else if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); }
-        else { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, 1, 2); }
+        else if (e.length) { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, 1, 2); }
         mir = setTimeout(function dalje() { if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); } const jos = pozRed.length; slojevi(C, 0, jos ? 1 : 2, true); if (jos) mir = setTimeout(dalje, 0); }, 140); return;
       }
       if (okvir && cist !== znak) { deo(0, 0, platno.width, platno.height, 1); cist = znak; return; }

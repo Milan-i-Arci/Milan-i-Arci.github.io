@@ -71,13 +71,14 @@ function dalje() { const k = PLES[ime].k[gde]; poz[k[0]] = [k[1], k[2]]; gde = (
 function kucni() { if (!ton) return; const k = PLES[ime].k[gde], jak = k[4][0] === '1', t = ton.currentTime, o = ton.createOscillator(), g = ton.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(jak ? 196 : 392, t); o.frequency.exponentialRampToValueAtTime(jak ? 130 : 330, t + .12); g.gain.setValueAtTime(jak ? .5 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + (jak ? .32 : .16)); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .4); }
 /* deo ekrana u kome se cipele i njihove senke kreću kroz ceo ples: samo on se ponovo crta */
 const tacka = new T.Vector3(); let pros = null;
-/* svaka cipela sa senkom ima svoj okvir, prošireno za mesto gde je bila u prethodnom kadru */
-const TELO = [[-.24, 0, .66], [.24, 0, .66], [.62, 0, .5], [.62, 0, -1], [-.24, 0, -.66], [.2, 0, -1], [-.24, .9, .66], [.24, .9, .66], [-.24, .9, -.66], [.24, .9, -.66]];
+/* svaka cipela sa senkom ima svoj okvir, prošireno za mesto gde je bila u prethodnom kadru; cipela koja stoji se ne crta ponovo */
+for (const k in noge) { const u = noge[k].u, n = [1e9, 1e9, 1e9], x = [-1e9, -1e9, -1e9]; u.traverse(m => { if (!m.isMesh) return; m.updateMatrix(); const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { tacka.fromBufferAttribute(p, i).applyMatrix4(m.matrix); ['x', 'y', 'z'].forEach((o, j) => { n[j] = Math.min(n[j], tacka[o]); x[j] = Math.max(x[j], tacka[o]); }); } });
+  noge[k].uglovi = [0, 1, 2, 3, 4, 5, 6, 7].map(i => new T.Vector3(i & 1 ? x[0] : n[0], i & 2 ? x[1] : n[1], i & 4 ? x[2] : n[2])); }
 function okvir() { const novi = {}, l = []; kam.updateMatrixWorld();
-  for (const k in noge) { if (!noge[k].g.visible) continue; const p = noge[k].g.position; let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
-    for (const [dx, y, dz] of TELO) { tacka.set(p.x + dx, y, p.z + dz).project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); }
-    novi[k] = [a, b, c, d]; const o = pros && pros[k]; if (o) { a = Math.min(a, o[0]); b = Math.min(b, o[1]); c = Math.max(c, o[2]); d = Math.max(d, o[3]); } l.push([a - 4, b - 4, c - a + 8, d - b + 8]); }
-  const prvi = !pros; pros = novi; return prvi || !l.length ? [0, 0, W, H] : l; }
+  for (const k in noge) { const N = noge[k]; if (!N.g.visible) continue; N.g.updateMatrixWorld(true); let a = 1e9, b = 1e9, c = -1e9, d = -1e9; const dodaj = () => { tacka.project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); };
+    for (const t of N.uglovi) { tacka.copy(t).applyMatrix4(N.u.matrixWorld); const h = tacka.y / sv.position.y, x = tacka.x - sv.position.x * h, z = tacka.z - sv.position.z * h; dodaj(); tacka.set(x, 0, z); dodaj(); }
+    novi[k] = [a, b, c, d]; const o = pros && pros[k]; if (o) { if (Math.abs(o[0] - a) + Math.abs(o[1] - b) + Math.abs(o[2] - c) + Math.abs(o[3] - d) < .05) { novi[k] = o; continue; } a = Math.min(a, o[0]); b = Math.min(b, o[1]); c = Math.max(c, o[2]); d = Math.max(d, o[3]); } l.push([a - 4, b - 4, c - a + 8, d - b + 8]); }
+  const prvi = !pros || Object.keys(pros).length !== Object.keys(novi).length; pros = novi; return prvi ? [0, 0, W, H] : l; }
 function slika(mirno) { if (!mirno) pros = null; const usk = kam.aspect < 1, R = usk ? 9.6 : 7.4, cx = .16, cz = -RAZMAK / 2 - .3; kam.position.set(cx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R, cz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(cx, 0, cz); ekran.crtaj(mirno ? okvir() : null); }
 let jedan = false;
 function kadar(t) {
