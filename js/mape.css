@@ -42,7 +42,7 @@
 .kt__n{font:600 20px/1.2 Onest,sans-serif}
 .kt__o{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;color:#5F5D58}
 .kt__o b{color:#1b1b1b;font-weight:600}
-.kt__o i{font-style:normal;color:transparent;background:linear-gradient(90deg,#D98E04 92%,#D8D6D0 92%);-webkit-background-clip:text;background-clip:text;letter-spacing:1px}
+.kt__o i{font-style:normal;color:transparent;background:linear-gradient(90deg,#D98E04 var(--z,92%),#D8D6D0 var(--z,92%));-webkit-background-clip:text;background-clip:text;letter-spacing:1px}
 .kt__r{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #E9E8E4;padding-top:9px}
 .kt__r span:first-child{color:#5F5D58;flex:none}
 .kt__r span:last-child{text-align:right;font-weight:500}
