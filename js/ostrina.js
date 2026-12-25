@@ -10,7 +10,7 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   const crtac = new T.WebGLRenderer({ canvas: izvor, antialias: !slab, alpha: !!o.alpha || !!(slab && o.sloj), powerPreference: slab ? 'low-power' : 'default' }), x = platno.getContext('2d', { alpha: !!o.alpha });
   crtac.setPixelRatio(1);
   const S = slab && o.sloj, poz = S && document.createElement('canvas'), px = S && poz.getContext('2d', { alpha: false }); let pozZnak = '', pozRed = [];
-  /* bez grafičke kartice i samo prikazivanje platna košta oko 20 ms, pa crtanju ostaje manje */ const CILJ = !slab ? 26 : S ? 13 : 18, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0;
+  /* bez grafičke kartice i samo prikazivanje platna košta oko 20 ms, pa crtanju ostaje manje */ const CILJ = !slab ? 26 : S ? 15 : 18, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0;
   const potpis = () => kam.position.toArray().concat(kam.quaternion.toArray(), W, H).map(v => v.toFixed(4)).join();
   /* veličina WebGL platna menja se retko, jer je to skupo */
   function velicina(w, h) { if (w > cw || h > ch || w * h < cw * ch * .45) { cw = Math.ceil(w / 32) * 32; ch = Math.ceil(h / 32) * 32; crtac.setSize(cw, ch, false); } }
@@ -54,7 +54,7 @@ export function ostrina(T, platno, scena, kam, o = {}) {
         const C = [[0, 0, platno.width, platno.height]]; let e = C; if (okvir) { e = delovi(okvir[0].length ? okvir : [okvir]); if (!e.length) return; }
         if (!okvir) { slojevi(C, q, Math.max(q, .7)); pozZnak = ''; q = uci(q, performance.now() - t0, MIN, 1); }
         else if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); }
-        else { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, .75, 2); }
+        else { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, 1, 2); }
         mir = setTimeout(function dalje() { if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); } const jos = pozRed.length; slojevi(C, 0, jos ? 1 : 2, true); if (jos) mir = setTimeout(dalje, 0); }, 140); return;
       }
       if (okvir && cist !== znak) { deo(0, 0, platno.width, platno.height, 1); cist = znak; return; }
@@ -74,6 +74,22 @@ export function ostrina(T, platno, scena, kam, o = {}) {
 export function ravnaSenka(T, scena, predmeti, svetlo, y, jacina) {
   const L = svetlo.position, m = new T.MeshBasicMaterial({ color: 0, transparent: true, opacity: jacina, blending: T.NoBlending ?? 0, depthWrite: false, side: T.DoubleSide }), a = L.x / L.y, b = L.z / L.y;
   const P = new T.Matrix4().set(1, -a, 0, a * y, 0, 0, 0, y + .004, 0, -b, 1, b * y, 0, 0, 0, 1), g = new T.Group(), par = []; m.toneMapped = false; m.fog = false;
-  predmeti.forEach(p => { p.updateMatrixWorld(true); p.traverse(q => { if (!q.isMesh || !q.castShadow) return; const k = q.isInstancedMesh ? new T.InstancedMesh(q.geometry, m, q.count) : new T.Mesh(q.geometry, m); if (q.isInstancedMesh) k.instanceMatrix = q.instanceMatrix; k.matrixAutoUpdate = false; k.frustumCulled = false; g.add(k); par.push([k, q, p]); }); });
+  /* senka ne razlikuje materijale, pa se delovi istog predmeta spajaju u jedan */
+  if (predmeti.length > 1) { predmeti.forEach(p => { p.updateMatrixWorld(true); const u = p.children[0], naz = u.matrixWorld.clone().invert(), l = []; u.traverse(q => { if (!q.isMesh || !q.castShadow) return; const d = (q.geometry.index ? q.geometry.toNonIndexed() : q.geometry.clone()).applyMatrix4(naz.clone().multiply(q.matrixWorld)); for (const k in d.attributes) if (k !== 'position') d.deleteAttribute(k); l.push(d); }); const k = new T.Mesh(T.mergeGeometries(l), m); k.matrixAutoUpdate = false; k.frustumCulled = false; g.add(k); par.push([k, u, p]); }); }
+  else predmeti.forEach(p => { p.updateMatrixWorld(true); p.traverse(q => { if (!q.isMesh || !q.castShadow) return; const k = q.isInstancedMesh ? new T.InstancedMesh(q.geometry, m, q.count) : new T.Mesh(q.geometry, m); if (q.isInstancedMesh) k.instanceMatrix = q.instanceMatrix; k.matrixAutoUpdate = false; k.frustumCulled = false; g.add(k); par.push([k, q, p]); }); });
   scena.add(g); return { g, osvezi() { predmeti.forEach(p => p.updateMatrixWorld(true)); for (const [k, q, p] of par) { k.visible = p.visible; k.matrix.multiplyMatrices(P, q.matrixWorld); k.matrixWorldNeedsUpdate = true; } } };
+}
+
+/* svi delovi jednog predmeta koji imaju isti materijal postaju jedan: isti izgled, a mnogo manje posla po kadru */
+export function spoji(T, grupa) {
+  grupa.updateMatrixWorld(true); const nazad = grupa.matrixWorld.clone().invert(), po = new Map(), stari = [];
+  grupa.traverse(m => { if (!m.isMesh || m.isInstancedMesh || Array.isArray(m.material)) return; const k = m.material.uuid + m.castShadow + m.receiveShadow; if (!po.has(k)) po.set(k, []); po.get(k).push(m); });
+  for (const l of po.values()) {
+    if (l.length < 2) continue;
+    const deo = l.map(m => { const M = nazad.clone().multiply(m.matrixWorld), g = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(M); for (const a in g.attributes) if (!(a === 'position' || a === 'normal' || (a === 'uv' && m.material.map))) g.deleteAttribute(a); g.morphAttributes = {};
+      if (M.determinant() < 0) for (const a in g.attributes) { const q = g.attributes[a], s = q.itemSize; for (let i = 0; i < q.count; i += 3) for (let c = 0; c < s; c++) { const t = q.array[(i + 1) * s + c]; q.array[(i + 1) * s + c] = q.array[(i + 2) * s + c]; q.array[(i + 2) * s + c] = t; } } return g; });
+    const g = T.mergeGeometries(deo); if (!g) continue; const n = new T.Mesh(g, l[0].material); n.castShadow = l[0].castShadow; n.receiveShadow = l[0].receiveShadow; grupa.add(n); stari.push(...l);
+  }
+  for (const m of stari) { m.parent.remove(m); m.geometry.dispose(); }
+  return grupa;
 }

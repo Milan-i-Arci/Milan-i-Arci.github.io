@@ -1,6 +1,6 @@
 /* Osnovni korak u 3D: dva para cipela na parketu. Modeli su izračunati, zvuk pravi sam pregledač. */
 import * as T from '../../js/tri-d.js';
-import { ostrina, ravnaSenka } from '../../js/ostrina.js';
+import { ostrina, ravnaSenka, spoji } from '../../js/ostrina.js';
 const kut = document.querySelector('[data-korak]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI;
 /* onaj ko vodi gleda od nas (-z). n: noga, x/z: gde staje, t: trajanje u otkucajima, b: šta se broji, o: opis za vodi, p: opis za prati */
 const L = -.24, R = .24;
@@ -49,7 +49,7 @@ let podG;
   for (const k of [0, 1]) for (let r = 0; r < 8; r++) { const deo = zrna.filter((q, i) => q[2] === k && (i * 7 + (i >> 3) * 3) % 8 === r), gm = new T.BoxGeometry(1, .05, 1), uv = gm.attributes.uv, ps = gm.attributes.position; for (let i = 0; i < uv.count; i++) { const duz = (k ? ps.getZ(i) : ps.getX(i)) + .5, pop = (k ? ps.getX(i) : ps.getZ(i)) + .5; uv.setXY(i, duz, (r + .04 + pop * .92) / 8); }
     const m = new T.InstancedMesh(gm, mp, deo.length); deo.forEach(([X, Y], i) => { o.position.set(X, -.025, Y); o.scale.set(k ? w - .008 : l - .008, 1, k ? l - .008 : w - .008); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.07 + rnd() * .018, .52 + rnd() * .1, .21 + rnd() * .12)); }); m.receiveShadow = true; g.add(m); } g.rotation.y = PI / 4; scena.add(g); podG = g; }
 
-const noge = {}; for (const [k, f] of [['v', muska], ['p', zenska]]) for (const n of ['L', 'R']) { const g = f(n === 'L' ? 1 : -1); g.traverse(m => { if (m.isMesh) m.castShadow = true; }); const o = new T.Group(); o.add(g); if (k === 'p') o.rotation.y = PI; scena.add(o); noge[k + n] = { g: o, u: g }; }
+const noge = {}; for (const [k, f] of [['v', muska], ['p', zenska]]) for (const n of ['L', 'R']) { const g = f(n === 'L' ? 1 : -1); g.traverse(m => { if (m.isMesh) m.castShadow = true; }); spoji(T, g); const o = new T.Group(); o.add(g); if (k === 'p') o.rotation.y = PI; scena.add(o); noge[k + n] = { g: o, u: g }; }
 /* bez grafičke kartice: pod se iscrta jednom, a u svakom kadru samo cipele i njihove senke */
 let senka = null; if (ekran.slab) { crtac.shadowMap.enabled = false; crtac.setClearColor(0, 0); senka = ravnaSenka(T, scena, Object.values(noge).map(n => n.g), sv, 0, .46); }
 const NEBO = scena.background; function sloj(s) { const p = s === 'pozadina'; podG.visible = otisci.visible = p; scena.background = p ? NEBO : null; for (const k in noge) noge[k].u.visible = !p; senka.g.visible = !p; if (!p) senka.osvezi(); }
