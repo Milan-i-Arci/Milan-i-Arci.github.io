@@ -49,7 +49,7 @@ export function ostrina(T, platno, scena, kam, o = {}) {
     /* okvir: [x, y, š, v] u CSS tačkama, deo u kome se nešto pomera, ili spisak takvih delova; bez njega se crta cela slika */
     crtaj(okvir) {
       if (!platno.width) return; stani(); const t0 = performance.now(), razmak = t0 - zadnje; zadnje = t0; const znak = potpis(); let t, d = null;
-      if (!S && okvir && !okvir.length) return; if (!S && okvir && okvir[0].length) { const m = (i, f) => f(...okvir.map(i)), X = m(a => a[0], Math.min), Y = m(a => a[1], Math.min); okvir = [X, Y, m(a => a[0] + a[2], Math.max) - X, m(a => a[1] + a[3], Math.max) - Y]; }
+      if (!S && okvir && !okvir.length) { mir = setTimeout(izostri, 140); return; } if (!S && okvir && okvir[0].length) { const m = (i, f) => f(...okvir.map(i)), X = m(a => a[0], Math.min), Y = m(a => a[1], Math.min); okvir = [X, Y, m(a => a[0] + a[2], Math.max) - X, m(a => a[1] + a[3], Math.max) - Y]; }
       if (S) {
         const C = [[0, 0, platno.width, platno.height]]; let e = C; if (okvir) e = okvir.length && okvir[0].length ? delovi(okvir) : okvir.length ? delovi([okvir]) : [];
         if (!okvir) { slojevi(C, q, Math.max(q, .7)); pozZnak = ''; q = uci(q, performance.now() - t0, MIN, 1); }
