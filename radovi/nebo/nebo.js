@@ -179,7 +179,7 @@
   $$('[data-video]').forEach(function (v) {
     var b = $('[data-pauza]'), rucno = mirno;
     function stanje() { b.classList.toggle('stoji', v.paused); b.setAttribute('aria-label', v.paused ? 'Pusti video' : 'Zaustavi video'); }
-    function pusti() { if (!v.src) v.src = innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video; var p = v.play(); if (p) p.catch(function () { stanje(); }); }
+    function pusti() { if (!v.src) v.src = innerWidth < 760 ? v.dataset.mob : innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video; var p = v.play(); if (p) p.catch(function () { stanje(); }); }
     v.addEventListener('play', stanje); v.addEventListener('pause', stanje); stanje();
     b.addEventListener('click', function () { if (v.paused) { rucno = false; pusti(); } else { rucno = true; v.pause(); } });
     if (window.IntersectionObserver) new IntersectionObserver(function (z) { if (z[0].isIntersecting) { if (!rucno) pusti(); } else if (!v.paused) v.pause(); }, { threshold: .25 }).observe(v);
