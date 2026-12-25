@@ -10,10 +10,10 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   const crtac = new T.WebGLRenderer({ canvas: izvor, antialias: !slab, alpha: !!o.alpha || !!(slab && o.sloj), powerPreference: slab ? 'low-power' : 'default' }), x = platno.getContext('2d', { alpha: !!o.alpha });
   crtac.setPixelRatio(1);
   const S = slab && o.sloj, poz = S && document.createElement('canvas'), px = S && poz.getContext('2d', { alpha: false }); let pozZnak = '', pozRed = [];
-  /* bez grafičke kartice i samo prikazivanje platna košta oko 20 ms, pa crtanju ostaje manje */ const CILJ = !slab ? 26 : S ? 15 : 18, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0;
+  /* bez grafičke kartice i samo prikazivanje platna košta oko 20 ms, pa crtanju ostaje manje */ const CILJ = !slab ? 26 : S ? 15 : 18, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0, malo = 0;
   const potpis = () => kam.position.toArray().concat(kam.quaternion.toArray(), W, H).map(v => v.toFixed(4)).join();
   /* veličina WebGL platna menja se retko, jer je to skupo */
-  function velicina(w, h) { if (w > cw || h > ch || w * h < cw * ch * .45) { cw = Math.ceil(w / 32) * 32; ch = Math.ceil(h / 32) * 32; crtac.setSize(cw, ch, false); } }
+  function velicina(w, h) { const raste = w > cw || h > ch; malo = !raste && w * h < cw * ch * .3 ? malo + 1 : 0; if (raste || malo > 90) { cw = Math.ceil((malo ? w : Math.max(w, cw)) / 32) * 32; ch = Math.ceil((malo ? h : Math.max(h, ch)) / 32) * 32; malo = 0; crtac.setSize(cw, ch, false); } }
   /* deo slike (u tačkama ekrana) nacrtan sa s puta više tačaka */
   function deo(X, Y, w, h, s, gde = x) {
     const a = Math.max(1, Math.round(w * s)), b = Math.max(1, Math.round(h * s)); velicina(a, b);
