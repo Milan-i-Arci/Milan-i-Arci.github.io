@@ -63,12 +63,12 @@ let jedan = false, nivo = 0, spor = [];
 /* slabiji računar: prvo jednostavniji pod, pa manja senka i oštrina, da pokret ostane gladak */
 function olaksaj() { nivo++; if (nivo === 1) { pod.material = new T.MeshLambertMaterial({ color: 0xd8c8b8 }); crtac.setPixelRatio(1); } if (nivo === 2) { sv.shadow.mapSize.set(512, 512); if (sv.shadow.map) { sv.shadow.map.dispose(); sv.shadow.map = null; } crtac.setPixelRatio(.75); } if (nivo === 3) crtac.setPixelRatio(.55); crtac.setSize(W, H, false); }
 function kadar(t) { if (ide && nivo < 3 && t - zad < 400) { spor.push(t - zad); if (spor.length > 14) { spor.sort((a, b) => a - b); if (spor[7] > 27) olaksaj(); spor = []; } }
-  const dt = Math.min(.1, (t - zad) / 1000); zad = t; let jos = false; for (const [a, b] of [[ugao, 'u'], [nagib, 'n']]) { const d = cilj[b] - a; if (Math.abs(d) > .001) { jos = true; if (b === 'u') ugao += d * .13; else nagib += d * .13; } }
+  const dt = Math.max(0, Math.min(.1, (t - zad) / 1000)); zad = t; let jos = false; for (const [a, b] of [[ugao, 'u'], [nagib, 'n']]) { const d = cilj[b] - a; if (Math.abs(d) > .001) { jos = true; if (b === 'u') ugao += d * .13; else nagib += d * .13; } }
   if (ide || jedan) { jos = true; const k = PLES[ime].k[gde]; faza += dt * PLES[ime].tempo * (jedan ? .7 : tempo) / 60 / k[3]; if (faza >= 1) { dalje(); if (jedan) { jedan = false; faza = 0; } else { faza = Math.min(.5, faza - 1); natpis(); kucni(); } } }
   if (vidljiv) { postavi(faza); slika(); } traje = jos && vidljiv; if (traje) requestAnimationFrame(kadar); }
 let vidljiv = true; const kreni = () => { if (!traje && W) { traje = true; zad = performance.now(); requestAnimationFrame(kadar); } };
-new IntersectionObserver(l => { vidljiv = l[0].isIntersecting; if (vidljiv) kreni(); }).observe(platno);
-new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; crtac.setPixelRatio([Math.min(devicePixelRatio, 1.6), 1, .75, .55][nivo]); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); }).observe(platno.parentElement);
+new IntersectionObserver(l => { vidljiv = l[l.length - 1].isIntersecting; if (vidljiv) kreni(); }).observe(platno);
+new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; crtac.setPixelRatio([Math.min(devicePixelRatio, 1.6), 1, .75, .55][nivo]); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); }).observe(platno.parentElement);
 let hvat = null; platno.addEventListener('pointerdown', e => { hvat = [e.clientX, e.clientY]; platno.setPointerCapture(e.pointerId); });
 platno.addEventListener('pointermove', e => { if (!hvat) return; cilj.u -= (e.clientX - hvat[0]) * .007; if (e.pointerType === 'mouse') cilj.n = Math.max(.25, Math.min(1.5, cilj.n + (e.clientY - hvat[1]) * .005)); hvat = [e.clientX, e.clientY]; kreni(); });
 for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) platno.addEventListener(n, () => { hvat = null; });

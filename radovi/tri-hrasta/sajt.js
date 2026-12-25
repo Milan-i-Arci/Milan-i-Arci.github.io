@@ -63,7 +63,7 @@
         var z = redovi[redovi.length - 1]; if (e.type === 'checkbox' && z.indexOf(e.dataset.p + ': ') === 0) redovi[redovi.length - 1] = z + ', ' + v; else redovi.push(e.dataset.p + ': ' + v);
       });
       var t = redovi.join('\n'), nacin = ev.submitter ? ev.submitter.value : 'viber', broj = f.dataset.tel, q = encodeURIComponent(t);
-      var sp = $('[data-spremno]', f); $('pre', sp).textContent = t; sp.hidden = false; sp.focus();
+      var sp = $('[data-spremno]', f); $('pre', sp).textContent = t; sp.hidden = false; sp.focus(); if (nacin === 'tekst') return;
       if (nacin === 'whatsapp') { window.open('https://wa.me/' + broj.replace(/\D/g, '') + '?text=' + q, '_blank', 'noopener'); return; }
       location.href = nacin === 'sms' ? 'sms:' + broj + (/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?') + 'body=' + q
         : nacin === 'mejl' ? 'mailto:' + f.dataset.mejl + '?subject=' + encodeURIComponent(f.dataset.upit) + '&body=' + q

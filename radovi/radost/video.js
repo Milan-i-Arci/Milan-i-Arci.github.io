@@ -4,6 +4,6 @@
   var hoce = !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData), vidi = true;
   function stanje() { if (hoce && !v.src) v.src = matchMedia('(max-width:820px)').matches ? v.dataset.mob : v.dataset.src; if (hoce && vidi) { var p = v.play(); if (p) p.catch(function () { }); } else v.pause(); if (pz) pz.classList.toggle('stoji', !hoce); }
   if (pz) pz.addEventListener('click', function () { hoce = !hoce; stanje(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { vidi = l[0].isIntersecting; stanje(); }).observe(v);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { vidi = l[l.length - 1].isIntersecting; stanje(); }).observe(v);
   if (document.readyState === 'complete') stanje(); else addEventListener('load', stanje);
 })();

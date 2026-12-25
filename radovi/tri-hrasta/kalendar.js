@@ -7,7 +7,7 @@
     if (mirno) pz.hidden = true; else { v.src = innerWidth < 700 ? v.dataset.mob : v.dataset.src; v.play().catch(stanje); }
     v.addEventListener('play', stanje); v.addEventListener('pause', stanje);
     pz.addEventListener('click', function () { if (v.paused) { pz.dataset.rucno = ''; v.play(); } else { pz.dataset.rucno = '1'; v.pause(); } });
-    new IntersectionObserver(function (l) { if (mirno || pz.dataset.rucno) return; l[0].isIntersecting ? v.play().catch(stanje) : v.pause(); }).observe(v);
+    new IntersectionObserver(function (l) { if (mirno || pz.dataset.rucno) return; l[l.length - 1].isIntersecting ? v.play().catch(stanje) : v.pause(); }).observe(v);
   }
   var k = document.querySelector('[data-kalendar]'); if (!k) return;
   var danas = new Date(); danas.setHours(12, 0, 0, 0); var prvi = new Date(danas.getFullYear(), danas.getMonth(), 1, 12), pomak = 0, od = null, doo = null, meseci = k.querySelector('.meseci');
