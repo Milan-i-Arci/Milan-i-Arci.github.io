@@ -71,9 +71,13 @@ function dalje() { const k = PLES[ime].k[gde]; poz[k[0]] = [k[1], k[2]]; gde = (
 function kucni() { if (!ton) return; const k = PLES[ime].k[gde], jak = k[4][0] === '1', t = ton.currentTime, o = ton.createOscillator(), g = ton.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(jak ? 196 : 392, t); o.frequency.exponentialRampToValueAtTime(jak ? 130 : 330, t + .12); g.gain.setValueAtTime(jak ? .5 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + (jak ? .32 : .16)); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .4); }
 /* deo ekrana u kome se cipele i njihove senke kreću kroz ceo ples: samo on se ponovo crta */
 const tacka = new T.Vector3(); let pros = null;
-function okvir() { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; const uz = []; for (const k in noge) if (noge[k].g.visible) { const p = noge[k].g.position; uz.push([p.x, p.z]); }
-  kam.updateMatrixWorld(); for (const [x, z] of uz) for (const [dx, y, dz] of [[-.24, 0, .66], [.24, 0, .66], [.62, 0, .5], [.62, 0, -1], [-.24, 0, -.66], [.2, 0, -1], [-.24, .9, .66], [.24, .9, .66], [-.24, .9, -.66], [.24, .9, -.66]]) { tacka.set(x + dx, y, z + dz).project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); }
-  const n = [a, b, c, d], o = pros ? [Math.min(a, pros[0]), Math.min(b, pros[1]), Math.max(c, pros[2]), Math.max(d, pros[3])] : [0, 0, W, H]; pros = n; return [o[0] - 4, o[1] - 4, o[2] - o[0] + 8, o[3] - o[1] + 8]; }
+/* svaka cipela sa senkom ima svoj okvir, prošireno za mesto gde je bila u prethodnom kadru */
+const TELO = [[-.24, 0, .66], [.24, 0, .66], [.62, 0, .5], [.62, 0, -1], [-.24, 0, -.66], [.2, 0, -1], [-.24, .9, .66], [.24, .9, .66], [-.24, .9, -.66], [.24, .9, -.66]];
+function okvir() { const novi = {}, l = []; kam.updateMatrixWorld();
+  for (const k in noge) { if (!noge[k].g.visible) continue; const p = noge[k].g.position; let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    for (const [dx, y, dz] of TELO) { tacka.set(p.x + dx, y, p.z + dz).project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); }
+    novi[k] = [a, b, c, d]; const o = pros && pros[k]; if (o) { a = Math.min(a, o[0]); b = Math.min(b, o[1]); c = Math.max(c, o[2]); d = Math.max(d, o[3]); } l.push([a - 4, b - 4, c - a + 8, d - b + 8]); }
+  const prvi = !pros; pros = novi; return prvi || !l.length ? [0, 0, W, H] : l; }
 function slika(mirno) { if (!mirno) pros = null; const usk = kam.aspect < 1, R = usk ? 9.6 : 7.4, cx = .16, cz = -RAZMAK / 2 - .3; kam.position.set(cx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R, cz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(cx, 0, cz); ekran.crtaj(mirno ? okvir() : null); }
 let jedan = false;
 function kadar(t) {

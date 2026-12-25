@@ -10,7 +10,7 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   const crtac = new T.WebGLRenderer({ canvas: izvor, antialias: !slab, alpha: !!o.alpha || !!(slab && o.sloj), powerPreference: slab ? 'low-power' : 'default' }), x = platno.getContext('2d', { alpha: !!o.alpha });
   crtac.setPixelRatio(1);
   const S = slab && o.sloj, poz = S && document.createElement('canvas'), px = S && poz.getContext('2d', { alpha: false }); let pozZnak = '', pozRed = [];
-  const CILJ = 26, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0;
+  /* bez grafičke kartice i samo prikazivanje platna košta oko 20 ms, pa crtanju ostaje manje */ const CILJ = !slab ? 26 : S ? 13 : 18, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0;
   const potpis = () => kam.position.toArray().concat(kam.quaternion.toArray(), W, H).map(v => v.toFixed(4)).join();
   /* veličina WebGL platna menja se retko, jer je to skupo */
   function velicina(w, h) { if (w > cw || h > ch || w * h < cw * ch * .45) { cw = Math.ceil(w / 32) * 32; ch = Math.ceil(h / 32) * 32; crtac.setSize(cw, ch, false); } }
@@ -27,8 +27,15 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   function slojevi(d, sp, so, ceo) {
     if (sp) { o.sloj('pozadina'); deo(0, 0, poz.width, poz.height, sp, px); }
     else if (pozRed.length) { const t = pozRed.shift(); o.sloj('pozadina'); deo(...t, 2, px); if (!ceo) x.drawImage(poz, ...t, ...t); }
-    if (sp || ceo) x.drawImage(poz, 0, 0); else x.drawImage(poz, ...d, ...d);
-    o.sloj('predmet'); deo(...d, so);
+    if (sp || ceo) x.drawImage(poz, 0, 0); else for (const r of d) x.drawImage(poz, ...r, ...r);
+    o.sloj('predmet'); for (const r of d) deo(...r, so);
+  }
+  /* okviri u tačkama platna; bliski se spajaju, a daleki ostaju odvojeni, da se prazan prostor između ne crta */
+  function delovi(l) {
+    let r = l.map(([X, Y, w, h]) => [Math.max(0, Math.floor(X * K)), Math.max(0, Math.floor(Y * K)), Math.min(platno.width, Math.ceil((X + w) * K)), Math.min(platno.height, Math.ceil((Y + h) * K))]).filter(a => a[2] > a[0] && a[3] > a[1]);
+    const P = a => (a[2] - a[0]) * (a[3] - a[1]), U = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+    for (let radi = true; radi;) { radi = false; for (let i = 0; i < r.length && !radi; i++) for (let j = i + 1; j < r.length; j++) { const u = U(r[i], r[j]); if (P(u) < (P(r[i]) + P(r[j])) * 1.12) { r[i] = u; r.splice(j, 1); radi = true; break; } } }
+    return r.map(a => [a[0], a[1], a[2] - a[0], a[3] - a[1]]);
   }
   function uci(v, t, a, b) { return Math.max(a, Math.min(b, v * (1 + (Math.sqrt(CILJ / Math.max(4, t)) - 1) * .35))); }
   function stani() { clearTimeout(mir); if (posao) { cancelAnimationFrame(posao); posao = 0; } }
@@ -39,14 +46,15 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   return {
     crtac, slab,
     mera(w, h) { W = w; H = h; K = Math.min(devicePixelRatio || 1, 2); platno.width = Math.round(w * K); platno.height = Math.round(h * K); if (S) { poz.width = platno.width; poz.height = platno.height; pozZnak = ''; } kam.aspect = w / h; kam.updateProjectionMatrix(); cist = ''; },
-    /* okvir: [x, y, š, v] u CSS tačkama, deo u kome se nešto pomera; bez njega se crta cela slika */
+    /* okvir: [x, y, š, v] u CSS tačkama, deo u kome se nešto pomera, ili spisak takvih delova; bez njega se crta cela slika */
     crtaj(okvir) {
       if (!platno.width) return; stani(); const t0 = performance.now(), razmak = t0 - zadnje; zadnje = t0; const znak = potpis(); let t, d = null;
+      if (!S && okvir && okvir[0].length) { const m = (i, f) => f(...okvir.map(i)), X = m(a => a[0], Math.min), Y = m(a => a[1], Math.min); okvir = [X, Y, m(a => a[0] + a[2], Math.max) - X, m(a => a[1] + a[3], Math.max) - Y]; }
       if (S) {
-        const C = [0, 0, platno.width, platno.height]; let e = C; if (okvir) { const X = Math.max(0, Math.floor(okvir[0] * K)), Y = Math.max(0, Math.floor(okvir[1] * K)); e = [X, Y, Math.min(C[2], Math.ceil((okvir[0] + okvir[2]) * K)) - X, Math.min(C[3], Math.ceil((okvir[1] + okvir[3]) * K)) - Y]; if (e[2] < 1 || e[3] < 1) return; }
+        const C = [[0, 0, platno.width, platno.height]]; let e = C; if (okvir) { e = delovi(okvir[0].length ? okvir : [okvir]); if (!e.length) return; }
         if (!okvir) { slojevi(C, q, Math.max(q, .7)); pozZnak = ''; q = uci(q, performance.now() - t0, MIN, 1); }
         else if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); }
-        else { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, .8, 2); }
+        else { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, .75, 2); }
         mir = setTimeout(function dalje() { if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); } const jos = pozRed.length; slojevi(C, 0, jos ? 1 : 2, true); if (jos) mir = setTimeout(dalje, 0); }, 140); return;
       }
       if (okvir && cist !== znak) { deo(0, 0, platno.width, platno.height, 1); cist = znak; return; }
