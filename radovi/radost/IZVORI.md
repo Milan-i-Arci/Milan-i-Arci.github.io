@@ -16,3 +16,5 @@ Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene
 | valcer | https://www.pexels.com/video/a-couple-dancing-waltz-6719117/ | Pexels License |
 
 Slova: jost, jost-latin, kurale, kurale-latin (SIL Open Font License, preko @fontsource).
+
+Snimak i fotografije su izvezeni iz originala u punoj rezoluciji. Nastavci: `-m` telefon, bez nastavka laptop, `-v` veliki i gusti ekrani.

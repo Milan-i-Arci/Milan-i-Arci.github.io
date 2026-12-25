@@ -27,3 +27,5 @@ Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene
 | cvet-anemona | https://unsplash.com/photos/a-single-white-anemone-flower-with-a-purple-center-U1i8XBkG7Ck | Unsplash License |
 
 Slova: nunito-sans, nunito-sans-latin, yeseva-one, yeseva-one-latin (SIL Open Font License, preko @fontsource).
+
+Snimak i fotografije su izvezeni iz originala u punoj rezoluciji. Nastavci: `-m` telefon, bez nastavka laptop, `-v` veliki i gusti ekrani.

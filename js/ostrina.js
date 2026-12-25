@@ -1,0 +1,71 @@
+/* Oštrina 3D prikaza. Isti kod na jakom i na slabom računaru:
+   - dok se pogled pomera, crta se onoliko tačaka koliko računar stigne, da pokret ostane gladak;
+   - kad se smiri, slika se u komadima iscrta gušće nego što je ekran, pa su ivice čiste;
+   - ako se kamera ne pomera, a pomera se samo predmet, crta se samo deo slike oko njega, u punoj oštrini;
+   - bez grafičke kartice, ako strana da funkciju `sloj`, pozadina se iscrta jednom i pamti, a u svakom kadru se crta samo predmet preko nje.
+   WebGL platno je sa strane, a na strani je obično platno: tako Chrome bez grafičke kartice ne pomera i ne muti sliku. */
+export function ostrina(T, platno, scena, kam, o = {}) {
+  const izvor = document.createElement('canvas'); let slab = false;
+  { const g = document.createElement('canvas').getContext('webgl2'); if (g) { const d = g.getExtension('WEBGL_debug_renderer_info'); slab = /swiftshader|llvmpipe|basic render|software/i.test(d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)); const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } }
+  const crtac = new T.WebGLRenderer({ canvas: izvor, antialias: !slab, alpha: !!o.alpha || !!(slab && o.sloj), powerPreference: slab ? 'low-power' : 'default' }), x = platno.getContext('2d', { alpha: !!o.alpha });
+  crtac.setPixelRatio(1);
+  const S = slab && o.sloj, poz = S && document.createElement('canvas'), px = S && poz.getContext('2d', { alpha: false }); let pozZnak = '', pozRed = [];
+  const CILJ = 26, MIN = .5; let W = 0, H = 0, K = 1, q = slab ? .7 : 1, qd = slab ? 1 : 2, cist = '', mir = 0, posao = 0, zadnje = 0, cw = 0, ch = 0;
+  const potpis = () => kam.position.toArray().concat(kam.quaternion.toArray(), W, H).map(v => v.toFixed(4)).join();
+  /* veličina WebGL platna menja se retko, jer je to skupo */
+  function velicina(w, h) { if (w > cw || h > ch || w * h < cw * ch * .45) { cw = Math.ceil(w / 32) * 32; ch = Math.ceil(h / 32) * 32; crtac.setSize(cw, ch, false); } }
+  /* deo slike (u tačkama ekrana) nacrtan sa s puta više tačaka */
+  function deo(X, Y, w, h, s, gde = x) {
+    const a = Math.max(1, Math.round(w * s)), b = Math.max(1, Math.round(h * s)); velicina(a, b);
+    crtac.setViewport(0, ch - b, a, b); crtac.setScissor(0, ch - b, a, b); crtac.setScissorTest(true);
+    kam.setViewOffset(platno.width, platno.height, X, Y, w, h); crtac.render(scena, kam); kam.clearViewOffset();
+    if (o.alpha) gde.clearRect(X, Y, w, h); gde.imageSmoothingEnabled = true; gde.imageSmoothingQuality = s > 1 ? 'high' : 'medium'; gde.drawImage(izvor, 0, 0, a, b, X, Y, w, h);
+  }
+  /* bez grafičke kartice: zapamćena pozadina, pa predmet preko nje */
+  const PL = 384;
+  function plocice() { const l = []; for (let Y = 0; Y < poz.height; Y += PL) for (let X = 0; X < poz.width; X += PL) l.push([X, Y, Math.min(PL, poz.width - X), Math.min(PL, poz.height - Y)]); return l; }
+  function slojevi(d, sp, so, ceo) {
+    if (sp) { o.sloj('pozadina'); deo(0, 0, poz.width, poz.height, sp, px); }
+    else if (pozRed.length) { const t = pozRed.shift(); o.sloj('pozadina'); deo(...t, 2, px); if (!ceo) x.drawImage(poz, ...t, ...t); }
+    if (sp || ceo) x.drawImage(poz, 0, 0); else x.drawImage(poz, ...d, ...d);
+    o.sloj('predmet'); deo(...d, so);
+  }
+  function uci(v, t, a, b) { return Math.max(a, Math.min(b, v * (1 + (Math.sqrt(CILJ / Math.max(4, t)) - 1) * .35))); }
+  function stani() { clearTimeout(mir); if (posao) { cancelAnimationFrame(posao); posao = 0; } }
+  function izostri() {
+    const s = slab ? 2 : Math.min(2, 4096 / Math.max(platno.width, 1)), P = slab ? 448 : 1024, l = []; for (let Y = 0; Y < platno.height; Y += P) for (let X = 0; X < platno.width; X += P) l.push([X, Y, Math.min(P, platno.width - X), Math.min(P, platno.height - Y)]);
+    const au = crtac.shadowMap.autoUpdate, znak = potpis(); let i = 0; const red = () => { posao = 0; crtac.shadowMap.autoUpdate = au && !i; deo(...l[i], s); crtac.shadowMap.autoUpdate = au; if (++i < l.length) posao = requestAnimationFrame(red); else cist = znak; }; posao = requestAnimationFrame(red);
+  }
+  return {
+    crtac, slab,
+    mera(w, h) { W = w; H = h; K = Math.min(devicePixelRatio || 1, 2); platno.width = Math.round(w * K); platno.height = Math.round(h * K); if (S) { poz.width = platno.width; poz.height = platno.height; pozZnak = ''; } kam.aspect = w / h; kam.updateProjectionMatrix(); cist = ''; },
+    /* okvir: [x, y, š, v] u CSS tačkama, deo u kome se nešto pomera; bez njega se crta cela slika */
+    crtaj(okvir) {
+      if (!platno.width) return; stani(); const t0 = performance.now(), razmak = t0 - zadnje; zadnje = t0; const znak = potpis(); let t, d = null;
+      if (S) {
+        const C = [0, 0, platno.width, platno.height]; let e = C; if (okvir) { const X = Math.max(0, Math.floor(okvir[0] * K)), Y = Math.max(0, Math.floor(okvir[1] * K)); e = [X, Y, Math.min(C[2], Math.ceil((okvir[0] + okvir[2]) * K)) - X, Math.min(C[3], Math.ceil((okvir[1] + okvir[3]) * K)) - Y]; if (e[2] < 1 || e[3] < 1) return; }
+        if (!okvir) { slojevi(C, q, Math.max(q, .7)); pozZnak = ''; q = uci(q, performance.now() - t0, MIN, 1); }
+        else if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); }
+        else { const c = pozRed.length; slojevi(e, 0, qd); if (!c) qd = uci(qd, performance.now() - t0, .8, 2); }
+        mir = setTimeout(function dalje() { if (pozZnak !== znak) { slojevi(C, 1, 1); pozZnak = znak; pozRed = plocice(); } const jos = pozRed.length; slojevi(C, 0, jos ? 1 : 2, true); if (jos) mir = setTimeout(dalje, 0); }, 140); return;
+      }
+      if (okvir && cist !== znak) { deo(0, 0, platno.width, platno.height, 1); cist = znak; return; }
+      if (okvir) { const X = Math.max(0, Math.floor(okvir[0] * K)), Y = Math.max(0, Math.floor(okvir[1] * K)); d = [X, Y, Math.min(platno.width, Math.ceil((okvir[0] + okvir[2]) * K)) - X, Math.min(platno.height, Math.ceil((okvir[1] + okvir[3]) * K)) - Y]; if (d[2] < 1 || d[3] < 1) return; deo(...d, qd); }
+      else { deo(0, 0, platno.width, platno.height, q); cist = ''; }
+      t = performance.now() - t0; if (razmak < 200) t = Math.max(t, slab ? 0 : razmak - 9);
+      if (d) qd = uci(qd, t, .6, 2); else q = uci(q, t, MIN, 1);
+      mir = setTimeout(izostri, 140);
+    },
+    /* odmah cela slika u punoj oštrini (za sličice i korpu) */
+    odmah(s = 1) { stani(); deo(0, 0, platno.width, platno.height, s); mir = setTimeout(izostri, 60); },
+    get stanje() { return { q, qd, slab, cist: S ? !!pozZnak && !pozRed.length : !!cist, radi: !!posao }; }
+  };
+}
+
+/* senka na ravnom podu bez mape senki: isti predmet spljošten po pravcu svetla (za računare bez grafičke kartice) */
+export function ravnaSenka(T, scena, predmeti, svetlo, y, jacina) {
+  const L = svetlo.position, m = new T.MeshBasicMaterial({ color: 0, transparent: true, opacity: jacina, blending: T.NoBlending ?? 0, depthWrite: false, side: T.DoubleSide }), a = L.x / L.y, b = L.z / L.y;
+  const P = new T.Matrix4().set(1, -a, 0, a * y, 0, 0, 0, y + .004, 0, -b, 1, b * y, 0, 0, 0, 1), g = new T.Group(), par = []; m.toneMapped = false; m.fog = false;
+  predmeti.forEach(p => { p.updateMatrixWorld(true); p.traverse(q => { if (!q.isMesh || !q.castShadow) return; const k = q.isInstancedMesh ? new T.InstancedMesh(q.geometry, m, q.count) : new T.Mesh(q.geometry, m); if (q.isInstancedMesh) k.instanceMatrix = q.instanceMatrix; k.matrixAutoUpdate = false; k.frustumCulled = false; g.add(k); par.push([k, q, p]); }); });
+  scena.add(g); return { g, osvezi() { predmeti.forEach(p => p.updateMatrixWorld(true)); for (const [k, q, p] of par) { k.visible = p.visible; k.matrix.multiplyMatrices(P, q.matrixWorld); k.matrixWorldNeedsUpdate = true; } } };
+}

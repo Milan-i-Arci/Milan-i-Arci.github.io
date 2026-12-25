@@ -1,5 +1,6 @@
 /* 3D prikaz imanja. Crta se samo kad se nešto pomeri, pa radi i bez grafičke kartice. */
 import * as T from '../../js/tri-d.js';
+import { ostrina } from '../../js/ostrina.js';
 const G = T.mergeGeometries;
 const kut = document.querySelector('[data-imanje]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* pseudo-slučajni brojevi, da imanje uvek izgleda isto */
@@ -13,10 +14,10 @@ const DOBA = {
 
 const visina = (x, z) => { const r = Math.hypot(x, z), rub = T.MathUtils.smoothstep(r, 11.5, 17); return rub * (1.1 + Math.sin(x * .42 + 1) * .7 + Math.cos(z * .5 - x * .2) * .6) * (z < 4 ? 1 : .25); };
 const scena = new T.Scene(), kam = new T.PerspectiveCamera(30, 1, 1, 120);
-const crtac = new T.WebGLRenderer({ canvas: platno, antialias: true, alpha: true, powerPreference: 'low-power' });
+const ekran = ostrina(T, platno, scena, kam, { alpha: true }), crtac = ekran.crtac;
 crtac.outputColorSpace = T.SRGBColorSpace; crtac.shadowMap.enabled = true; crtac.shadowMap.type = T.PCFShadowMap; crtac.shadowMap.autoUpdate = false;
 const nebo = new T.HemisphereLight(0xffffff, 0x8a8a5a, 1.9), sunce = new T.DirectionalLight(0xffffff, 3.1);
-sunce.position.set(-14, 19, 11); sunce.castShadow = true; sunce.shadow.mapSize.set(1536, 1536); sunce.shadow.bias = -.0012; sunce.shadow.normalBias = .04;
+sunce.position.set(-14, 19, 11); sunce.castShadow = true; sunce.shadow.mapSize.setScalar(ekran.slab ? 2048 : 4096); sunce.shadow.bias = -.0012; sunce.shadow.normalBias = .04;
 Object.assign(sunce.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 60 }); scena.add(nebo, sunce);
 
 const mat = (b) => new T.MeshLambertMaterial({ color: b, flatShading: true });
@@ -93,14 +94,14 @@ const oboji = () => { M.trava.color.copy(sad.trava); for (const q of ['brdo', 'c
 /* kamera, prevlačenje i oznake */
 let ugao = .42, nagib = .5, cilj = { u: ugao, n: nagib, d: 1, x: 0, z: 0 }, dalj = 1, sx = 0, sz = 0, W = 0, H = 0, traje = false, doba = null, t0 = 0;
 const oznake = [...kut.querySelectorAll('[data-gde]')].map(e => { const [x, z, y] = e.dataset.gde.split(',').map(Number); return { e, p: new T.Vector3(x, visina(x, z) + y, z) }; }), v = new T.Vector3();
-const slikaj = () => { const R = (W / H < 1 ? 74 : W / H < 1.4 ? 54 : W / H < 1.9 ? 45 : 41) * dalj; kam.position.set(sx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R + 1, sz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(sx, .1, sz); crtac.render(scena, kam);
+const slikaj = () => { const R = (W / H < 1 ? 74 : W / H < 1.4 ? 54 : W / H < 1.9 ? 45 : 41) * dalj; kam.position.set(sx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R + 1, sz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(sx, .1, sz); ekran.crtaj();
   for (const o of oznake) { v.copy(o.p).project(kam); o.e.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px)`; } };
 const korak = (t) => { let jos = false; const p = (a, b, k = .14) => { const d = b - a; if (Math.abs(d) < .0008) return b; jos = true; return a + d * k; };
   ugao = p(ugao, cilj.u); nagib = p(nagib, cilj.n); dalj = p(dalj, cilj.d); sx = p(sx, cilj.x); sz = p(sz, cilj.z);
   if (doba) { const k = Math.min(1, (t - t0) / 900), e = 1 - (1 - k) ** 3, c = DOBA[doba.ime]; if (k >= 1 || t - doba.zadnje > 60) { doba.zadnje = t; const m = k >= 1 ? 1 : e * .35; for (const q of ['trava', 'brdo', 'crep', 'sindra', 'voda', 'nebo', 'sunce']) sad[q].lerp(boja.setHex(c[q]), m); sad.list.forEach((l, i) => l.lerp(boja.setHex(c.list[i]), m)); sad.g += (c.gustina - sad.g) * m; oboji(); } if (k >= 1) doba = null; else jos = true; }
   slikaj(); traje = jos; if (jos) requestAnimationFrame(korak); };
 const kreni = () => { if (!traje) { traje = true; requestAnimationFrame(korak); } };
-let prvo = true; const meri = () => { const r = kut.querySelector('.platno').getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; if (prvo) { prvo = false; if (W < 700) nagib = cilj.n = .74; } crtac.setPixelRatio(Math.min(devicePixelRatio, 1.6)); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); };
+let prvo = true; const meri = () => { const r = kut.querySelector('.platno').getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; if (prvo) { prvo = false; if (W < 700) nagib = cilj.n = .74; } ekran.mera(W, H); kreni(); };
 new ResizeObserver(meri).observe(kut.querySelector('.platno'));
 let hvat = null; platno.addEventListener('pointerdown', e => { hvat = [e.clientX, e.clientY]; platno.setPointerCapture(e.pointerId); kut.classList.add('vuce'); });
 platno.addEventListener('pointermove', e => { if (!hvat) return; cilj.u -= (e.clientX - hvat[0]) * .006; if (e.pointerType === 'mouse') cilj.n = Math.max(.24, Math.min(1.15, cilj.n + (e.clientY - hvat[1]) * .004)); hvat = [e.clientX, e.clientY]; kreni(); });
