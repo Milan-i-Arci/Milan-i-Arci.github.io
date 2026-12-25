@@ -104,8 +104,8 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 
   /* --- 3D soba: šest unapred iscrtanih strana (kocka oko posmatrača). Pogled se računa u običnom platnu, bez WebGL-a,
-     pa radi i kad pregledač nema grafičko ubrzanje. Dok se soba okreće crta se u manjoj rezoluciji, kad stane u punoj. */
-  var STRANE = ['napred', 'desno', 'nazad', 'levo', 'gore', 'dole'], N = 896, sobe = [];
+     pa radi i kad pregledač nema grafičko ubrzanje. Dok se soba okreće crta se onoliko tačaka koliko računar stigne, a kad stane u punoj oštrini ekrana. */
+  var STRANE = ['napred', 'desno', 'nazad', 'levo', 'gore', 'dole'], N = 1536, sobe = [];
   function strane(t) {
     return Promise.all(STRANE.map(function (n) { return new Promise(function (ok, ne) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ne; i.src = 'img/' + t + '-' + n + '.webp'; }); })).then(function (sl) {
       var c = document.createElement('canvas'), g, p = new Uint32Array(6 * N * N); c.width = c.height = N; g = c.getContext('2d', { willReadFrequently: true });
@@ -131,13 +131,14 @@
     }
   }
   function Soba(e) {
-    var ja = this, sl = $('.slojevi', e), uvod = e.hasAttribute('data-uvod'), yaw = uvod ? 0 : -8, pit = uvod ? (mirno ? 30 : -6) : 24, cy = yaw, cp = pit, raf = 0, mir = 0, vuce = null, red = 0, c = null, slikaPodaci = null, P = null, sirina = 0, visina = 0;
+    var ja = this, sl = $('.slojevi', e), uvod = e.hasAttribute('data-uvod'), yaw = uvod ? 0 : -8, pit = uvod ? (mirno ? 30 : -6) : 24, cy = yaw, cp = pit, raf = 0, mir = 0, vuce = null, red = 0, c = null, slikaPodaci = null, P = null, udeo = 1, sirina = 0, visina = 0;
     ja.tip = ''; ja.e = e;
     function slika(glatko) {
       if (!P || !c || !sirina) return;
-      var d = glatko ? Math.min(devicePixelRatio || 1, sirina > 1100 ? 1 : 1.6) : Math.min(1, 720 / sirina), w = Math.round(sirina * d), h = Math.round(visina * d), g = c.getContext('2d');
+      var t0 = performance.now(), d = glatko ? Math.min(devicePixelRatio || 1, 2, 2600 / sirina) : Math.min(1, 1600 / sirina) * udeo, w = Math.round(sirina * d), h = Math.round(visina * d), g = c.getContext('2d');
       if (c.width !== w || c.height !== h || !slikaPodaci) { c.width = w; c.height = h; slikaPodaci = g.createImageData(w, h); }
       pogled(P, new Uint32Array(slikaPodaci.data.buffer), w, h, Math.max(w * .56, h * .62), cy * Math.PI / 180, cp * Math.PI / 180, glatko); g.putImageData(slikaPodaci, 0, 0);
+      if (!glatko) { var ut = udeo * Math.sqrt(20 / Math.max(3, performance.now() - t0)); if (Math.abs(ut - udeo) > .12) udeo = Math.round(Math.max(.5, Math.min(1, ut)) * 10) / 10; }
     }
     function crtaj() { slika(false); clearTimeout(mir); mir = setTimeout(function () { slika(true); }, 110); }
     function korak() { raf = 0; cy += (yaw - cy) * .2; cp += (pit - cp) * .2; if (Math.abs(yaw - cy) + Math.abs(pit - cp) < .05) { cy = yaw; cp = pit; } crtaj(); if (cy !== yaw || cp !== pit) raf = requestAnimationFrame(korak); }
@@ -178,7 +179,7 @@
   $$('[data-video]').forEach(function (v) {
     var b = $('[data-pauza]'), rucno = mirno;
     function stanje() { b.classList.toggle('stoji', v.paused); b.setAttribute('aria-label', v.paused ? 'Pusti video' : 'Zaustavi video'); }
-    function pusti() { if (!v.src) v.src = v.dataset.video; var p = v.play(); if (p) p.catch(function () { stanje(); }); }
+    function pusti() { if (!v.src) v.src = innerWidth < 760 ? v.dataset.mob : innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video; var p = v.play(); if (p) p.catch(function () { stanje(); }); }
     v.addEventListener('play', stanje); v.addEventListener('pause', stanje); stanje();
     b.addEventListener('click', function () { if (v.paused) { rucno = false; pusti(); } else { rucno = true; v.pause(); } });
     if (window.IntersectionObserver) new IntersectionObserver(function (z) { if (z[0].isIntersecting) { if (!rucno) pusti(); } else if (!v.paused) v.pause(); }, { threshold: .25 }).observe(v);

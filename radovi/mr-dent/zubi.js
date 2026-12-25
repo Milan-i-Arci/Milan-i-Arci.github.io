@@ -6,11 +6,13 @@ const scena = new T.Scene(), kam = new T.PerspectiveCamera(28, 1, .5, 80), ekran
 crtac.outputColorSpace = T.SRGBColorSpace; crtac.toneMapping = T.NeutralToneMapping; crtac.toneMappingExposure = 1.02;
 { const pm = new T.PMREMGenerator(crtac); scena.environment = pm.fromScene(new T.RoomEnvironment(), .03).texture; scena.environmentIntensity = .62; }
 const sv = new T.DirectionalLight(0xfff6ee, 1.9), sv2 = new T.DirectionalLight(0xc9f1ff, .8); scena.add(sv, sv2);
+/* bez grafičke kartice odsjaj sobe zamenjuje ravno svetlo, pa se model okreće glatko */
+if (ekran.slab) { scena.environment = null; scena.add(new T.HemisphereLight(0xffffff, 0xf2e4e4, 1.75)); }
 /* širina, visina i dubina krune u centimetrima, od sredine ka umnjaku */
 const MERE = { g: [[.86, 1.05, .7], [.67, .9, .62], [.77, 1.02, .8], [.72, .84, .92], [.7, .8, .92], [1.02, .76, 1.12], [.98, .72, 1.1], [.86, .64, .98]], d: [[.54, .88, .58], [.6, .9, .62], [.7, 1.05, .78], [.72, .85, .8], [.74, .8, .86], [1.12, .76, 1.05], [1.06, .72, 1.03], [.98, .66, .98]] };
 const LUK = { g: [2.92, 4.7], d: [2.72, 4.52] };
 const step = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-function zubG(v, [w, h, d]) { const g = new T.SphereGeometry(1, 30, 24), P = g.attributes.position, b = new Float32Array(P.count * 3), e = (a, k) => Math.sign(a) * Math.pow(Math.abs(a), k);
+function zubG(v, [w, h, d]) { const g = new T.SphereGeometry(1, ekran.slab ? 24 : 32, ekran.slab ? 18 : 26), P = g.attributes.position, b = new Float32Array(P.count * 3), e = (a, k) => Math.sign(a) * Math.pow(Math.abs(a), k);
   for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); const m = v < 3 ? .74 : .66; x = e(x, m); z = e(z, m); y = e(y, v < 3 ? .8 : .62); const t = (y + 1) / 2; let X = x, Y = y, Z = z;
     if (v < 2) { X *= .74 + .3 * step(0, .8, t); Z *= 1 - .74 * step(.05, 1, t); Z -= .2 * step(.3, 1, t) * (z < 0 ? .4 : 1) - .06; } else if (v === 2) { const s = step(.35, 1, t); X *= .8 + .24 * step(0, .5, t) - .42 * step(.6, 1, t); Z *= 1 - .66 * s; Y += .07 * s * (1 - Math.abs(x)); }
     else { X *= .84 + .16 * step(0, .55, t); Z *= .86 + .14 * step(0, .45, t) - .16 * step(.6, 1, t); const kr = step(.72, .98, t); let k; if (v < 5) k = Math.cos((Math.abs(z) - .52) * 3) * .2 - .34 * Math.exp(-z * z / .03) * (1 - .3 * Math.abs(x)); else k = .19 * Math.cos((Math.abs(z) - .5) * 3.1) * Math.cos((Math.abs(x) - .5) * 3.1) - .24 * Math.exp(-z * z / .02) - .24 * Math.exp(-x * x / .02) * (1 - .3 * Math.abs(z)); Y += k * kr; }

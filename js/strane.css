@@ -341,3 +341,4 @@ body{overflow-x:clip}
 .works--puni>.work:nth-child(odd):last-child h3{grid-area:3/2}
 .works--puni>.work:nth-child(odd):last-child p{grid-area:4/2}
 }
+.hero h1{text-wrap:balance}
