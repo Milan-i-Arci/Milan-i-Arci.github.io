@@ -8,7 +8,7 @@
   var MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, V = navigator.connection || {}, STEDI = V.saveData || /2g/.test(V.effectiveType || ''), SLAB = navigator.deviceMemory && navigator.deviceMemory < 2;
   var vid = $('.snimak video'), pauza = $('[data-pauza]'), nas = $('[data-naslov]'), kor = $$('[data-korak]'), cr = $$('[data-crta]'), P = U.dataset.prelaz.split(','), N = P.length, PRAG = [.08, .38, .68], NATPIS = .6, PRETOP = .55, IZLAZ = 240;
   if (MIRNO) { H.classList.add('mirno'); return; } H.classList.add('uz-film');
-  var F = $('[data-film]'), usko = uskoSad(), vidi = true, pos = 0, na = 0, x = null, petlja = 0, pre = 0, ide = false, stao = false, sl = [], kl = {}, blob = {}, krug = 0;
+  var F = $('[data-prelazi]'), usko = uskoSad(), vidi = true, pos = 0, na = 0, x = null, petlja = 0, pre = 0, ide = false, stao = false, sl = [], kl = {}, blob = {}, krug = 0;
   function uskoSad() { return matchMedia('(max-width:820px),(max-aspect-ratio:9/10)').matches; }
   function o01(a) { return a < 0 ? 0 : a > 1 ? 1 : a; }
   function ka(a, b, dt, v) { var n = a + (b - a) * (1 - Math.exp(-dt * v)); return Math.abs(b - n) < 2e-4 ? b : n; }
