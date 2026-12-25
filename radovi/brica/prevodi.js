@@ -10,7 +10,7 @@ window.PREVODI={
 "Zakazivanje":["Booking","Foglalás","Buchung","Запись","Rezervácia","Rezervare"],
 "Cene":["Prices","Árak","Preise","Цены","Ceny","Prețuri"],
 "Zakaži":["Book","Foglalás","Buchen","Записаться","Rezervovať","Rezervă"],
-"Čist fade.":["Clean fade.","Tiszta fade.","Sauberer Fade.","Чистый фейд.","Čistý fade.","Fade curat."],
+"Čist fade.":["Clean fade.","Tiszta fade.","Fade. Sauber.","Чистый фейд.","Čistý fade.","Fade curat."],
 "Bez čekanja.":["No waiting.","Várakozás nélkül.","Ohne Warten.","Без ожидания.","Bez čakania.","Fără așteptare."],
 "Berbernica u centru Sombora. Isprobajte frizuru na sajtu, izaberite majstora i termin za 30 sekundi i dođite pravo u stolicu.":["A barbershop in the centre of Sombor. Try a haircut on the website, choose your barber and time in 30 seconds and come straight to the chair.","Borbélyüzlet Zombor központjában. Próbálja ki a frizurát az oldalon, válasszon borbélyt és időpontot 30 másodperc alatt, és üljön egyenesen a székbe.","Barbershop im Zentrum von Sombor. Frisur auf der Website ausprobieren, Barbier und Termin in 30 Sekunden wählen und direkt auf den Stuhl.","Барбершоп в центре Сомбора. Примерьте стрижку на сайте, выберите мастера и время за 30 секунд и садитесь сразу в кресло.","Barbershop v centre Sombora. Vyskúšajte si účes na webe, vyberte majstra a termín za 30 sekúnd a príďte rovno do kresla.","Frizerie în centrul Somborului. Probați tunsoarea pe site, alegeți frizerul și ora în 30 de secunde și veniți direct pe scaun."],
 "Isprobaj frizuru":["Try a haircut","Frizurapróba","Frisur ausprobieren","Примерить стрижку","Vyskúšať účes","Probează tunsoarea"],
