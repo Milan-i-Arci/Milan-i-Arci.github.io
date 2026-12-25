@@ -308,3 +308,38 @@ body{overflow-x:clip}
 .kraj .pkc__p{margin-right:auto}
 .kraj .dug{margin:0}
 @media(max-width:560px){.kraj .dug{width:100%}}
+/* Redovi su uvek puni, koliko god kartica bilo (od 6 naviše): po 4 uspravne u redu, a ostatak po 3 položene. Na tabletu 3, ostatak po 2; na telefonu 2, a neparna poslednja preko celog reda. */
+@media(min-width:1100px){
+.works--puni{grid-template-columns:repeat(12,minmax(0,1fr));gap:52px 26px}
+.works--puni>.work{grid-column:span 3}
+.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9)),
+.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9))~.work{grid-column:span 4;grid-template-columns:min(196px,53%) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-content:stretch}
+}
+@media(min-width:720px) and (max-width:1099px){
+.works--puni{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px}
+.works--puni>.work{grid-column:span 2}
+.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4)),
+.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4))~.work{grid-column:span 3;grid-template-columns:min(196px,53%) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-content:stretch}
+}
+@media(max-width:719px){
+.works--puni>.work:nth-child(odd):last-child{grid-column:1/-1;grid-template-columns:calc(50% - 7px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;align-content:stretch}
+.works--puni>.work:nth-child(odd):last-child p{display:block;font-size:14px}
+}
+@media(min-width:1100px){
+:is(.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9)),.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9))~.work) .phone{grid-area:1/1/-1/2}
+:is(.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9)),.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9))~.work) .work__meta{grid-area:2/2}
+:is(.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9)),.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9))~.work) h3{grid-area:3/2}
+:is(.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9)),.works--puni>:is(.work:nth-child(4n+1):nth-last-child(3),.work:nth-child(4n+1):nth-last-child(6),.work:nth-child(4n+1):nth-last-child(9))~.work) p{grid-area:4/2}
+}
+@media(min-width:720px) and (max-width:1099px){
+:is(.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4)),.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4))~.work) .phone{grid-area:1/1/-1/2}
+:is(.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4)),.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4))~.work) .work__meta{grid-area:2/2}
+:is(.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4)),.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4))~.work) h3{grid-area:3/2}
+:is(.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4)),.works--puni>:is(.work:nth-child(3n+1):nth-last-child(2),.work:nth-child(3n+1):nth-last-child(4))~.work) p{grid-area:4/2}
+}
+@media(max-width:719px){
+.works--puni>.work:nth-child(odd):last-child .phone{grid-area:1/1/-1/2}
+.works--puni>.work:nth-child(odd):last-child .work__meta{grid-area:2/2}
+.works--puni>.work:nth-child(odd):last-child h3{grid-area:3/2}
+.works--puni>.work:nth-child(odd):last-child p{grid-area:4/2}
+}
