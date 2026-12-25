@@ -27,7 +27,13 @@
 
   function zaglavlje() {
     var nav = $('#nav'), b = $('.burger'); if (!b) return;
-    function otvori(da) { nav.classList.toggle('otvoren', da); b.setAttribute('aria-expanded', da); }
+    var v = $('.vrh'), s = $('.stubic'), siroko = matchMedia('(min-width:1181px)'), c = 0;
+    function mesto() { H.style.setProperty('--od', Math.round(v.getBoundingClientRect().bottom) + 'px'); }
+    function otvori(da) { if (da) mesto(); nav.classList.toggle('otvoren', da); H.classList.toggle('meni-otvoren', da); b.setAttribute('aria-expanded', da); }
+    siroko.addEventListener('change', function () { otvori(false); });
+    addEventListener('resize', function () { if (nav.classList.contains('otvoren')) mesto(); });
+    /* stub u logou se okreće dok se strana pomera */
+    if (s && !mirno) addEventListener('scroll', function () { if (c) return; c = requestAnimationFrame(function () { c = 0; s.style.setProperty('--okret', (scrollY / 900 % 1 * .4078).toFixed(4) + 'em'); }); }, { passive: true });
     b.addEventListener('click', function () { otvori(!nav.classList.contains('otvoren')); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.vrh') || e.target.closest('#nav a')) otvori(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('otvoren')) { otvori(false); b.focus(); } });
