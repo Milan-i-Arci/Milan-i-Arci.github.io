@@ -126,7 +126,7 @@
 /* mesta pribadača na mapi: na telefonu iznad telefona u sceni, na laptopu između teksta i telefona */
 .pn{top:auto;bottom:var(--d)}
 .p1{--x:15%;--d:524px}.p2{--x:85%;--d:566px}.p3{--x:97%;--d:300px}.pv{--x:50%;--d:497px}
-@media(min-width:900px){.pn{top:var(--y);bottom:auto}.p1{--x:33%;--y:52%}.p2{--x:61%;--y:84%}.p3{--x:38%;--y:80%}.pv{--x:53%;--y:62%}}
+@media(min-width:900px){.pn{top:var(--y);bottom:auto}.p1{--x:34%;--y:58%}.p2{--x:61%;--y:84%}.p3{--x:38%;--y:80%}.pv{--x:53%;--y:62%}}
 .sl3--k{grid-template-columns:minmax(0,1fr)}
 @media(min-width:600px){.sl3--k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.sl3--k{grid-template-columns:repeat(3,minmax(0,1fr))}}
