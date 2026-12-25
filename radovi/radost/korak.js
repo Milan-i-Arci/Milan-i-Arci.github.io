@@ -1,5 +1,6 @@
 /* Osnovni korak u 3D: dva para cipela na parketu. Modeli su izračunati, zvuk pravi sam pregledač. */
 import * as T from '../../js/tri-d.js';
+import { ostrina, ravnaSenka } from '../../js/ostrina.js';
 const kut = document.querySelector('[data-korak]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI;
 /* onaj ko vodi gleda od nas (-z). n: noga, x/z: gde staje, t: trajanje u otkucajima, b: šta se broji, o: opis za vodi, p: opis za prati */
 const L = -.24, R = .24;
@@ -31,17 +32,27 @@ function zenska(s) { const g = new T.Group(), o = { l: .92, w: [.095, .1, .085, 
   const ul = kalup({ ...o, w: o.w.map(x => x * .86), h: o.h.map(() => .02), y: o.y.map(x => x + .022), a: [1, 1] }, 24, 10); g.add(new T.Mesh(ul, mat.krem));
   const k = new T.CatmullRomCurve3([[-.1, .5, .3], [-.11, .66, .2], [-.07, .73, .07], [0, .74, .03], [.07, .73, .07], [.11, .66, .2], [.1, .5, .3]].map(a => new T.Vector3(...a))); g.add(new T.Mesh(new T.TubeGeometry(k, 24, .014, 6), mat.crvena)); const b = new T.Mesh(new T.SphereGeometry(.024, 8, 6), mat.kopca); b.position.set(s * .1, .69, .14); g.add(b); return g; }
 
-const scena = new T.Scene(), kam = new T.PerspectiveCamera(30, 1, .5, 60), crtac = new T.WebGLRenderer({ canvas: platno, antialias: true, powerPreference: 'low-power' });
+const scena = new T.Scene(), kam = new T.PerspectiveCamera(30, 1, .5, 60), ekran = ostrina(T, platno, scena, kam, { sloj: s => sloj(s) }), crtac = ekran.crtac;
 crtac.outputColorSpace = T.SRGBColorSpace; crtac.toneMapping = T.NeutralToneMapping; crtac.shadowMap.enabled = true; crtac.shadowMap.type = T.PCFShadowMap; scena.background = new T.Color(0x06282c); scena.fog = new T.Fog(0x06282c, 9, 17);
-{ const pm = new T.PMREMGenerator(crtac); scena.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; scena.environmentIntensity = .55; }
-const sv = new T.DirectionalLight(0xffe6c4, 3.2); sv.position.set(-3.4, 7, 2.6); sv.castShadow = true; sv.shadow.mapSize.set(1024, 1024); sv.shadow.normalBias = .02; sv.shadow.bias = -.0008; Object.assign(sv.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 16 }); scena.add(sv);
-let pod;
+{ const pm = new T.PMREMGenerator(crtac); scena.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; scena.environmentIntensity = .55;
+  /* bez grafičke kartice odsjaj sobe imaju samo cipele, a pod dobija ravno svetlo: isti izgled, a duplo brže */
+  if (ekran.slab) { for (const k in mat) { mat[k].envMap = scena.environment; mat[k].envMapIntensity = .5; } scena.environment = null; scena.add(new T.HemisphereLight(0xfff4e8, 0xfff4e8, .5)); } }
+const sv = new T.DirectionalLight(0xffe6c4, 3.2); sv.position.set(-3.4, 7, 2.6); sv.castShadow = true; sv.shadow.mapSize.setScalar(ekran.slab ? 1024 : 2048); sv.shadow.normalBias = .02; sv.shadow.bias = -.0008; Object.assign(sv.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 16 }); scena.add(sv);
+let podG;
 /* parket: riblja kost, svaka daščica svoje nijanse */
 { const w = .3, l = 1.2, zrna = [], c = new T.Color(); let z = 5; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, o = new T.Object3D();
   for (let a = -40; a < 40; a++) for (let b = -12; b < 13; b++) for (const k of [0, 1]) { const X = a * w + b * l + (k ? l + w / 2 : l / 2), Y = a * w - b * l + (k ? w - l / 2 : w / 2); const px = (X - Y) * .7071, pz = (X + Y) * .7071; if (Math.hypot(px, pz) < 10.5) zrna.push([X, Y, k]); }
-  const m = new T.InstancedMesh(new T.BoxGeometry(1, .05, 1), new T.MeshStandardMaterial({ roughness: .42, envMapIntensity: .5 }), zrna.length), g = new T.Group(); zrna.forEach(([X, Y, k], i) => { o.position.set(X, -.025, Y); o.scale.set(k ? w - .008 : l - .008, 1, k ? l - .008 : w - .008); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.07 + rnd() * .018, .52 + rnd() * .1, .13 + rnd() * .09)); }); m.receiveShadow = true; pod = m; g.add(m); g.rotation.y = PI / 4; scena.add(g); }
+  /* godovi drveta: jedna slika od 8 daščica, nacrtana u pregledaču, na svakoj daščici drugi deo */
+  const god = document.createElement('canvas'); god.width = 1024; god.height = 1024; { const x = god.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 1024); for (let r = 0; r < 8; r++) { x.save(); x.beginPath(); x.rect(0, r * 128, 1024, 128); x.clip(); const f = rnd() * 6, cv = rnd() * 900 + 60, cy = r * 128 + 64 + (rnd() - .5) * 60; for (let i = 0; i < 46; i++) { x.strokeStyle = `rgba(70,35,8,${.05 + rnd() * .16})`; x.lineWidth = .8 + rnd() * 2.2; x.beginPath(); for (let X = 0; X <= 1024; X += 16) { const od = (i - 23) * 5.2, g = Math.exp(-((X - cv) ** 2) / 26000) * 26 * Math.sign(od || 1), Y = cy + od + g + Math.sin(X * .006 + f + i * .06) * 7 + Math.sin(X * .021 + i) * 1.1; x[X ? 'lineTo' : 'moveTo'](X, Y); } x.stroke(); } for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(60,28,6,${.08 + rnd() * .2})`; x.fillRect(rnd() * 1024, r * 128 + rnd() * 128, 6 + rnd() * 34, 1); } x.restore(); } }
+  const slikaG = new T.CanvasTexture(god); slikaG.colorSpace = T.SRGBColorSpace; slikaG.anisotropy = ekran.slab ? 4 : 16;
+  const mp = ekran.slab ? new T.MeshLambertMaterial({ map: slikaG }) : new T.MeshStandardMaterial({ map: slikaG, roughness: .42, envMapIntensity: .5 }), g = new T.Group();
+  for (const k of [0, 1]) for (let r = 0; r < 8; r++) { const deo = zrna.filter((q, i) => q[2] === k && (i * 7 + (i >> 3) * 3) % 8 === r), gm = new T.BoxGeometry(1, .05, 1), uv = gm.attributes.uv, ps = gm.attributes.position; for (let i = 0; i < uv.count; i++) { const duz = (k ? ps.getZ(i) : ps.getX(i)) + .5, pop = (k ? ps.getX(i) : ps.getZ(i)) + .5; uv.setXY(i, duz, (r + .04 + pop * .92) / 8); }
+    const m = new T.InstancedMesh(gm, mp, deo.length); deo.forEach(([X, Y], i) => { o.position.set(X, -.025, Y); o.scale.set(k ? w - .008 : l - .008, 1, k ? l - .008 : w - .008); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.07 + rnd() * .018, .52 + rnd() * .1, .21 + rnd() * .12)); }); m.receiveShadow = true; g.add(m); } g.rotation.y = PI / 4; scena.add(g); podG = g; }
 
 const noge = {}; for (const [k, f] of [['v', muska], ['p', zenska]]) for (const n of ['L', 'R']) { const g = f(n === 'L' ? 1 : -1); g.traverse(m => { if (m.isMesh) m.castShadow = true; }); const o = new T.Group(); o.add(g); if (k === 'p') o.rotation.y = PI; scena.add(o); noge[k + n] = { g: o, u: g }; }
+/* bez grafičke kartice: pod se iscrta jednom, a u svakom kadru samo cipele i njihove senke */
+let senka = null; if (ekran.slab) { crtac.shadowMap.enabled = false; crtac.setClearColor(0, 0); senka = ravnaSenka(T, scena, Object.values(noge).map(n => n.g), sv, 0, .46); }
+const NEBO = scena.background; function sloj(s) { const p = s === 'pozadina'; podG.visible = otisci.visible = p; scena.background = p ? NEBO : null; for (const k in noge) noge[k].u.visible = !p; senka.g.visible = !p; if (!p) senka.osvezi(); }
 /* otisci sa brojevima */
 const otisci = new T.Group(); scena.add(otisci); const spoj = {};
 function broj(t, b) { const q = document.createElement('canvas'); q.width = q.height = 128; const x = q.getContext('2d'); x.fillStyle = b; x.beginPath(); x.arc(64, 64, 58, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '600 ' + (t.length > 2 ? 50 : 76) + 'px Jost,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 64, 70); const m = new T.CanvasTexture(q); m.colorSpace = T.SRGBColorSpace; return m; }
@@ -58,17 +69,20 @@ function postavi(f) { /* f = 0..1 kroz korak koji je u toku */
 }
 function dalje() { const k = PLES[ime].k[gde]; poz[k[0]] = [k[1], k[2]]; gde = (gde + 1) % PLES[ime].k.length; }
 function kucni() { if (!ton) return; const k = PLES[ime].k[gde], jak = k[4][0] === '1', t = ton.currentTime, o = ton.createOscillator(), g = ton.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(jak ? 196 : 392, t); o.frequency.exponentialRampToValueAtTime(jak ? 130 : 330, t + .12); g.gain.setValueAtTime(jak ? .5 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + (jak ? .32 : .16)); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .4); }
-function slika() { const usk = kam.aspect < 1, R = usk ? 9.6 : 7.4, cx = .16, cz = -RAZMAK / 2 - .3; kam.position.set(cx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R, cz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(cx, 0, cz); crtac.render(scena, kam); }
-let jedan = false, nivo = 0, spor = [];
-/* slabiji računar: prvo jednostavniji pod, pa manja senka i oštrina, da pokret ostane gladak */
-function olaksaj() { nivo++; if (nivo === 1) { pod.material = new T.MeshLambertMaterial({ color: 0xd8c8b8 }); crtac.setPixelRatio(1); } if (nivo === 2) { sv.shadow.mapSize.set(512, 512); if (sv.shadow.map) { sv.shadow.map.dispose(); sv.shadow.map = null; } crtac.setPixelRatio(.75); } if (nivo === 3) crtac.setPixelRatio(.55); crtac.setSize(W, H, false); }
-function kadar(t) { if (ide && nivo < 3 && t - zad < 400) { spor.push(t - zad); if (spor.length > 14) { spor.sort((a, b) => a - b); if (spor[7] > 27) olaksaj(); spor = []; } }
-  const dt = Math.max(0, Math.min(.1, (t - zad) / 1000)); zad = t; let jos = false; for (const [a, b] of [[ugao, 'u'], [nagib, 'n']]) { const d = cilj[b] - a; if (Math.abs(d) > .001) { jos = true; if (b === 'u') ugao += d * .13; else nagib += d * .13; } }
+/* deo ekrana u kome se cipele i njihove senke kreću kroz ceo ples: samo on se ponovo crta */
+const tacka = new T.Vector3(); let pros = null;
+function okvir() { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; const uz = []; for (const k in noge) if (noge[k].g.visible) { const p = noge[k].g.position; uz.push([p.x, p.z]); }
+  kam.updateMatrixWorld(); for (const [x, z] of uz) for (const [dx, y, dz] of [[-.24, 0, .66], [.24, 0, .66], [.62, 0, .5], [.62, 0, -1], [-.24, 0, -.66], [.2, 0, -1], [-.24, .9, .66], [.24, .9, .66], [-.24, .9, -.66], [.24, .9, -.66]]) { tacka.set(x + dx, y, z + dz).project(kam); const X = (tacka.x + 1) / 2 * W, Y = (1 - tacka.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); }
+  const n = [a, b, c, d], o = pros ? [Math.min(a, pros[0]), Math.min(b, pros[1]), Math.max(c, pros[2]), Math.max(d, pros[3])] : [0, 0, W, H]; pros = n; return [o[0] - 4, o[1] - 4, o[2] - o[0] + 8, o[3] - o[1] + 8]; }
+function slika(mirno) { if (!mirno) pros = null; const usk = kam.aspect < 1, R = usk ? 9.6 : 7.4, cx = .16, cz = -RAZMAK / 2 - .3; kam.position.set(cx + Math.sin(ugao) * Math.cos(nagib) * R, Math.sin(nagib) * R, cz + Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(cx, 0, cz); ekran.crtaj(mirno ? okvir() : null); }
+let jedan = false;
+function kadar(t) {
+  const dt = Math.max(0, Math.min(.1, (t - zad) / 1000)); zad = t; let jos = false; for (const [a, b] of [[ugao, 'u'], [nagib, 'n']]) { const d = cilj[b] - a; const k = Math.abs(d) > .001 ? 1 - Math.pow(.87, dt * 60) : 1; if (d) { jos = true; if (b === 'u') ugao = k === 1 ? cilj.u : ugao + d * k; else nagib = k === 1 ? cilj.n : nagib + d * k; } }
   if (ide || jedan) { jos = true; const k = PLES[ime].k[gde]; faza += dt * PLES[ime].tempo * (jedan ? .7 : tempo) / 60 / k[3]; if (faza >= 1) { dalje(); if (jedan) { jedan = false; faza = 0; } else { faza = Math.min(.5, faza - 1); natpis(); kucni(); } } }
-  if (vidljiv) { postavi(faza); slika(); } traje = jos && vidljiv; if (traje) requestAnimationFrame(kadar); }
+  if (vidljiv) { postavi(faza); slika(!hvat && cilj.u === ugao && cilj.n === nagib); } traje = jos && vidljiv; if (traje) requestAnimationFrame(kadar); }
 let vidljiv = true; const kreni = () => { if (!traje && W) { traje = true; zad = performance.now(); requestAnimationFrame(kadar); } };
 new IntersectionObserver(l => { vidljiv = l[l.length - 1].isIntersecting; if (vidljiv) kreni(); }).observe(platno);
-new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; crtac.setPixelRatio([Math.min(devicePixelRatio, 1.6), 1, .75, .55][nivo]); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); }).observe(platno.parentElement);
+new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; ekran.mera(W, H); kreni(); }).observe(platno.parentElement);
 let hvat = null; platno.addEventListener('pointerdown', e => { hvat = [e.clientX, e.clientY]; platno.setPointerCapture(e.pointerId); });
 platno.addEventListener('pointermove', e => { if (!hvat) return; cilj.u -= (e.clientX - hvat[0]) * .007; if (e.pointerType === 'mouse') cilj.n = Math.max(.25, Math.min(1.5, cilj.n + (e.clientY - hvat[1]) * .005)); hvat = [e.clientX, e.clientY]; kreni(); });
 for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) platno.addEventListener(n, () => { hvat = null; });

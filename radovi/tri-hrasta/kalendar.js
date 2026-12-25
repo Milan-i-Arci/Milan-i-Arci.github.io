@@ -4,7 +4,7 @@
   if (v) {
     var mirno = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection && navigator.connection.saveData);
     var stanje = function () { pz.classList.toggle('stoji', v.paused); };
-    if (mirno) pz.hidden = true; else { v.src = innerWidth < 700 ? v.dataset.mob : v.dataset.src; v.play().catch(stanje); }
+    if (mirno) pz.hidden = true; else { v.src = innerWidth < 700 ? v.dataset.mob : innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.src; v.play().catch(stanje); }
     v.addEventListener('play', stanje); v.addEventListener('pause', stanje);
     pz.addEventListener('click', function () { if (v.paused) { pz.dataset.rucno = ''; v.play(); } else { pz.dataset.rucno = '1'; v.pause(); } });
     new IntersectionObserver(function (l) { if (mirno || pz.dataset.rucno) return; l[l.length - 1].isIntersecting ? v.play().catch(stanje) : v.pause(); }).observe(v);

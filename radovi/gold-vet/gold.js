@@ -19,6 +19,7 @@
   var v = document.querySelector('video[data-video]');
   if (v) {
     var d = document.querySelector('[data-pusti]'), sam = !matchMedia('(prefers-reduced-motion:reduce)').matches, rucno = false;
+    v.src = innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video;
     var stanje = function () { d.classList.toggle('ide', !v.paused); d.setAttribute('aria-pressed', !v.paused); };
     v.addEventListener('play', stanje); v.addEventListener('pause', stanje);
     d.addEventListener('click', function () { rucno = v.paused ? false : true; v.paused ? v.play() : v.pause(); });

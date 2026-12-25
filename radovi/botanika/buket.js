@@ -1,5 +1,6 @@
 /* Buket u 3D: cvet po cvet. Latice su izračunate, pa nema modela koji se učitavaju. Crta se samo kad se nešto pomeri. */
 import * as T from '../../js/tri-d.js';
+import { ostrina } from '../../js/ostrina.js';
 const kut = document.querySelector('[data-buket]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let zrno = 11; const rnd = () => (zrno = (zrno * 16807) % 2147483647) / 2147483647, iz = (a, b) => a + rnd() * (b - a);
 const PI = Math.PI;
@@ -52,9 +53,9 @@ const CVET = {
 function casica(r) { return [0, 1, 2, 3, 4].map(i => { const g = glatko(latica({ l: .2, w: .05, a0: 1.6, a1: 1.25, r: .02, h: -.03, nu: 2, nv: 3, i, ugao: i * PI * 2 / 5 })); return obojen(g, .3, .46, .2); }).concat(obojen(lopta(r * .55, 1).scale(1, .8, 1).translate(0, -.04, 0), .3, .46, .2)); }
 const ZELENO = new T.Color(0x5d7f3c);
 
-const scena = new T.Scene(), kam = new T.PerspectiveCamera(26, 1, 1, 60), crtac = new T.WebGLRenderer({ canvas: platno, antialias: true, alpha: true, powerPreference: 'low-power' });
+const scena = new T.Scene(), kam = new T.PerspectiveCamera(26, 1, 1, 60), ekran = ostrina(T, platno, scena, kam, { alpha: true }), crtac = ekran.crtac;
 crtac.outputColorSpace = T.SRGBColorSpace; crtac.shadowMap.enabled = true; crtac.shadowMap.type = T.PCFShadowMap; crtac.shadowMap.autoUpdate = false;
-const sunce = new T.DirectionalLight(0xfff6ec, 3); sunce.position.set(-4, 9, 6); sunce.castShadow = true; sunce.shadow.mapSize.set(1024, 1024); sunce.shadow.normalBias = .03; sunce.shadow.bias = -.001; Object.assign(sunce.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 22 });
+const sunce = new T.DirectionalLight(0xfff6ec, 3); sunce.position.set(-4, 9, 6); sunce.castShadow = true; sunce.shadow.mapSize.set(2048, 2048); sunce.shadow.normalBias = .03; sunce.shadow.bias = -.001; Object.assign(sunce.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 22 });
 scena.add(new T.HemisphereLight(0xffffff, 0xf0d2d8, 2.75), sunce);
 const cel = new T.Group(); scena.add(cel);
 const mat = c => new T.MeshLambertMaterial({ color: c, vertexColors: true, side: T.DoubleSide });
@@ -99,9 +100,9 @@ function slozi() {
 let ugao = .5, nagib = .42, Rs = 1, W = 0, H = 0, traje = false, skok = 0; const cilj = { u: .5, n: .42, R: 1 };
 function korak(t) { let jos = false; const p = (a, b, k = .13) => { const d = b - a; if (Math.abs(d) < .0008) return b; jos = true; return a + d * k; }; ugao = p(ugao, cilj.u); nagib = p(nagib, cilj.n); Rs = p(Rs, cilj.R);
   if (skok) { const k = Math.min(1, (t - skok) / 420); cel.scale.setScalar(1 + Math.sin(k * PI) * .035); if (k < 1) jos = true; else { skok = 0; cel.scale.setScalar(1); } }
-  const vis = 3.3 + Rs * 1.15, sir = Rs * 2.9 + .5, tan = Math.tan(13 * PI / 180), R = Math.max(vis / 2 / tan, sir / 2 / tan / kam.aspect) * 1.06 + Rs * .5, cy = -1.1 + Rs * .3; kam.position.set(Math.sin(ugao) * Math.cos(nagib) * R, cy + Math.sin(nagib) * R, Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(0, cy, 0); crtac.render(scena, kam); traje = jos; if (jos) requestAnimationFrame(korak); }
+  const vis = 3.3 + Rs * 1.15, sir = Rs * 2.9 + .5, tan = Math.tan(13 * PI / 180), R = Math.max(vis / 2 / tan, sir / 2 / tan / kam.aspect) * 1.06 + Rs * .5, cy = -1.1 + Rs * .3; kam.position.set(Math.sin(ugao) * Math.cos(nagib) * R, cy + Math.sin(nagib) * R, Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(0, cy, 0); ekran.crtaj(); traje = jos; if (jos) requestAnimationFrame(korak); }
 const kreni = () => { if (!traje && W) { traje = true; requestAnimationFrame(korak); } };
-new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; crtac.setPixelRatio(Math.min(devicePixelRatio, 1.75)); crtac.setSize(W, H, false); kam.aspect = W / H; kam.updateProjectionMatrix(); kreni(); }).observe(platno.parentElement);
+new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; ekran.mera(W, H); kreni(); }).observe(platno.parentElement);
 let hvat = null; platno.addEventListener('pointerdown', e => { hvat = [e.clientX, e.clientY]; platno.setPointerCapture(e.pointerId); });
 platno.addEventListener('pointermove', e => { if (!hvat) return; cilj.u -= (e.clientX - hvat[0]) * .008; if (e.pointerType === 'mouse') cilj.n = Math.max(.02, Math.min(1.35, cilj.n + (e.clientY - hvat[1]) * .005)); hvat = [e.clientX, e.clientY]; kreni(); });
 for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) platno.addEventListener(n, () => { hvat = null; });
@@ -119,7 +120,7 @@ kut.addEventListener('change', citaj);
 kut.querySelectorAll('[data-sastav]').forEach(b => b.addEventListener('click', () => postavi(JSON.parse(b.dataset.sastav))));
 document.querySelector('[data-u-korpu]').addEventListener('click', e => { const l = {}; for (const k in sastav) l[k] = [sastav[k].n, sastav[k].i]; let K = {}; try { K = JSON.parse(localStorage.getItem('botanika-korpa')) || {}; } catch (x) { } K.moj = { c: l, h: hartija }; try { K.slika = crtaj(); localStorage.setItem('botanika-korpa', JSON.stringify(K)); } catch (x) { } e.currentTarget.classList.add('jeste'); dispatchEvent(new Event('korpa')); });
 /* mala slika buketa za porudžbinu */
-const crtaj = () => { crtac.render(scena, kam); const m = document.createElement('canvas'), v = 360, s = Math.min(platno.width, platno.height); m.width = m.height = v; const x = m.getContext('2d'); x.fillStyle = '#f5edef'; x.fillRect(0, 0, v, v); x.drawImage(platno, (platno.width - s) / 2, (platno.height - s) / 2, s, s, 0, 0, v, v); return m.toDataURL('image/jpeg', .82); };
+const crtaj = () => { ekran.odmah(2); const m = document.createElement('canvas'), v = 720, s = Math.min(platno.width, platno.height); m.width = m.height = v; const x = m.getContext('2d'); x.fillStyle = '#f5edef'; x.fillRect(0, 0, v, v); x.drawImage(platno, (platno.width - s) / 2, (platno.height - s) / 2, s, s, 0, 0, v, v); return m.toDataURL('image/jpeg', .82); };
 { const q = new URLSearchParams(location.search).get('cvet'); if (CVET[q]) postavi({ [q]: '7', ...(q === 'eukaliptus' || q === 'gipsofila' ? { ranunkulus: '7' } : { eukaliptus: '4' }) }); else { let m; try { m = JSON.parse(localStorage.getItem('botanika-korpa')).moj; } catch (x) { } /* buket iz korpe se nastavlja tamo gde je stao */
     if (m) { const h = kut.querySelector(`[name=hartija][value="${m.h}"]`); if (h) h.checked = true; const s = {}; redovi.forEach(r => { const x = m.c[r.dataset.cvet]; if (x) s[r.dataset.cvet] = x[0] + ':' + Math.max(0, [...r.querySelectorAll('input')].findIndex(i => i.dataset.sr === x[1])); }); postavi(s); } else postavi(JSON.parse(kut.querySelector('[data-sastav]').dataset.sastav)); } }
 kut.classList.add('spremno'); window.__slika = crtaj;

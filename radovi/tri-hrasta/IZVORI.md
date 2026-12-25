@@ -23,3 +23,5 @@ Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene
 | krosnja | https://www.pexels.com/video/serene-oak-tree-in-lush-green-landscape-40382543/ | Pexels License |
 
 Slova: mulish, mulish-latin, philosopher, philosopher-latin (SIL Open Font License, preko @fontsource).
+
+Snimak i fotografije su izvezeni iz originala u punoj rezoluciji. Nastavci: `-m` telefon, bez nastavka laptop, `-v` veliki i gusti ekrani.
