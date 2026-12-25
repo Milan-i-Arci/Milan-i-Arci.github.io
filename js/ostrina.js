@@ -25,7 +25,7 @@ export function ostrina(T, platno, scena, kam, o = {}) {
   const PL = 384;
   function plocice() { const l = []; for (let Y = 0; Y < poz.height; Y += PL) for (let X = 0; X < poz.width; X += PL) l.push([X, Y, Math.min(PL, poz.width - X), Math.min(PL, poz.height - Y)]); return l; }
   function slojevi(d, sp, so, ceo) {
-    if (sp) { o.sloj('pozadina'); deo(0, 0, poz.width, poz.height, sp, px); }
+    if (sp) { velicina(poz.width * Math.max(sp, so), poz.height * Math.max(sp, so), true); o.sloj('pozadina'); deo(0, 0, poz.width, poz.height, sp, px); }
     else if (pozRed.length) { const t = pozRed.shift(); o.sloj('pozadina'); deo(...t, 2, px); if (!ceo) x.drawImage(poz, ...t, ...t); }
     if (sp || ceo) x.drawImage(poz, 0, 0); else for (const r of d) x.drawImage(poz, ...r, ...r);
     o.sloj('predmet'); /* platno taman za najveći deo: Chrome pri svakom prenosu čita celo */ if (!ceo && !sp) velicina(Math.max(...d.map(r => r[2] * so)), Math.max(...d.map(r => r[3] * so)), true); for (const r of d) deo(...r, so);
@@ -59,7 +59,7 @@ export function ostrina(T, platno, scena, kam, o = {}) {
       }
       if (okvir && cist !== znak) { deo(0, 0, platno.width, platno.height, 1); cist = znak; return; }
       if (okvir) { const X = Math.max(0, Math.floor(okvir[0] * K)), Y = Math.max(0, Math.floor(okvir[1] * K)); d = [X, Y, Math.min(platno.width, Math.ceil((okvir[0] + okvir[2]) * K)) - X, Math.min(platno.height, Math.ceil((okvir[1] + okvir[3]) * K)) - Y]; if (d[2] < 1 || d[3] < 1) return; velicina(d[2] * qd, d[3] * qd, true); deo(...d, qd); }
-      else { deo(0, 0, platno.width, platno.height, q); cist = ''; }
+      else { velicina(platno.width * q, platno.height * q, true); deo(0, 0, platno.width, platno.height, q); cist = ''; }
       t = performance.now() - t0; if (razmak < 200) t = Math.max(t, slab ? 0 : razmak - 9);
       if (d) qd = uci(qd, t, .6, 2); else q = uci(q, t, MIN, 1);
       mir = setTimeout(izostri, 140);
