@@ -212,19 +212,5 @@ window.PREVODI={
 "m":["m","p","m","м","m","m"],
 "Fotografije: *":["Photos: *1","Fotók: *1","Fotos: *1","Фотографии: *1","Fotografie: *1","Fotografii: *1"],
 "* (danas)":["* (today)","* (ma)","* (heute)","* (сегодня)","* (dnes)","* (azi)"],
-"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"],
-"Pređi na ponudu":["Skip to products","Ugrás a kínálathoz","Zum Sortiment springen","Перейти к ассортименту","Prejsť na ponuku","Salt la ofertă"],
-"Mapa":["Map","Térkép","Karte","Карта","Mapa","Hartă"],
-"Na meru i u kesici":["By weight and packaged","Kimérve és csomagolva","Lose und abgepackt","На развес и в упаковке","Na váhu aj balené","La cântar și ambalate"],
-"Za posebnu ishranu":["For special diets","Speciális étrendhez","Für besondere Ernährung","Для особого питания","Pre špeciálnu stravu","Pentru diete speciale"],
-"Čajevi i začinsko bilje":["Teas and herbs","Teák és fűszernövények","Tees und Kräuter","Чаи и пряные травы","Čaje a bylinky","Ceaiuri și plante aromatice"],
-"Hleb od integralnog brašna":["Wholemeal bread","Teljes kiőrlésű kenyér","Vollkornbrot","Хлеб из цельнозерновой муки","Celozrnný chlieb","Pâine din făină integrală"],
-"Hladno ceđeno ulje":["Cold-pressed oil","Hidegen sajtolt olaj","Kaltgepresstes Öl","Масло холодного отжима","Olej lisovaný za studena","Ulei presat la rece"],
-"Tofu":["Tofu","Tofu","Tofu","Тофу","Tofu","Tofu"],
-"8–15 h":["8 am–3 pm","8–15 óra","8–15 Uhr","8:00–15:00","8.00 – 15.00","8:00–15:00"],
-"8–12 h":["8 am–12 pm","8–12 óra","8–12 Uhr","8:00–12:00","8.00 – 12.00","8:00–12:00"],
-"Dizajn i izrada:":["Design and build:","Tervezés és kivitelezés:","Design und Umsetzung:","Дизайн и разработка:","Dizajn a realizácia:","Design și realizare:"],
-"Delovi strane":["Page sections","Az oldal részei","Seitenbereiche","Разделы страницы","Časti stránky","Secțiunile paginii"],
-"Zdrava hrana u Somboru: roba na meru, lekovito bilje, organski i bezglutenski proizvodi. Alekse Šantića 11, telefon 025 440 011.":["Health food in Sombor: goods by weight, medicinal herbs, organic and gluten-free products. Alekse Šantića 11, phone 025 440 011.","Egészséges élelmiszerek Zomborban: kimért áru, gyógynövények, bio- és gluténmentes termékek. Alekse Šantića 11., telefon: 025 440 011.","Naturkost in Sombor: lose Ware, Heilkräuter, Bio- und glutenfreie Produkte. Alekse Šantića 11, Telefon 025 440 011.","Здоровое питание в Сомборе: товары на развес, лекарственные травы, органические и безглютеновые продукты. Alekse Šantića 11, телефон 025 440 011.","Zdravá výživa v Sombore: tovar na váhu, liečivé byliny, bio a bezlepkové produkty. Alekse Šantića 11, telefón 025 440 011.","Alimente sănătoase în Sombor: produse la cântar, plante medicinale, produse ecologice și fără gluten. Alekse Šantića 11, telefon 025 440 011."],
-"Na sajtu nema forme i ništa se ne upisuje. Ako nas pozovete, vidimo broj sa kog zovete, kao kod svakog poziva.":["This website has no form and you do not enter anything. If you call us, we see the number you are calling from, as with any call.","Az oldalon nincs űrlap, és semmit sem kell megadnia. Ha felhív minket, látjuk a hívó számot, mint bármely más hívásnál.","Auf dieser Website gibt es kein Formular und Sie geben nichts ein. Wenn Sie uns anrufen, sehen wir Ihre Nummer, wie bei jedem Anruf.","На сайте нет формы, и вводить ничего не нужно. Если вы нам позвоните, мы увидим ваш номер, как при любом звонке.","Na stránke nie je formulár a nič sa nevypĺňa. Ak nám zavoláte, vidíme číslo, z ktorého voláte, ako pri každom hovore.","Pe site nu există formular și nu introduceți nimic. Dacă ne sunați, vedem numărul de la care apelați, ca la orice apel."]
+"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"]
 };
