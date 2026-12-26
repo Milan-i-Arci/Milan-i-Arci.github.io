@@ -255,8 +255,8 @@ dialog.korpa::backdrop{background:rgb(3 6 14/.74)}.korpa form{display:flex;flex-
   .upit[data-zakazi]{grid-template-columns:minmax(0,1fr)}.listic{position:static}
 }
 @media(max-width:820px){
-  .film{align-items:end;min-height:0;background:var(--noc)}.platno{inset:0 0 auto;height:auto;aspect-ratio:4/5}.kadar>*{object-position:50% 50%}.platno::after{background:linear-gradient(0deg,var(--noc) 0,rgb(7 13 28/0) 34%)}
-  .film .t{max-width:none;padding:calc(125vw - 78px) var(--rub) 0}.film h1{font-size:clamp(42px,12.6vw,84px);max-width:none}.price{margin-top:14px}.prica p+p{margin:4px 0 18px}.film .dugme{flex:1 1 auto;padding:0 14px}.birac{position:static;padding:20px var(--rub) 8px;gap:14px}.birac button[data-ide]{flex:1 1 0;font-size:19px}
+  .film{--fv:clamp(290px,calc(100svh - 452px),125vw);align-items:end;min-height:0;background:var(--noc)}.platno{inset:0 0 auto;height:var(--fv)}.kadar>*{object-position:50% 58%}.platno::after{background:linear-gradient(0deg,var(--noc) 0,rgb(7 13 28/0) 34%)}
+  .film .t{max-width:none;padding:calc(var(--fv) - 64px) var(--rub) 0}.film h1{font-size:clamp(42px,12.6vw,84px);max-width:none}.price{margin-top:14px}.prica p+p{margin:4px 0 18px}.film .dugme{flex:1 1 auto;padding:0 14px}.birac{position:static;padding:20px var(--rub) 8px;gap:14px}.birac button[data-ide]{flex:1 1 0;font-size:19px}
   .kuca{grid-template-columns:minmax(0,1fr);background:radial-gradient(90% 34% at 50% 24%,var(--plava-2),transparent),var(--noc);padding-top:44px}.bocica{height:min(122vw,680px)}.kuca .t{margin-top:30px}.harm h3 button{min-height:66px}.piramida div{grid-template-columns:minmax(104px,8.4em) minmax(0,1fr)}
   .vreme{min-height:0}.vreme .t{grid-template-columns:minmax(0,1fr);padding-top:min(74vw,440px)}.slike{bottom:auto;height:min(125vw,740px)}.vreme::after{background:linear-gradient(0deg,rgb(7 13 28) 45%,rgb(7 13 28/.5) 62%,transparent 82%)}
   .dva{grid-template-columns:minmax(0,1fr)}
@@ -266,6 +266,7 @@ dialog.korpa::backdrop{background:rgb(3 6 14/.74)}.korpa form{display:flex;flex-
   .tok{display:block}.tok .okvir{position:relative;top:0;height:112vw;min-height:0;max-height:760px}.tok .t{padding:34px var(--rub) 0}.tok ol{margin-top:22px}.tok li{padding:24px 0}
   .dani{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--rub)*-1);padding:2px var(--rub)}.dani button{flex:0 0 72px}
 }
+@media(max-width:820px) and (max-height:760px){.film h1{font-size:clamp(32px,9.4vw,60px)}.price{margin-top:8px}.prica p+p{margin:2px 0 12px;font-size:16px;line-height:1.35}}
 @media(max-width:560px){.izlog{height:250px}.izlog img{top:44px;height:calc(100% - 82px)}.tag{left:10px;top:10px;font-size:13px}.miris h2{font-size:22px}.kup .dugme{width:100%;padding:0 8px}.miris .cena{font-size:24px}.ml button{padding:0 9px}.neparno .prvi .izlog{height:320px}
   .polica{grid-template-columns:repeat(3,minmax(0,1fr))}.polica button{grid-template-rows:96px auto 1fr;padding-inline:4px}.polica b{font-size:13px}.licno{grid-template-columns:minmax(0,1fr)}.dva-b button{padding:14px}.dva-b b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.slike img,.faze>div,.prica{transform:none}html.js .tok li{opacity:1}@view-transition{navigation:none}}

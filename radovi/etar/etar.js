@@ -136,6 +136,21 @@
     pz.addEventListener('click', function () { hoce = !hoce; stanje(); if (hoce) pusti(); else V[sad].pause(); });
     new IntersectionObserver(function (z) { vidi = z[0].isIntersecting; if (vidi) pusti(); else V[sad].pause(); }, { threshold: .15 }).observe(k);
     document.addEventListener('visibilitychange', function () { if (document.hidden) V[sad].pause(); else pusti(); });
+    /* telefon: snimak zauzme tačno onoliko koliko ostane, da naslov i dugme stanu iznad donje trake */
+    var traka = $$('body > *').filter(function (e) { var s = getComputedStyle(e); return s.position === 'fixed' && s.bottom === '0px' && e.offsetHeight > 40 && e.offsetHeight < 130; })[0];
+    function vrhU(e) { var y = 0; while (e && e !== k) { y += e.offsetTop; e = e.offsetParent; } return y; }
+    function visina() {
+      if (innerWidth > 820) return;
+      var h = vrhU($('h1', k)), kraj = 0;
+      P.forEach(function (e) { var d = $('.dugme', e); kraj = Math.max(kraj, vrhU(d) + d.offsetHeight - h); });
+      var ima = document.documentElement.clientHeight - (traka ? traka.offsetHeight : 0) - (k.getBoundingClientRect().top + scrollY) - kraj - 14 + 64;
+      k.style.setProperty('--fv', Math.round(Math.max(230, Math.min(ima, innerWidth * 1.25))) + 'px');
+    }
+    var sir = innerWidth, vis = innerHeight; visina();
+    addEventListener('resize', function () { if (innerWidth !== sir || Math.abs(innerHeight - vis) > 130) { sir = innerWidth; vis = innerHeight; visina(); } });
+    addEventListener('load', visina); if (document.fonts) document.fonts.ready.then(visina);
+    new MutationObserver(function () { setTimeout(visina, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
     /* spora veza: dok snimak ne stigne, stoji fotografija */
     setTimeout(function () { if (sad === 0 && hoce && !V[0].currentTime) { slika(0); K[0].classList.add('mirno'); } }, 2200);
     stanje(); if (!hoce) mir(0); else { K[0].classList.add('vidi'); spremi(0); } K[0].classList.add('vidi');
