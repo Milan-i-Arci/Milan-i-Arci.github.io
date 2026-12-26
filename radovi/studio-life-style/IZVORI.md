@@ -1,14 +1,18 @@
-# Izvori za studio-life-style
+# Izvori fotografija: studio-life-style
 
-Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene u WebP.
+Sve sa Pexels-a (Pexels License, navođenje autora nije obavezno): `https://www.pexels.com/photo/<id>/`
 
-| Fajl | Izvor | Licenca |
+| Fajl | Šta je | ID |
 |---|---|---|
-| sala | https://www.pexels.com/photo/gym-interior-17227607/ | Pexels License |
-| vezba-1 | https://www.pexels.com/photo/photo-of-woman-using-dumbbells-3757943/ | Pexels License |
-| vezba-2 | https://www.pexels.com/photo/crop-athletes-stretching-resistance-loops-during-training-7479763/ | Pexels License |
-| vezba-3 | https://www.pexels.com/photo/women-working-out-in-the-room-6516212/ | Pexels License |
-| oprema-3 | https://www.pexels.com/photo/kettlebells-on-the-floor-8612034/ | Pexels License |
-| oprema-2 | https://www.pexels.com/photo/gym-equipments-on-the-floor-8155100/ | Pexels License |
+| uvod, uvod-tel | dve žene u čučnju (pozadina produžena ulevo) | 6516212 |
+| pon | podizanje kolena | 6516214 |
+| uto | sklek | 6516164 |
+| sre | bočni izdržaj | 6516162 |
+| cet | obrnuti izdržaj | 6516198 |
+| pet | penjač | 6516165 |
+| sipka | hvatanje šipke | 4944313 |
+| traka | žuta elastična traka | 6516209 |
+| torba | patike, bučice i prostirka | 3927387 |
+| sala | svetla sala sa spravama | 17227607 |
 
-Slova: raleway, raleway-latin (SIL Open Font License, preko @fontsource).
+Slova: Geologica (SIL OFL).
