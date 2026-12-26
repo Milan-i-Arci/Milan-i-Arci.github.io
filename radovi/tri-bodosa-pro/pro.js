@@ -268,7 +268,7 @@
       var tekst = 'Dobar dan, ' + (proslava ? 'zanima me proslava.' : 'želim sto.') + '\n' +
         'Kada: ' + dani[new Date(e.datum.value + 'T12:00:00Z').getUTCDay()] + ' ' + +d[2] + '. ' + +d[1] + '. ' + d[0] + '. u ' + e.vreme.value + '\n' +
         'Broj osoba: ' + +e.osoba.value + '\nKutak: ' + k + '\nIme: ' + e.ime.value.trim() + '\nTelefon: ' + e.tel.value.trim() + (nap ? '\nNapomena: ' + nap : '') +
-        (sr ? '' : '\nJezik gosta: ' + (TB.jezik === 'en' ? 'engleski' : 'mađarski'));
+        (sr ? '' : '\nJezik gosta: ' + { en: 'engleski', hu: 'mađarski', de: 'nemački', ru: 'ruski', sk: 'slovački', ro: 'rumunski' }[TB.jezik]);
       $('pre', spremno).textContent = tekst; spremno.hidden = false; spremno.focus({ preventScroll: true });
       spremno.scrollIntoView({ block: 'nearest', behavior: mirno ? 'auto' : 'smooth' });
       var mejl = ev.submitter && ev.submitter.value === 'mejl';

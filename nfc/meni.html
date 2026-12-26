@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden}
 #st:active{cursor:grabbing}
 #st:focus-visible{box-shadow:inset 0 0 0 3px #141414}
 /* slika stoji dok se 3D ne učita i ostaje ako telefon nema WebGL */
-#st{background-image:url(scena-svetla.webp)}.tamna #st{background-image:url(scena-tamna.webp)}
+#st{background-image:var(--sv)}.tamna #st{background-image:var(--ta)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}
 canvas.ima{opacity:1}
 </style>
@@ -21,6 +21,8 @@ canvas.ima{opacity:1}
 </head>
 <body>
 <div id="st" tabindex="0" role="img" aria-label="3D model stola: pločica sa QR kodom za meni na ivici i stalak za recenzije u sredini. Prevucite da okrenete."></div>
+<script src="jezik.js"></script>
+<script>(function(){function s(){var j=NFC.nastavak();document.getElementById("st").style.setProperty("--sv","url(scena-svetla"+j+".webp)");document.getElementById("st").style.setProperty("--ta","url(scena-tamna"+j+".webp)")}s();NFC.naPromenu(s)})()</script>
 <script type="module">
 /* Sve mere su u centimetrima, y ide nagore. Slike: plocica-*.webp (meni), recenzije-*.webp (stalak), sto-*.webp, pod-*.webp. */
 import * as T from './three.js';
@@ -78,7 +80,7 @@ for(const s of[1,-1]){const o=dodaj(new T.PlaneGeometry(...A6),mRec,0,sy+A6[1]/2
 
 function boja(b){const c=BOJE[b];document.documentElement.className=b==='tamna'?'tamna':'';
   mPod.map=slika(c.pod,18);mSto.map=slika(c.sto,1/58);mSto.map.offset.set(.5,.5);mKant.color.set(c.kant);mNoga.color.set(c.noga);mIvica.color.set(c.ivica);
-  mPloc.map=slika('plocica-'+b);mRec.map=slika('recenzije-'+b);S.fog.color.set(c.magla);S.background=new T.Color(c.magla);
+  mPloc.map=slika('plocica-'+b+NFC.nastavak());mRec.map=slika('recenzije-'+b+NFC.nastavak());S.fog.color.set(c.magla);S.background=new T.Color(c.magla);
   S.environmentIntensity=b==='tamna'?.34:.3;if(sporo){nebo.color.setRGB(...NEBO[b][0]);nebo.groundColor.setRGB(...NEBO[b][1]);nebo.intensity=1;mRec.color.setScalar(1.35);mKant.color.multiplyScalar(1.15);mNoga.color.multiplyScalar(.55)}sun.intensity=b==='tamna'?2.5:1.75;
   for(const m of[mPod,mSto,mKant,mPloc,mRec])m.needsUpdate=true;r.shadowMap.needsUpdate=true;crtaj()}
 
@@ -100,6 +102,7 @@ function pogled(p){cilj=kopija(POG[p]);const o=2*Math.PI;cilj.u+=Math.round((c.u
 function okreni(du,dn){if(cilj){c=kopija({...c,s:cilj.s,v:cilj.v,m:cilj.m});cilj=null}c.u+=du;c.n=Math.max(.3,Math.min(1.45,c.n+dn));kretanje();crtaj()}
 
 c=kopija(POG[P.get('p')==='blizu'?'blizu':'sto']);boja(P.get('v')==='night'?'tamna':'svetla');
+NFC.naPromenu(()=>boja(document.documentElement.className==='tamna'?'tamna':'svetla'));
 new ResizeObserver(()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;sirina=w;visina=h;velicina();K.aspect=w/h;K.updateProjectionMatrix();crtaj()}).observe(st);
 let vuce=false,mis=false,px=0,py=0;
 st.addEventListener('pointerdown',e=>{vuce=true;mis=e.pointerType==='mouse';px=e.clientX;py=e.clientY;try{st.setPointerCapture(e.pointerId)}catch(x){}});
