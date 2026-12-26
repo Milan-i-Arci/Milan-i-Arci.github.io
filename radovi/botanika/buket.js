@@ -33,7 +33,7 @@
     var c = Math.ceil(Math.log(sir / 24) / .16), w = Math.round(24 * Math.exp(c * .16)); if (w >= im.width * .92) return im;
     var m = im.mali || (im.mali = {}); if (m[w]) return m[w]; var p = document.createElement('canvas'); p.width = w; p.height = Math.round(im.height * w / im.width); var x = p.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, p.width, p.height); return (m[w] = p);
   }
-  var STEP = [1, .8, .65, .52];
+  var STEP = [1, .8, .65];
   function Buket(platno, o) {
     o = o || {}; var X = platno.getContext('2d'), W = 0, H = 0, G = 1, puna = Math.min(devicePixelRatio || 1, 2), stv = [], hart = 'krem', vidi = o.hartija !== false ? 1 : 0;
     var S = { u: o.ugao || .3, n: 0, k: .8, h: vidi }, C = { u: o.ugao || .3, n: 0, k: .8, h: vidi }, traje = 0, zadnje = 0, spor = 0, brz = 0, step = 0, kret = false, oznaka = 0;
