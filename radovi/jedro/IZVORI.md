@@ -7,7 +7,6 @@ Fotografije su ilustrativne i ne prikazuju firmu. Slike su smanjene i prebačene
 | film/s0 i prelaz | https://www.pexels.com/photo/7140292/ | Pexels License |
 | film/s1 i prelaz | https://www.pexels.com/photo/28446449/ | Pexels License |
 | film/s2 i prelaz | https://www.pexels.com/photo/2584451/ | Pexels License |
-| rostilj | https://www.pexels.com/photo/8352777/ | Pexels License |
 | most | https://www.pexels.com/photo/32548047/ | Pexels License |
 | j-corba | https://www.pexels.com/photo/26586564/ | Pexels License |
 | j-dvoje | https://www.pexels.com/photo/7140287/ | Pexels License |

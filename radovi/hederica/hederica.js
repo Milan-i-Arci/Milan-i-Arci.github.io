@@ -33,11 +33,19 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('otvoren')) { otvori(false); b.focus(); } });
   }
 
-  /* --- Slike se otkriju kad uđu u ekran; prelaz uvek ide do kraja */
-  function otkrivanje() {
+  /* --- Cveće iznikne iz luka kad uđe u ekran; prelaz uvek ide do kraja */
+  function nicanje() {
     if (mirno || !window.IntersectionObserver) return;
-    var o = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('ceka-pogled'); o.unobserve(x.target); } }); }, { threshold: .2 });
-    $$('[data-otkrij]').forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight * .9) { e.classList.add('ceka-pogled'); o.observe(e); } });
+    var o = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('ceka'); o.unobserve(x.target); } }); }, { threshold: .15 });
+    $$('[data-nikni]').forEach(function (e) { e.classList.add('ceka'); o.observe(e); });
+  }
+
+  /* --- Povodi: slika prati stavku pod mišem ili tastaturom */
+  function povodi() {
+    var l = $$('.povodi li'); if (!l.length) return;
+    function izaberi(e) { l.forEach(function (x) { x.classList.toggle('na', x === e); }); }
+    l.forEach(function (e) { e.addEventListener('pointerenter', function () { izaberi(e); }); e.addEventListener('focusin', function () { izaberi(e); }); });
+    izaberi(l[0]);
   }
 
   /* --- Filter: dugmad [data-filter] i stavke [data-grupa] (jedna ili više grupa, odvojene razmakom) */
@@ -47,10 +55,11 @@
       if (!dug.some(function (b) { return b.dataset.filter === f; })) f = 'sve';
       dug.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f); });
       sve.forEach(function (l) { l.hidden = f !== 'sve' && l.dataset.grupa.split(' ').indexOf(f) < 0; l.classList.remove('prvi'); });
-      /* red je uvek pun: broj kolona prema broju stavki, a prva se raširi ako nešto fali */
-      var v = sve.filter(function (l) { return !l.hidden; }), n = v.length, k = [5, 4, 3].filter(function (x) { return n % x === 0; })[0] || Math.min(4, n), m = v[0].parentNode;
-      if (n < 3) k = n; m.style.setProperty('--k', k); v[0].style.setProperty('--p', n % k ? k - n % k + 1 : 1);
-      v[0].classList.add('prvi'); m.classList.toggle('neparno', n % 2 === 1);
+      /* red je uvek pun: u tri kolone prva stavka se raširi na mesta koja bi ostala prazna */
+      var v = sve.filter(function (l) { return !l.hidden; }), n = v.length, p = n % 3 ? 4 - n % 3 : 1;
+      sve.forEach(function (l) { l.classList.remove('sirok', 'dvoje'); });
+      v[0].style.setProperty('--p', p); v[0].classList.add('prvi'); v[0].classList.toggle('sirok', p > 1 || n % 2 === 1); v[0].classList.toggle('dvoje', p === 2);
+      v[0].parentNode.classList.toggle('neparno', n % 2 === 1);
     }
     dug.forEach(function (b) { b.addEventListener('click', function () { primeni(b.dataset.filter); }); });
     primeni(new URLSearchParams(location.search).get('grupa') || 'sve');
@@ -99,30 +108,46 @@
     });
   }
 
-  osvezi(); zaglavlje(); filter(); upit(); otkrivanje();
+  osvezi(); zaglavlje(); filter(); upit(); povodi(); nicanje();
   setInterval(osvezi, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 
-  /* --- Bršljan: loza raste kad uđe u ekran i uvek izraste do kraja. v = uspravno, h = vodoravno */
-  var LIST = 'M0 0C-7-3-13-10-12-19c5 2 8 4 9 7-2-7-1-14 3-20 4 6 5 13 3 20 1-3 4-5 9-7 1 9-5 16-12 19z', NS = 'http://www.w3.org/2000/svg';
+  /* --- Bršljan: raste kad uđe u ekran i uvek izraste do kraja.
+     data-loza="od do": uz ivicu luka ili slike, 0 = dole levo, 1 = dole desno. data-brsljan: vodoravna loza. */
+  var LEVO = 'M0 0C-5 5-12 5-15 1C-16-2-15-5-13-7C-19-8-25-13-27-19C-20-19-14-20-10-22C-10-29-5-36 0-42Z',
+    DESNO = 'M0 0C5 5 12 5 15 1C16-2 15-5 13-7C19-8 25-13 27-19C20-19 14-20 10-22C10-29 5-36 0-42Z',
+    ZILE = 'M0 0V-34M0-2L19-16M0-2L-19-16M0-1L10 1M0-1L-10 1', NS = 'http://www.w3.org/2000/svg';
+  function el(ime, a, u) { var e = document.createElementNS(NS, ime); for (var k in a) e.setAttribute(k, a[k]); if (u) u.appendChild(e); return e; }
+  function ivica(w, v, r) { r = Math.min(r, w / 2, v); return 'M0 ' + v + 'V' + r + 'A' + r + ' ' + r + ' 0 0 1 ' + r + ' 0H' + (w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + w + ' ' + r + 'V' + v; }
   function loza(k, odmah) {
-    var w = k.clientWidth, v = k.clientHeight, u = k.dataset.brsljan === 'v', d = u ? v : w, sir = u ? w : v, t = [], n = Math.max(3, Math.round(d / 120)), i;
-    if (!w || !v) return;
-    for (i = 0; i <= n; i++) { var a = d * i / n, b = sir * (.5 + (i % 2 ? .17 : -.17) * (1 + .5 * Math.sin(i * 2.3))); t.push(u ? [b, v - a] : [a, b]); }
-    var p = 'M' + t[0], m;
-    for (i = 1; i <= n; i++) { m = u ? (t[i - 1][1] + t[i][1]) / 2 : (t[i - 1][0] + t[i][0]) / 2; p += u ? 'C' + [t[i - 1][0], m, t[i][0], m, t[i][0], t[i][1]] : 'C' + [m, t[i - 1][1], m, t[i][1], t[i][0], t[i][1]]; }
-    var s = document.createElementNS(NS, 'svg'); s.setAttribute('width', w); s.setAttribute('height', v); s.setAttribute('viewBox', '0 0 ' + w + ' ' + v);
-    var st = document.createElementNS(NS, 'path'); st.setAttribute('d', p); st.setAttribute('class', 'stabljika'); s.appendChild(st); k.textContent = ''; k.appendChild(s);
-    var du = st.getTotalLength(), br = Math.round(du / 34); st.style.setProperty('--d', du);
-    for (i = 1; i <= br; i++) {
-      var x = st.getPointAtLength(du * i / br), y = st.getPointAtLength(Math.max(0, du * i / br - 2)), ug = Math.atan2(x.y - y.y, x.x - y.x) * 57.3 + 90, str = i % 2 ? 1 : -1;
-      var g = document.createElementNS(NS, 'g'), l = document.createElementNS(NS, 'path'), r = i === br ? 0 : str * (48 + i * 37 % 34);
-      g.setAttribute('transform', 'translate(' + x.x.toFixed(1) + ' ' + x.y.toFixed(1) + ') rotate(' + (ug + r).toFixed(1) + ') scale(' + (.72 + i * 29 % 50 / 100).toFixed(2) + ')');
-      l.setAttribute('d', LIST); l.setAttribute('class', 'list l' + i % 3); l.style.setProperty('--k', (i / br * 2.2).toFixed(2) + 's'); g.appendChild(l); s.appendChild(g);
+    var w = k.clientWidth, v = k.clientHeight, i; if (!w || !v) return;
+    var star = $('.loza', k); if (star) star.remove();
+    var s = el('svg', { 'class': 'loza', 'aria-hidden': 'true' }), put = el('path', {}), od = 0, do_ = 1, uz = k.hasAttribute('data-loza'), tacke = [];
+    if (uz) {
+      var g0 = k.dataset.loza.split(' '), r = getComputedStyle(k, k.classList.contains('luk') ? '::before' : null).borderTopLeftRadius;
+      put.setAttribute('d', ivica(w, v, r.indexOf('%') > 0 ? parseFloat(r) / 100 * w : parseFloat(r))); od = +g0[0]; do_ = +g0[1];
+    } else put.setAttribute('d', 'M0 ' + v / 2 + 'H' + w);
+    var L = put.getTotalLength(), a = L * od, d = L * (do_ - od), n = Math.max(6, Math.round(d / 26)), mera = Math.max(.62, Math.min(1.15, (uz ? w : 520) / 420));
+    for (i = 0; i <= n; i++) {
+      var x = put.getPointAtLength(a + d * i / n), y = put.getPointAtLength(Math.min(L, a + d * i / n + 1)), z = put.getPointAtLength(Math.max(0, a + d * i / n - 1)),
+        u = Math.atan2(y.y - z.y, y.x - z.x), t = (Math.sin(i * .9) * 7 + Math.sin(i * .37) * 5) * mera;
+      tacke.push([x.x + Math.sin(u) * t, x.y - Math.cos(u) * t]);
     }
-    k.classList.toggle('izraslo', !!odmah);
+    var p = 'M' + tacke[0];
+    for (i = 1; i < n; i++) p += 'Q' + tacke[i] + ' ' + [(tacke[i][0] + tacke[i + 1][0]) / 2, (tacke[i][1] + tacke[i + 1][1]) / 2];
+    var st = el('path', { d: p, 'class': 'stabljika' }, s), du = st.getTotalLength(), br = Math.round(du / (27 * mera)); st.style.setProperty('--d', du);
+    for (i = 1; i <= br; i++) {
+      var q = st.getPointAtLength(du * i / br), q0 = st.getPointAtLength(Math.max(0, du * i / br - 2)), ug = Math.atan2(q.y - q0.y, q.x - q0.x) * 57.3 + 90,
+        kr = i === br ? 0 : (i % 2 ? 1 : -1) * (46 + i * 37 % 42), vel = mera * (.55 + i * 29 % 50 / 100) * (1 - .35 * i / br),
+        g = el('g', { transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (ug + kr).toFixed(1) + ') scale(' + vel.toFixed(2) + ')' }, s),
+        l = el('g', { 'class': 'list l' + i * 7 % 3 }, g);
+      l.style.setProperty('--k', (i / br * 2.3).toFixed(2) + 's');
+      el('path', { 'class': 'z', d: 'M0 0V-9' }, l); var c = el('g', { transform: 'translate(0 -9)' }, l);
+      el('path', { 'class': 'a', d: LEVO }, c); el('path', { 'class': 'p', d: DESNO }, c); el('path', { 'class': 'z', d: ZILE }, c);
+    }
+    k.appendChild(s); k.classList.toggle('izraslo', !!odmah);
   }
-  var loze = $$('[data-brsljan]');
+  var loze = $$('[data-brsljan],[data-loza]');
   loze.forEach(function (k) { loza(k, mirno); });
   if (!mirno && window.IntersectionObserver) {
     var ol = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('raste'); ol.unobserve(x.target); } }); }, { threshold: .1 });
