@@ -256,5 +256,6 @@ window.PREVODI={
 "* buket, *":["* bouquet, *","* csokor, *","* Strauß, *","* букет, *","* kytica, *","Buchet *, *"],
 "Izaberi *":["Choose *","Ezt választom: *","* wählen","Выбрать *","Vybrať *","Alege *"],
 "* (danas)":["* (today)","* (ma)","* (heute)","* (сегодня)","* (dnes)","* (azi)"],
-"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"]
+"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"],
+"Poklon setovi i korpe za svaku priliku u Dositejevoj ulici u Somboru. Izaberite gotov set ili složite svoj poklon.":["Gift sets and baskets for every occasion, on Dositejeva Street in Sombor. Choose a ready-made set or put together your own.", "Ajándékszettek és kosarak minden alkalomra Zomborban, a Dositejeva utcában. Válasszon kész szettet, vagy állítsa össze a sajátját.", "Geschenksets und Körbe für jeden Anlass in der Dositejeva-Straße in Sombor. Wählen Sie ein fertiges Set oder stellen Sie Ihr eigenes zusammen.", "Подарочные наборы и корзины для любого случая на улице Доситеева в Сомборе. Выберите готовый набор или соберите свой подарок.", "Darčekové sety a koše na každú príležitosť na Dositejevej ulici v Sombore. Vyberte si hotový set alebo si zostavte vlastný darček.", "Seturi și coșuri cadou pentru orice ocazie, pe strada Dositejeva din Sombor. Alegeți un set gata făcut sau compuneți-vă propriul cadou."]
 };

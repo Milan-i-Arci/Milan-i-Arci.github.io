@@ -360,3 +360,5 @@ body{overflow-x:clip}
 .works--puni>.work:nth-child(odd):last-child p{grid-area:4/2}
 }
 .hero h1{text-wrap:balance}
+/* na telefonu svilene linije prolaze ispod teksta, pa su bleđe da se tekst čita */
+@media(max-width:700px){.contact canvas{opacity:.5}.contact p{color:#DAD8D2}}
