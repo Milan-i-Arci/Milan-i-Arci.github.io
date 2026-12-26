@@ -111,3 +111,6 @@ footer{background:var(--bor2);color:#dfeae6;padding:clamp(34px,4vw,60px) var(--r
 .adresa .stanje::before{background:#b0a07a}.adresa .stanje.otv::before{background:#2f8f5b}
 .traka .dugme{min-width:0}@media(max-width:350px){.traka .dugme svg{display:none}}
 @media(max-width:820px){.traka{display:flex}.traka .dugme{flex:1 1 auto;min-width:0;padding:0 8px;gap:6px;white-space:nowrap}}@media(max-width:400px){.traka .dugme{font-size:15px}.traka .dugme svg{width:18px;height:18px}}
+/* duži jezici: na užem laptopu dugme iz zaglavlja se sklanja, Kontakt ostaje u meniju */
+.vrh .cta{white-space:nowrap}
+@media(min-width:1081px) and (max-width:1420px){html:not([lang^=sr]) .vrh .cta{display:none}html:not([lang^=sr]) #nav{gap:13px;font-size:15.5px}}

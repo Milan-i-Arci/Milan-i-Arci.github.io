@@ -139,3 +139,6 @@ footer{background:var(--mrak-2);color:#d5e6ea;padding:clamp(38px,4vw,64px) var(-
 @media(min-width:1200px){.karta{columns:3;column-gap:clamp(36px,4vw,72px)}}
 @media(max-width:340px){.logo{font-size:29px}.logo svg{width:26px}}
 @media(max-width:820px){.s-index .snimak::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(196,225,233,.82) 56%,rgba(196,225,233,.9))}}
+.vrh nav a,.vrh .dugme{white-space:nowrap}
+@media(min-width:1001px) and (max-width:1180px){.vrh{gap:12px}.vrh nav{gap:12px;font-size:16px}.vrh .logo{font-size:28px}.vrh .cta{padding:0 26px 0 14px;font-size:16px}}
+@media(min-width:1001px){.s-index .vrh .jezik__b{background:rgba(255,255,255,.55)}}

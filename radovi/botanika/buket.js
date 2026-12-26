@@ -1,126 +1,114 @@
-/* Buket u 3D: cvet po cvet. Latice su izračunate, pa nema modela koji se učitavaju. Crta se samo kad se nešto pomeri. */
-import * as T from '../../js/tri-d.js';
-import { ostrina } from '../../js/ostrina.js';
-const kut = document.querySelector('[data-buket]'), platno = kut.querySelector('canvas'), MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let zrno = 11; const rnd = () => (zrno = (zrno * 16807) % 2147483647) / 2147483647, iz = (a, b) => a + rnd() * (b - a);
-const PI = Math.PI;
-
-/* jedna latica: ide duž luka od ugla a0 do a1 (0 = pravo gore, PI/2 = vodoravno), širina po obliku, ivice povijene */
-function latica(o) {
-  const nu = o.nu || 4, nv = o.nv || 5, p = [], b = [], pt = [];
-  let r = o.r || .02, h = o.h || 0; const dl = o.l / nv;
-  for (let j = 0; j <= nv; j++) {
-    const v = j / nv, a = o.a0 + (o.a1 - o.a0) * Math.pow(v, o.p || 1.3); if (j) { r += Math.sin(a) * dl; h += Math.cos(a) * dl; }
-    const w = o.w * Math.pow(Math.sin(PI * Math.min(1, .1 + v * (o.vrh || .82))), o.puno || .7), red = [];
-    for (let i = 0; i <= nu; i++) {
-      const u = i / nu * 2 - 1, R = Math.max(Math.abs(r), .05), obim = o.obavij || 0, t = u * w / R;
-      let x = Math.sin(t) * R * obim + u * w * (1 - obim), z = (Math.cos(t) * r) * obim + r * (1 - obim), y = h;
-      const c = (o.cup || 0) * u * u * w; z -= Math.cos(a) * c; y += Math.sin(a) * c;
-      y += (o.talas || 0) * Math.sin(u * 5 + o.i * 1.7) * v * v * w; y -= (o.brazda || 0) * (1 - Math.abs(u)) * w * v;
-      red.push([x, y, z, (o.t0 ?? .55) + ((o.t1 ?? 1) - (o.t0 ?? .55)) * Math.pow(v, .8)]);
-    }
-    pt.push(red);
+/* Buket od pravih fotografija cveća, složen u prostoru. Svaki cvet ima mesto na kupoli, a hartija, mašna i
+   stabljike su unapred iscrtani iz 36 uglova. Crta se samo kad se nešto pomeri, bez grafičke kartice. */
+(function () {
+  var PI = Math.PI, VEZ = -1.75, VIS = 4.3, CY = -1, NF = 36, RAD = PI / 180;
+  var MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* p = koliko mesta zauzima, d = veličina fotografije, z = koliko viri, s = spljošti kad je sa strane, m = uspravan cvet */
+  var CVET = {
+    ruza: { p: .5, d: .86, z: .02 }, ranunkulus: { p: .48, d: .80, z: .03 }, bozur: { p: .64, d: 1.10, z: 0 }, lala: { p: .42, d: 1.06, z: .1, m: 1 },
+    gerber: { p: .56, d: .94, z: .06 }, anemona: { p: .52, d: .85, z: .07 }, hortenzija: { p: .74, d: 1.30, z: -.02 }, ljiljan: { p: .66, d: 1.22, z: .13 },
+    gipsofila: { p: .3, d: 1.0, z: .3, m: 1 }, eukaliptus: { p: .3, d: 1.5, z: .3, m: 1 }
+  };
+  var BOJA = { crvena: 'crvena', roze: 'roze', breskva: 'breskva', bela: 'bela', 'žuta': 'zuta', bordo: 'bordo', 'ljubičasta': 'ljubicasta', 'narandžasta': 'narandzasta', plava: 'plava' };
+  var slike = {};
+  function slika(put, gotovo) {
+    var s = slike[put]; if (!s) { s = slike[put] = new Image(); s.decoding = 'async'; s.cekaju = []; s.onload = function () { var ima = function () { s.ok = true; s.cekaju.splice(0).forEach(function (f) { f(); }); }; s.decode ? s.decode().then(ima, ima) : ima(); }; s.src = put; }
+    if (!s.ok && gotovo && s.cekaju.indexOf(gotovo) < 0) s.cekaju.push(gotovo); return s;
   }
-  const c = Math.cos(o.ugao), s = Math.sin(o.ugao), dod = q => { p.push(q[0] * c + q[2] * s, q[1], q[2] * c - q[0] * s); b.push(q[3], q[3], q[3]); };
-  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const A = pt[j][i], B = pt[j][i + 1], C = pt[j + 1][i], D = pt[j + 1][i + 1]; [A, B, C, B, D, C].forEach(dod); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(b, 3));
-  return T.mergeVertices ? T.mergeVertices(g) : g;
-}
-/* glatke normale: isti položaj = ista normala unutar latice */
-function glatko(g) {
-  g.computeVertexNormals(); const P = g.attributes.position, N = g.attributes.normal, m = new Map(), k = i => Math.round(P.getX(i) * 4000) + '_' + Math.round(P.getY(i) * 4000) + '_' + Math.round(P.getZ(i) * 4000);
-  for (let i = 0; i < P.count; i++) { const q = k(i), e = m.get(q) || [0, 0, 0]; e[0] += N.getX(i); e[1] += N.getY(i); e[2] += N.getZ(i); m.set(q, e); }
-  for (let i = 0; i < P.count; i++) { const e = m.get(k(i)), l = Math.hypot(...e) || 1; N.setXYZ(i, e[0] / l, e[1] / l, e[2] / l); } return g;
-}
-const prsten = (n, o, f = 0) => { const r = []; for (let i = 0; i < n; i++) r.push(glatko(latica({ ...o, i, ugao: (i + f) / n * PI * 2 + iz(-.08, .08), l: o.l * iz(.94, 1.06), a1: o.a1 + iz(-.08, .08) }))); return r; };
-const obojen = (g, r, gg, b) => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([r, gg, b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; };
-const lopta = (r, d = 1) => new T.IcosahedronGeometry(r, d), cev = (a, b, r, r2 = r) => { const v = b.clone().sub(a), l = v.length(), g = new T.CylinderGeometry(r2, r, l, 5, 1, true); g.translate(0, l / 2, 0); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize())); g.translate(a.x, a.y, a.z); return g; };
-const V = (x, y, z) => new T.Vector3(x, y, z);
+  function Buket(platno, o) {
+    o = o || {}; var X = platno.getContext('2d'), W = 0, H = 0, G = 1, puna = Math.min(devicePixelRatio || 1, 2), stv = [], hart = 'krem', vidi = o.hartija !== false ? 1 : 0;
+    var S = { u: o.ugao || .3, n: 0, k: .8, h: vidi }, C = { u: o.ugao || .3, n: 0, k: .8, h: vidi }, traje = 0, zadnje = 0, spor = 0, oznaka = 0;
+    var kreni = function () { if (!traje && W) { traje = 1; zadnje = 0; requestAnimationFrame(korak); } };
+    function sprajt(st) { var ime = st.v === 'eukaliptus' ? 'eukaliptus-' + (1 + st.r % 2) : st.v + '-' + st.b; return slika('img/c/' + ime + '.webp', kreni); }
+    function rnd(i, j) { var x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); }
 
-/* svaki cvet: latice (boji ih izabrana boja) i ostalo (svoje boje). v = prečnik glave, z = koliko viri */
-const CVET = {
-  ruza: { v: .5, z: 0, f: () => [[...prsten(3, { l: .42, w: .17, a0: .12, a1: -.35, r: .05, obavij: 1, h: 0, t0: .35, t1: .72 }), ...prsten(4, { l: .43, w: .22, a0: .3, a1: -.2, r: .09, obavij: 1, t0: .35, t1: .82 }, .4), ...prsten(5, { l: .44, w: .25, a0: .55, a1: .05, r: .1, obavij: .9, t0: .4, t1: .9 }, .2), ...prsten(5, { l: .46, w: .28, a0: .75, a1: .75, r: .1, obavij: .7, p: 2.4, t0: .45 }, .6), ...prsten(6, { l: .5, w: .3, a0: .95, a1: 1.75, r: .09, obavij: .5, p: 3, t0: .5 }, .1)], casica(.13)] },
-  bozur: { v: .62, z: 0, f: () => { const l = []; [[5, .1, -.5, .3], [7, .35, -.35, .36], [9, .6, -.1, .42], [10, .85, .3, .46]].forEach(([n, a, b, d], k) => l.push(...prsten(n, { l: d, w: .15, a0: a, a1: b, r: .03 + k * .03, cup: .25, talas: .35, nu: 5, t0: .55, t1: .86 + k * .05 }, k * .37))); l.push(...prsten(8, { l: .56, w: .27, a0: 1.05, a1: .85, r: .1, cup: .4, talas: .12, t0: .6 }, .2), ...prsten(8, { l: .58, w: .28, a0: 1.3, a1: 1.35, r: .1, cup: .3, talas: .12, t0: .6 }, .7)); return [l, casica(.14)]; } },
-  ranunkulus: { v: .5, z: .02, f: () => { const l = []; for (let k = 0; k < 7; k++) l.push(...prsten(5 + k, { l: .2 + k * .042, w: .1 + k * .024, a0: .5 + k * .15, a1: -.75 + k * .2, r: .02 + k * .028, obavij: .9, nv: 4, nu: 3, t0: .5, t1: .68 + k * .05 }, k * .43)); return [l, [obojen(lopta(.055).translate(0, .15, 0), .35, .5, .16), ...casica(.12)]]; } },
-  lala: { v: .42, z: .1, f: () => [[...prsten(3, { l: .62, w: .21, a0: .95, a1: -.42, r: .03, obavij: .85, p: .7, vrh: .9, nv: 7, t0: .55 }), ...prsten(3, { l: .62, w: .23, a0: 1.05, a1: -.34, r: .035, obavij: .85, p: .7, vrh: .9, nv: 7, t0: .5 }, .5)], []] },
-  gerber: { v: .6, z: .04, f: () => [[...prsten(15, { l: .3, w: .045, a0: 1.05, a1: 1.3, r: .1, h: .07, nu: 2, nv: 3, vrh: .8, puno: .4, brazda: .3, t0: .5, t1: .85 }), ...prsten(21, { l: .47, w: .062, a0: 1.25, a1: 1.55, r: .1, h: .05, nu: 2, nv: 4, vrh: .78, puno: .4, brazda: .3, t0: .6 }, .5), ...prsten(21, { l: .5, w: .064, a0: 1.4, a1: 1.68, r: .1, h: .02, nu: 2, nv: 4, vrh: .78, puno: .4, brazda: .3, t0: .5, t1: .92 })], [obojen(new T.SphereGeometry(.15, 14, 6, 0, PI * 2, 0, PI / 2).scale(1, .5, 1).translate(0, .06, 0), .24, .12, .07), ...Array.from({ length: 26 }, (_, i) => obojen(lopta(.02, 0).translate(Math.cos(i / 26 * PI * 2) * .13, .11, Math.sin(i / 26 * PI * 2) * .13), .85, .66, .25)), ...casica(.13)]] },
-  anemona: { v: .56, z: .03, f: () => [[...prsten(5, { l: .46, w: .24, a0: 1, a1: .95, r: .05, cup: .35, t0: .62 }), ...prsten(6, { l: .5, w: .25, a0: 1.2, a1: 1.25, r: .05, cup: .3, t0: .6 }, .5)], [obojen(lopta(.085, 2).translate(0, .1, 0), .07, .04, .12), ...Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, r = .12 + (i % 3) * .022; return obojen(lopta(.016, 0).translate(Math.cos(a) * r, .11 - (i % 3) * .01, Math.sin(a) * r), .09, .05, .16); })]] },
-  hortenzija: { v: .72, z: 0, f: () => { const l = []; for (let i = 0; i < 62; i++) { const y = 1 - i / 61 * 1.35, r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996, d = V(Math.cos(a) * r, y, Math.sin(a) * r).normalize(), q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d), t = iz(.78, 1.04); for (let k = 0; k < 4; k++) { const g = latica({ l: .14, w: .068, a0: 1.2, a1: 1.45, r: .008, nu: 2, nv: 3, vrh: .84, i: k, ugao: k * PI / 2 + i, t0: .72 * t, t1: t }); g.applyQuaternion(q); g.translate(d.x * .33, d.y * .3 + .2, d.z * .33); l.push(glatko(g)); } } return [l, casica(.15)]; } },
-  ljiljan: { v: .68, z: .1, f: () => [[...prsten(3, { l: .72, w: .13, a0: .35, a1: 2.05, r: .04, cup: .35, p: 1.7, vrh: .92, nv: 8, t0: .72 }), ...prsten(3, { l: .7, w: .17, a0: .3, a1: 1.95, r: .035, cup: .3, p: 1.7, vrh: .9, nv: 8, t0: .72, talas: .1 }, .5)], Array.from({ length: 6 }, (_, i) => { const a = i / 6 * PI * 2, k = V(Math.cos(a) * .16, .52, Math.sin(a) * .16); return [obojen(cev(V(0, .05, 0), k, .008), .62, .74, .4), obojen(new T.CapsuleGeometry(.018, .06, 2, 6).rotateZ(PI / 2).rotateY(-a).translate(k.x, k.y, k.z), .5, .17, .05)]; }).flat()] },
-  gipsofila: { v: .34, z: .16, f: () => { const l = [], o = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .08 + (i % 3) * .07, k = V(Math.cos(a) * r, .22 + iz(-.05, .1), Math.sin(a) * r); o.push(obojen(cev(V(0, -.2, 0), k, .006), .42, .55, .3)); for (let j = 0; j < 4; j++) { const p = k.clone().add(V(iz(-.09, .09), iz(-.02, .1), iz(-.09, .09))); o.push(obojen(cev(k, p, .004), .42, .55, .3)); l.push(obojen(lopta(iz(.022, .034), 0).translate(p.x, p.y, p.z), 1, 1, 1)); } } return [l, o]; } },
-  eukaliptus: { v: .3, z: .26, f: () => { const l = [], o = [obojen(cev(V(0, -.5, 0), V(.05, .5, 0), .014, .006), .4, .32, .2)]; for (let i = 0; i < 9; i++) { const h = -.3 + i * .095, m = .16 - i * .009; for (const s of [0, PI]) { const g = latica({ l: m * 1.25, w: m * .55, a0: 1, a1: 1.35, r: .015, cup: .25, nu: 3, nv: 4, vrh: .86, puno: .55, i, ugao: i * 1.57 + s + iz(-.2, .2), t0: .75, t1: iz(.9, 1.05) }); g.translate(.05 * (h + .5), h, 0); l.push(glatko(g)); } } return [l, o]; } }
-};
-function casica(r) { return [0, 1, 2, 3, 4].map(i => { const g = glatko(latica({ l: .2, w: .05, a0: 1.6, a1: 1.25, r: .02, h: -.03, nu: 2, nv: 3, i, ugao: i * PI * 2 / 5 })); return obojen(g, .3, .46, .2); }).concat(obojen(lopta(r * .55, 1).scale(1, .8, 1).translate(0, -.04, 0), .3, .46, .2)); }
-const ZELENO = new T.Color(0x5d7f3c);
+    /* raspored: iste vrste se ne dodiruju, zelenilo i gipsofila idu između i po ivici */
+    function rasporedi() {
+      var gl = stv.filter(function (s) { return s.v !== 'gipsofila' && s.v !== 'eukaliptus' && !s.ode; }), sp = stv.filter(function (s) { return (s.v === 'gipsofila' || s.v === 'eukaliptus') && !s.ode; });
+      var n = gl.length, A = 0; gl.forEach(function (s) { A += CVET[s.v].p * CVET[s.v].p; }); A += sp.length * .03;
+      var Rk = Math.max(.36, Math.sqrt(A) * (A > 5 ? .56 - Math.min(.1, (A - 5) * .012) : .56)), T = 1.18, br = {}, uk = {}, st = [];
+      C.k = Math.max(.62, Math.min(1.45, (Rk + .12) / 1.12)); var dno = VEZ + 1.70 * C.k;
+      var naKupoli = function (t, a, iz) { var te = t * T, r = Math.sin(te) * Rk / Math.sin(T), y = dno + (Math.cos(te) - Math.cos(T)) * Rk * .95, nx = Math.sin(te * .82) * Math.cos(a), ny = Math.sin(te * .82) * Math.sin(a), nz = Math.cos(te * .82); return [Math.cos(a) * r + nx * iz, Math.sin(a) * r + ny * iz, y + nz * iz, nx, ny, nz]; };
+      gl.forEach(function (s) { (br[s.v] = br[s.v] || []).push(s); }); for (var k in br) uk[k] = br[k].length;
+      for (var i = 0; i < n; i++) {
+        var te = n === 1 ? 0 : Math.sqrt((i + .3) / n) * (n < 4 ? .75 : 1), a = i * 2.39996 + .6, q = naKupoli(te, a, 0), naj = null, nv = -1e9;
+        for (var v in br) if (br[v].length) { var oc = br[v].length / uk[v] * .5 + CVET[v].p * .1; st.forEach(function (z) { if (z[0] === v) { var d = (z[1] - q[0]) * (z[1] - q[0]) + (z[2] - q[1]) * (z[2] - q[1]) + (z[3] - q[2]) * (z[3] - q[2]); oc -= Math.exp(-d / .5); } }); if (oc > nv) { nv = oc; naj = v; } }
+        var s = br[naj].shift(); s.c = naKupoli(te, a, CVET[naj].z + rnd(i, 2) * .07 - .02); st.push([naj, q[0], q[1], q[2]]);
+      }
+      var ie = 0, ig = 0, ne = sp.filter(function (s) { return s.v === 'eukaliptus'; }).length, ng = sp.length - ne;
+      sp.forEach(function (s) { if (s.v === 'eukaliptus') { s.c = naKupoli(n ? .98 : .55, (ie + .5) / ne * PI * 2 + .35, .12); ie++; } else { s.c = naKupoli(n ? .35 + .6 * Math.sqrt((ig + .5) / ng) : .5, ig * 2.39996 + 1.4, .2); ig++; } });
+      stv.forEach(function (s) { if (s.c && !s.m) { s.m = s.c.slice(); } }); C.R = Rk; C.dno = dno; if (S.R === undefined) { S.R = Rk; S.dno = dno; S.k = C.k; }
+    }
+    /* s: {vrsta:{n,b}} ; ostaju iste stabljike, dodaju se nove i odlaze višak */
+    this.postavi = function (sas, h, odmah) {
+      var t = performance.now(), red = 0; if (h) hart = h;
+      for (var v in CVET) {
+        var z = sas[v] || { n: 0 }, b = BOJA[z.i] || z.i || 'bela', ima = stv.filter(function (s) { return s.v === v && !s.ode; });
+        ima.forEach(function (s) { s.b = b; });
+        while (ima.length > z.n) { var o2 = ima.pop(); o2.ode = t; }
+        for (var i = ima.length; i < z.n; i++) stv.push({ v: v, b: b, r: ++oznaka, t: odmah || MIRNO ? -1e6 : t + 60 * red++ });
+      }
+      if (odmah || MIRNO) { stv = stv.filter(function (s) { return !s.ode; }); stv.forEach(function (s) { s.m = null; }); S.R = undefined; }
+      rasporedi(); kreni();
+    };
+    this.papir = function (d) { C.h = d ? 1 : 0; if (MIRNO) S.h = C.h; kreni(); };
+    this.okreni = function (d) { C.u += d; if (MIRNO) S.u = C.u; kreni(); }; this.naUgao = function (u) { C.u = u; if (MIRNO) S.u = u; kreni(); };
+    this.pogled = function () { C.n = C.n ? 0 : 1; if (MIRNO) S.n = C.n; kreni(); return C.n; };
 
-const scena = new T.Scene(), kam = new T.PerspectiveCamera(26, 1, 1, 60), ekran = ostrina(T, platno, scena, kam, { alpha: true }), crtac = ekran.crtac;
-crtac.outputColorSpace = T.SRGBColorSpace; crtac.shadowMap.enabled = true; crtac.shadowMap.type = T.PCFShadowMap; crtac.shadowMap.autoUpdate = false;
-const sunce = new T.DirectionalLight(0xfff6ec, 3); sunce.position.set(-4, 9, 6); sunce.castShadow = true; sunce.shadow.mapSize.set(2048, 2048); sunce.shadow.normalBias = .03; sunce.shadow.bias = -.001; Object.assign(sunce.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 22 });
-scena.add(new T.HemisphereLight(0xffffff, 0xf0d2d8, 2.75), sunce);
-const cel = new T.Group(); scena.add(cel);
-const mat = c => new T.MeshLambertMaterial({ color: c, vertexColors: true, side: T.DoubleSide });
-const spremi = {}; /* oblik svakog cveta pravi se tek kad zatreba */
-const oblik = k => spremi[k] || (spremi[k] = (() => { const [l, o] = CVET[k].f(), c = a => { a = a.map(g => { g = g.index ? g.toNonIndexed() : g; for (const q of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(q)) g.deleteAttribute(q); return g; }); return a.length ? T.mergeGeometries(a) : null; }; return { l: c(l), o: c(o) }; })());
-
-const HARTIJA = { krem: 0xf0e4d2, roze: 0xe9b9c4, natron: 0xb98d5f, crna: 0x2b2427 };
-let sastav = {}, hartija = 'krem', ulaz = [];
-function hartijaG(R, h) { /* levak od hartije sa preklopom i talasastom ivicom */
-  const p = [], n = 60, m = 8, q = []; for (let j = 0; j <= m; j++) { const r = []; for (let i = 0; i <= n; i++) { const a = i / n * (PI * 2 + .7), v = j / m, z = 1 + Math.sin(a * 9) * .035 * v + Math.sin(a * 4 + 1) * .05 * v * v, R1 = (.13 + (R - .13) * Math.pow(v, .82)) * z + i / n * .05; r.push([Math.cos(a) * R1, -h + h * v * (1 + .07 * Math.sin(a * 3) * v + .05 * Math.sin(a * 7) * v), Math.sin(a) * R1]); } q.push(r); }
-  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const A = q[j][i], B = q[j][i + 1], C = q[j + 1][i], D = q[j + 1][i + 1]; p.push(...A, ...C, ...B, ...B, ...C, ...D); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g;
-}
-function traka(y) { /* mašna */
-  const l = [new T.TorusGeometry(.17, .045, 8, 22).rotateX(PI / 2).scale(1, 1.6, 1)]; for (const s of [-1, 1]) { l.push(new T.TorusGeometry(.17, .035, 6, 18).scale(1.25, .62, 1.7).rotateZ(s * .35).translate(s * .22, .02, .2)); l.push(new T.BoxGeometry(.075, .62, .014).translate(0, -.33, 0).rotateZ(s * .32).translate(s * .04, -.02, .22)); } l.push(new T.SphereGeometry(.06, 10, 8).translate(0, .01, .23));
-  const g = T.mergeGeometries(l.map(x => { x = x.toNonIndexed(); x.deleteAttribute('uv'); return x; })); g.translate(0, y, 0); return g;
-}
-const mPapir = new T.MeshLambertMaterial({ color: HARTIJA.krem, side: T.DoubleSide }), mTraka = new T.MeshLambertMaterial({ color: 0x8c1240 }), mStab = new T.MeshLambertMaterial({ color: ZELENO });
-
-function slozi() {
-  while (cel.children.length) { const c = cel.children.pop(); if (c.dispose) c.dispose(); if (c.userData.svoje) c.geometry.dispose(); } cel.children.length = 0; zrno = 11;
-  const glave = [], sporo = []; for (const k in sastav) for (let i = 0; i < sastav[k].n; i++) (k === 'gipsofila' || k === 'eukaliptus' ? sporo : glave).push(k);
-  /* cvetovi iste vrste ne stoje jedan do drugog: ređaju se naizmenično */
-  const po = {}; glave.forEach(k => (po[k] = po[k] || []).push(k)); const vr = Object.values(po).map(a => a.map((k, i) => [k, (i + .5) / a.length + CVET[k].v * .01])).flat().sort((a, b) => a[1] - b[1]).map(a => a[0]);
-  const n = vr.length, A = Math.max(.001, vr.reduce((s, k) => s + CVET[k].v ** 2, 0)), Rk = Math.max(.42, Math.sqrt(A) * .62), VEZ = V(0, -1.75, 0), mesta = {};
-  const dod = (k, p, d, s) => (mesta[k] = mesta[k] || []).push([p, d, s]);
-  const naKupoli = (t, a, izd) => { const te = t * 1.12, R = Rk / Math.sin(1.12), y = Math.cos(te) * R - Math.cos(1.12) * R; const p = V(Math.sin(te) * Math.cos(a) * R, y, Math.sin(te) * Math.sin(a) * R), d = p.clone().sub(V(0, -1.5 - Rk * .2, 0)).normalize(); d.lerp(p.clone().setY(p.y + .55).normalize(), .45).normalize(); return [p.addScaledVector(d, izd), d]; };
-  const ost = {}; vr.forEach(k => { ost[k] = (ost[k] || 0) + 1; }); const uk = { ...ost }, stoje = [];
-  for (let i = 0; i < n; i++) { /* na svako mesto ide vrsta koje ima najviše preostalo, a u blizini je nema */
-    const te = n === 1 ? 0 : Math.sqrt((i + .35) / n), a = i * 2.39996, q = naKupoli(te, a, 0)[0];
-    const k = Object.keys(ost).filter(k => ost[k]).map(k => [k, ost[k] / uk[k] * .5 - stoje.reduce((s, [j, p]) => s + (j === k ? Math.exp(-(p.distanceTo(q) ** 2) / .5) : 0), 0)]).sort((x, y) => y[1] - x[1])[0][0];
-    ost[k]--; stoje.push([k, q]); const [p, d] = naKupoli(te, a, CVET[k].z + iz(-.03, .05)); dod(k, p, d, iz(.92, 1.06)); }
-  sporo.forEach((k, i) => { const e = k === 'eukaliptus', [p, d] = naKupoli(n ? (e ? 1.02 : Math.sqrt((i + .6) / sporo.length) * .98) : Math.sqrt((i + .4) / sporo.length), i * 2.39996 + (e ? .5 : 1.3), e ? .1 : .14); dod(k, p, d, iz(.95, 1.2)); });
-  const o = new T.Object3D(), st = [];
-  for (const k in mesta) { const G = oblik(k), M = mesta[k]; for (const [g, c] of [[G.l, sastav[k].b], [G.o, '#ffffff']]) { if (!g) continue; const m = new T.InstancedMesh(g, mat(c), M.length); M.forEach(([p, d, s], i) => { o.position.copy(p); o.quaternion.setFromUnitVectors(V(0, 1, 0), d); o.rotateY(i * 1.9); o.scale.setScalar(s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.castShadow = m.receiveShadow = true; m.userData.cvet = k; cel.add(m); }
-    for (const [p, d] of M) { const a = Math.atan2(p.z, p.x), kraj = V(-Math.cos(a) * iz(.03, .24), -2.75 + iz(-.1, .1), -Math.sin(a) * iz(.03, .24)); st.push(cev(p.clone().addScaledVector(d, -.03), VEZ.clone().add(V(Math.cos(a) * .05, 0, Math.sin(a) * .05)), .02), cev(VEZ, kraj, .021)); } }
-  if (st.length) { const m = new T.Mesh(T.mergeGeometries(st), mStab); m.castShadow = true; m.userData.svoje = 1; cel.add(m); }
-  if (n + sporo.length) { const h = new T.Mesh(hartijaG(Rk * 1.2 + .12, 1.75), mPapir); h.position.y = -.08; h.castShadow = h.receiveShadow = true; h.userData.svoje = 1; const t = new T.Mesh(traka(-1.72), mTraka); t.castShadow = true; t.userData.svoje = 1; t.scale.setScalar(1.05); cel.add(h, t); }
-  mPapir.color.setHex(HARTIJA[hartija]); cilj.R = Rk; crtac.shadowMap.needsUpdate = true; kreni();
-}
-
-let ugao = .5, nagib = .42, Rs = 1, W = 0, H = 0, traje = false, skok = 0; const cilj = { u: .5, n: .42, R: 1 };
-function korak(t) { let jos = false; const p = (a, b, k = .13) => { const d = b - a; if (Math.abs(d) < .0008) return b; jos = true; return a + d * k; }; ugao = p(ugao, cilj.u); nagib = p(nagib, cilj.n); Rs = p(Rs, cilj.R);
-  if (skok) { const k = Math.min(1, (t - skok) / 420); cel.scale.setScalar(1 + Math.sin(k * PI) * .035); if (k < 1) jos = true; else { skok = 0; cel.scale.setScalar(1); } }
-  const vis = 3.3 + Rs * 1.15, sir = Rs * 2.9 + .5, tan = Math.tan(13 * PI / 180), R = Math.max(vis / 2 / tan, sir / 2 / tan / kam.aspect) * 1.06 + Rs * .5, cy = -1.1 + Rs * .3; kam.position.set(Math.sin(ugao) * Math.cos(nagib) * R, cy + Math.sin(nagib) * R, Math.cos(ugao) * Math.cos(nagib) * R); kam.lookAt(0, cy, 0); ekran.crtaj(); traje = jos; if (jos) requestAnimationFrame(korak); }
-const kreni = () => { if (!traje && W) { traje = true; requestAnimationFrame(korak); } };
-new ResizeObserver(() => { const r = platno.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; ekran.mera(W, H); kreni(); }).observe(platno.parentElement);
-let hvat = null; platno.addEventListener('pointerdown', e => { hvat = [e.clientX, e.clientY]; platno.setPointerCapture(e.pointerId); });
-platno.addEventListener('pointermove', e => { if (!hvat) return; cilj.u -= (e.clientX - hvat[0]) * .008; if (e.pointerType === 'mouse') cilj.n = Math.max(.02, Math.min(1.35, cilj.n + (e.clientY - hvat[1]) * .005)); hvat = [e.clientX, e.clientY]; kreni(); });
-for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) platno.addEventListener(n, () => { hvat = null; });
-kut.querySelectorAll('[data-okreni]').forEach(b => b.addEventListener('click', () => { cilj.u += +b.dataset.okreni; kreni(); }));
-kut.querySelectorAll('[data-pogled]').forEach(b => b.addEventListener('click', () => { const g = cilj.n < .9; cilj.n = g ? 1.35 : .42; kreni(); }));
-
-/* izbor: broj, boja, hartija, gotovi sastavi */
-const redovi = [...kut.querySelectorAll('[data-cvet]')], zbir = kut.querySelector('[data-zbir]'), MAX = 45;
-const citaj = () => { sastav = {}; let u = 0; redovi.forEach(r => { const n = +r.querySelector('output').textContent, b = r.querySelector('input:checked'); u += n; r.classList.toggle('ima', n > 0); r.querySelector('[data-k="-1"]').disabled = !n; if (n) sastav[r.dataset.cvet] = { n, b: b.value, i: b.dataset.sr || '' }; });
-  hartija = kut.querySelector('[name=hartija]:checked').value; zbir.textContent = u; redovi.forEach(r => { r.querySelector('[data-k="1"]').disabled = u >= MAX; }); const d = document.querySelector('[data-u-korpu]'); d.disabled = !u; d.classList.remove('jeste'); kut.classList.toggle('prazno', !u);
-  if (!MIRNO) skok = performance.now(); slozi(); };
-const postavi = s => { redovi.forEach(r => { const [n, b] = (s[r.dataset.cvet] || '0').split(':'); r.querySelector('output').textContent = n; if (b) r.querySelectorAll('input')[+b].checked = true; }); citaj(); };
-redovi.forEach(r => { r.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { const o = r.querySelector('output'); o.textContent = Math.max(0, +o.textContent + +b.dataset.k); citaj(); })); });
-kut.addEventListener('change', citaj);
-kut.querySelectorAll('[data-sastav]').forEach(b => b.addEventListener('click', () => postavi(JSON.parse(b.dataset.sastav))));
-document.querySelector('[data-u-korpu]').addEventListener('click', e => { const l = {}; for (const k in sastav) l[k] = [sastav[k].n, sastav[k].i]; let K = {}; try { K = JSON.parse(localStorage.getItem('botanika-korpa')) || {}; } catch (x) { } K.moj = { c: l, h: hartija }; try { K.slika = crtaj(); localStorage.setItem('botanika-korpa', JSON.stringify(K)); } catch (x) { } e.currentTarget.classList.add('jeste'); dispatchEvent(new Event('korpa')); });
-/* mala slika buketa za porudžbinu */
-const crtaj = () => { ekran.odmah(2); const m = document.createElement('canvas'), v = 720, s = Math.min(platno.width, platno.height); m.width = m.height = v; const x = m.getContext('2d'); x.fillStyle = '#f5edef'; x.fillRect(0, 0, v, v); x.drawImage(platno, (platno.width - s) / 2, (platno.height - s) / 2, s, s, 0, 0, v, v); return m.toDataURL('image/jpeg', .82); };
-{ const q = new URLSearchParams(location.search).get('cvet'); if (CVET[q]) postavi({ [q]: '7', ...(q === 'eukaliptus' || q === 'gipsofila' ? { ranunkulus: '7' } : { eukaliptus: '4' }) }); else { let m; try { m = JSON.parse(localStorage.getItem('botanika-korpa')).moj; } catch (x) { } /* buket iz korpe se nastavlja tamo gde je stao */
-    if (m) { const h = kut.querySelector(`[name=hartija][value="${m.h}"]`); if (h) h.checked = true; const s = {}; redovi.forEach(r => { const x = m.c[r.dataset.cvet]; if (x) s[r.dataset.cvet] = x[0] + ':' + Math.max(0, [...r.querySelectorAll('input')].findIndex(i => i.dataset.sr === x[1])); }); postavi(s); } else postavi(JSON.parse(kut.querySelector('[data-sastav]').dataset.sastav)); } }
-kut.classList.add('spremno'); window.__slika = crtaj;
+    function hartija(sloj, alfa) {
+      var i = Math.round(S.u / (2 * PI) * NF); i = (i % NF + NF) % NF; var top = S.n;
+      [[18, i, 1 - top], [68, i - i % 2, top]].forEach(function (z) { if (z[0] === 68 && sloj === 'f') return;
+        if (z[2] < .01) return; var p = 'img/h/' + hart + '/' + sloj + z[0] + '-' + (z[1] < 10 ? '0' : '') + z[1] + '.webp', im = slika(p, kreni);
+        if (!im.ok) { im = zadnja[sloj + z[0]]; if (!im) return; } else zadnja[sloj + z[0]] = im;
+        var el = z[0] * RAD, d = G * VIS * S.k, y0 = (VEZ - CY) * Math.cos(el); /* mesto vezivanja ostaje na istoj tački */
+        var x = W / 2 - d / 2, y = PY(VEZ, 0) - (.5 - y0 / VIS) * d; X.globalAlpha = Math.min(1, z[2] * (top > 0 && top < 1 ? 1.5 : 1)) * alfa; X.drawImage(im, x, y, d, d); X.globalAlpha = 1;
+      });
+    }
+    var zadnja = {}, el = 0, ce = 1, se = 0;
+    function PY(z, y) { return H * .5 - ((z - CY - S.sy) * ce + y * se) * G; }
+    function crtaj(t) {
+      var g = platno.width / W; X.setTransform(g, 0, 0, g, 0, 0); X.clearRect(0, 0, W, H); X.imageSmoothingQuality = 'high';
+      el = (18 + 50 * S.n) * RAD; ce = Math.cos(el); se = Math.sin(el); var R = S.R || .8, jos = false;
+      var vrhY = (S.dno || -.2) + R * .95 + (stv.some(function (s) { return s.v === 'eukaliptus'; }) ? .72 : .45), dnoY = VEZ - 1.18 * S.k, vis = Math.max(2.6, vrhY - dnoY); S.sy = ((vrhY + dnoY) / 2 - CY) * (1 - S.n) + ((S.dno || -.2) + .35 - CY) * S.n;
+      G = Math.min(H / (vis * 1.05), W / (R * 2 + 1.35), H / 3.1); if (S.n > 0) G = G * (1 - S.n) + Math.min(H, W) / (R * 2 + 1.35) * S.n;
+      if (S.h > .01) hartija('b', S.h);
+      var co = Math.cos(S.u), si = Math.sin(S.u), L = [], dole = stv.some(function (s) { return !s.ode && t > s.t; });
+      if (dole) for (var j = 0; j < 14; j++) { var aj = j * PI * 2 / 14 + .3, rr = R * (j % 2 ? .98 : .74); L.push({ l: 1, r: j, m: [Math.cos(aj) * rr, Math.sin(aj) * rr, (S.dno || 0) - .06 + (j % 2 ? 0 : .12), Math.cos(aj) * .8, Math.sin(aj) * .8, .5] }); }
+      stv.forEach(function (s) { L.push(s); });
+      L.forEach(function (s) { var m = s.m; if (!m) return; s.x = m[0] * co - m[1] * si; s.y = m[0] * si + m[1] * co; s.nx = m[3] * co - m[4] * si; s.ny = m[3] * si + m[4] * co; s.dub = -s.y * ce + m[2] * se + (s.l ? -.5 : 0) + (s.v === 'eukaliptus' ? -.35 : 0); });
+      L.sort(function (a, b) { return a.dub - b.dub; });
+      L.forEach(function (s) {
+        if (!s.m) return; var im = s.l ? slika('img/c/list.webp', kreni) : sprajt(s); if (!im.ok) return;
+        var f = 1, z = 0; if (!s.l) { var p = (t - s.t) / 620; if (p < 0) { jos = true; return; } if (p < 1) { jos = true; var q = 1 - Math.pow(1 - p, 3); f = q * (1 + .12 * Math.sin(p * PI)); z = (1 - q) * .75; } if (s.ode) { var e = (t - s.ode) / 320; if (e < 1) jos = true; f *= Math.max(0, 1 - e); z = Math.min(1, e) * .4; } }
+        var c = CVET[s.v] || { d: .85 }, d = c.d * (s.l ? 1 : .94 + rnd(s.r, 1) * .12) * G, k = d / (s.v === 'eukaliptus' ? 926 : s.v === 'gipsofila' ? 682 : s.v === 'lala' ? 682 : s.l ? 402 : Math.max(im.width, im.height));
+        var x = W / 2 + (s.x + s.nx * z) * G, y = PY(s.m[2] + z * 1.1, s.y), gore = s.m[5] * ce + s.ny * se, ka = -s.ny * ce + s.m[5] * se, nag = Math.atan2(s.nx, Math.max(.25, gore));
+        X.save(); X.translate(x, y); X.globalAlpha = Math.min(1, f * 1.4);
+        if (c.m || s.l) { X.rotate((s.l ? PI + Math.atan2(s.nx, gore) : nag * .95) + (rnd(s.r, 4) - .5) * .3); X.scale(rnd(s.r, 3) > .5 ? 1 : -1, 1); k *= f; if (s.v === 'eukaliptus') X.drawImage(im, -im.width * k / 2, -im.height * k * .62, im.width * k, im.height * k); else if (s.v === 'lala' && S.n < .5) X.drawImage(im, -im.width * k / 2, -im.height * k * .40, im.width * k, im.height * k); else X.drawImage(im, -im.width * k / 2, -im.height * k * .5, im.width * k, im.height * k); }
+        else { /* glava cveta: nagne se ka spolja i skrati kad gleda u stranu */
+          var pr = Math.atan2(s.nx, gore), sk = .72 + .28 * Math.max(0, Math.min(1, ka * 1.35)); X.rotate(pr); X.scale(1, sk); X.rotate(-pr + nag * .55 + (rnd(s.r, 4) - .5) * .5); X.scale(rnd(s.r, 3) > .5 ? 1 : -1, 1); k *= f; X.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); }
+        X.restore();
+      });
+      if (S.h > .01) hartija('f', S.h); return jos;
+    }
+    function mera(g) { var w = Math.round(W * g), h = Math.round(H * g); if (platno.width !== w || platno.height !== h) { platno.width = w; platno.height = h; } }
+    function korak(t0) {
+      var t = performance.now(), dt = zadnje ? Math.min(60, t - zadnje) : 16; zadnje = t; var jos = false, w = 1 - Math.pow(.0022, dt / 1000);
+      if (MIRNO) w = 1; ['u', 'n', 'k', 'h', 'R', 'dno'].forEach(function (a) { var d = C[a] - S[a]; if (Math.abs(d) < .0012) S[a] = C[a]; else { S[a] += d * w; jos = true; } });
+      stv = stv.filter(function (s) { return !s.ode || t - s.ode < 330; });
+      stv.forEach(function (s) { if (!s.c || s.ode) return; for (var i = 0; i < 6; i++) { var d = s.c[i] - s.m[i]; if (Math.abs(d) < .002) s.m[i] = s.c[i]; else { s.m[i] += d * w; jos = true; } } });
+      mera(jos && spor > 6 ? Math.min(1, puna) : puna); var a = performance.now(); if (crtaj(t)) jos = true; var b = performance.now() - a; if (b > 14) spor = Math.min(12, spor + 1); else if (b < 6) spor = Math.max(0, spor - .2);
+      if (jos) requestAnimationFrame(korak); else { traje = 0; if (platno.width < W * puna - 2) { mera(puna); crtaj(t); } }
+    }
+    new ResizeObserver(function () { var r = platno.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; kreni(); }).observe(platno);
+    if (o.prevlacenje !== false) {
+      var hv = null, poslednji = 0; platno.addEventListener('pointerdown', function (e) { hv = e.clientX; poslednji = 0; platno.setPointerCapture(e.pointerId); platno.classList.add('drzi'); });
+      platno.addEventListener('pointermove', function (e) { if (hv === null) return; poslednji = e.clientX - hv; C.u += poslednji * .009; hv = e.clientX; kreni(); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { platno.addEventListener(n, function () { if (hv !== null) { C.u += Math.max(-.6, Math.min(.6, poslednji * .04)); kreni(); } hv = null; platno.classList.remove('drzi'); }); });
+    }
+    /* ostali uglovi hartije stižu tek kad zatrebaju */
+    var spremno = {}; this.ucitajUglove = function () { if (spremno[hart]) return; spremno[hart] = 1; for (var i = 0; i < NF; i++) ['b', 'f'].forEach(function (s) { slika('img/h/' + hart + '/' + s + '18-' + (i < 10 ? '0' : '') + i + '.webp', kreni); }); };
+    this.slika = function (v, boja) { mera(2); crtaj(1e12); var m = document.createElement('canvas'), s = Math.min(platno.width, platno.height); m.width = m.height = v; var x = m.getContext('2d'); x.fillStyle = boja; x.fillRect(0, 0, v, v); x.drawImage(platno, (platno.width - s) / 2, (platno.height - s) / 2, s, s, 0, 0, v, v); kreni(); return m.toDataURL('image/jpeg', .85); };
+    this.gotov = function () { return !traje; };
+  }
+  window.Buket = Buket; window.Buket.boje = BOJA;
+})();

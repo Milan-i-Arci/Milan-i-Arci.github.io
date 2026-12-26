@@ -8,6 +8,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Lipa">
 <title>Lipa — domaća kuhinja</title>
+<meta property="og:title" content="Lipa, domaća kuhinja">
+<meta property="og:description" content="Demo sajt: restoran domaće kuhinje Lipa. Karusel jela, meni sa korpom i rezervacija stola na planu sale.">
+<meta property="og:image" content="https://milan-i-arci.github.io/radovi/lipa/deljenje.jpg">
+<meta property="og:url" content="https://milan-i-arci.github.io/radovi/lipa/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%229%22 fill=%22%232F5D46%22/%3E%3Cg transform=%22translate%286 6%29 scale%281.17%29%22 stroke=%22%23fff%22 stroke-width=%221.6%22%3E%3Cpath d=%22M12 21V11%22/%3E%3Cpath d=%22M12 11c-5 0-8-3-8-8 5 0 8 3 8 8zM12 13c4 0 7-2.5 7-7-4 0-7 2.5-7 7z%22 fill=%22%23F4D35E%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Demo sajt: restoran domaće kuhinje Lipa. Karusel jela, meni sa korpom i rezervacija stola na planu sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +72,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rg
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .open{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:600}
 .open::before{content:"";width:10px;height:10px;border-radius:50%;background:#2FA866;box-shadow:0 0 0 4px rgba(47,168,102,.2)}
+.open.zatv::before{background:#C8452F;box-shadow:0 0 0 4px rgba(200,69,47,.18)}
 @media (max-width:900px){.hero-top{grid-template-columns:1fr}}
 .orbit{position:relative;height:calc(100vh + 5 * 62vh);height:calc(100svh + 5 * 62svh);padding:0}
 .orbit-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--cream-d);display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -403,7 +410,8 @@ footer a{color:var(--blossom)}
   })();
 
   /* open now */
-  var h=new Date().getHours();document.getElementById('openNow').textContent=h>=11&&h<23?'Sada je otvoreno, do 23:00':'Sada je zatvoreno, otvaramo u 11:00';
+  var sad=new Date(),h=sad.getHours(),RV=[[12,22],[11,23],[11,23],[11,23],[11,23],[11,24],[11,24]],rv=RV[sad.getDay()],on=document.getElementById('openNow'),radi=h>=rv[0]&&h<rv[1];
+  on.classList.toggle('zatv',!radi);on.textContent=radi?'Sada je otvoreno, do '+(rv[1]===24?'00':rv[1])+':00':'Sada je zatvoreno, otvaramo u '+(h<rv[0]?rv:RV[(sad.getDay()+1)%7])[0]+':00';
 
   /* floor plan booking */
   var TABLES=[{id:1,x:90,y:90,s:2,shape:'c'},{id:2,x:200,y:90,s:2,shape:'c'},{id:3,x:330,y:90,s:4,shape:'r'},{id:4,x:480,y:90,s:4,shape:'r'},{id:5,x:110,y:250,s:4,shape:'r'},{id:6,x:270,y:260,s:6,shape:'r6'},{id:7,x:450,y:260,s:6,shape:'r6'},{id:8,x:120,y:370,s:2,shape:'c'},{id:9,x:566,y:322,s:8,shape:'big'}];
@@ -456,6 +464,8 @@ footer a{color:var(--blossom)}
 #mia-back:is(:hover,:focus-visible){gap:8px;padding:0 16px 0 11px}
 #mia-back:is(:hover,:focus-visible) .mia-t,#mia-back:is(:hover,:focus-visible) .mia-m{opacity:1;max-width:180px}
 #mia-back:is(:hover,:focus-visible) .mia-m{padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22)}}
+/* na telefonu je dugme mala strelica, da ne prekriva dugmad strane */
+@media (max-width:899px){#mia-back,#mia-back.mia-s{gap:0;padding:0 14px;bottom:calc(14px + env(safe-area-inset-bottom))}#mia-back .mia-t,#mia-back .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}}
 @media print{#mia-back{display:none}}
 @media (prefers-reduced-motion:reduce){#mia-back,#mia-back *{transition:none}}
 </style>

@@ -46,6 +46,9 @@ footer{background:var(--vrh);color:var(--vrh-t);padding:clamp(40px,5vw,72px) var
 .f-red nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-left:auto}.f-red nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}.f-red nav a:hover{text-decoration:underline}
 .f-dno{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;font-size:15.5px;margin-top:36px;color:var(--vrh-2)}
 @media(min-width:1061px) and (max-width:1420px){.vrh nav{gap:15px;font-size:16.5px}.vrh .cta{padding:0 15px;font-size:16px}}
+.vrh .cta{white-space:nowrap}
+@media(min-width:1061px) and (max-width:1239px){.vrh .cta{display:none}}
+@media(min-width:1061px) and (max-width:1620px){:is(html[lang=de],html[lang=ru],html[lang=hu]) .vrh{gap:14px}:is(html[lang=de],html[lang=ru],html[lang=hu]) .vrh nav{gap:13px;font-size:15.5px}:is(html[lang=de],html[lang=ru],html[lang=hu]) .vrh nav a{font-size:inherit}:is(html[lang=de],html[lang=ru],html[lang=hu]) .vrh .cta{padding:0 13px;font-size:15px}}
 @media(max-width:1060px){
   .burger{display:grid;place-content:center;gap:8px;width:48px;height:48px;border:0;border-radius:var(--r);background:var(--akc);color:var(--akc-t)}.burger i{display:block;width:20px;height:2px;background:currentColor;transition:transform .3s cubic-bezier(.16,1,.3,1)}.nav-da .burger i:first-child{transform:translateY(5px) rotate(45deg)}.nav-da .burger i:last-child{transform:translateY(-5px) rotate(-45deg)}
   .vrh nav{position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:var(--vrh);padding:6px var(--rub) 26px;visibility:hidden;clip-path:inset(0 0 100%);transition:clip-path .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}.nav-da .vrh nav{visibility:visible;clip-path:inset(0);transition:clip-path .35s cubic-bezier(.16,1,.3,1)}

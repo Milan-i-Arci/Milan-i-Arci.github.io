@@ -212,5 +212,6 @@ window.PREVODI={
 "m":["m","p","m","м","m","m"],
 "Fotografije: *":["Photos: *1","Fotók: *1","Fotos: *1","Фотографии: *1","Fotografie: *1","Fotografii: *1"],
 "* (danas)":["* (today)","* (ma)","* (heute)","* (сегодня)","* (dnes)","* (azi)"],
-"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"]
+"* × #":["* × #","* × #","* × #","* × #","* × #","* × #"],
+"Makrobiotika, organski i bezglutenski proizvodi, lekovito bilje i roba na meru. Alekse Šantića 11, Sombor, telefon 025 440 011.":["Macrobiotic, organic and gluten-free products, medicinal herbs and goods by weight. Alekse Šantića 11, Sombor, phone 025 440 011.", "Makrobiotikus, bio és gluténmentes termékek, gyógynövények és kimért áru. Alekse Šantića 11, Zombor, telefon 025 440 011.", "Makrobiotische, biologische und glutenfreie Produkte, Heilkräuter und lose Ware. Alekse Šantića 11, Sombor, Telefon 025 440 011.", "Макробиотика, органические и безглютеновые продукты, лекарственные травы и товары на развес. Алексе Шантича 11, Сомбор, телефон 025 440 011.", "Makrobiotika, bio a bezlepkové výrobky, liečivé bylinky a tovar na váhu. Alekse Šantića 11, Sombor, telefón 025 440 011.", "Produse macrobiotice, ecologice și fără gluten, plante medicinale și marfă la cântar. Alekse Šantića 11, Sombor, telefon 025 440 011."]
 };
