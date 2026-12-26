@@ -62,7 +62,7 @@
     var f = $('[data-upit]'); if (!f) return;
     var q = new URLSearchParams(location.search), spremno = $('[data-spremno]'), polja = $$('[data-red]', f);
     polja.forEach(function (p) {
-      var v = q.get(p.name); if (!v) return;
+      var v = q.get(p.name); if (!v || p.type === 'hidden') return;
       if (p.tagName === 'SELECT') { $$('option', p).forEach(function (o) { if (o.value === v || o.dataset.k === v) p.value = o.value; }); } else p.value = v.slice(0, 160);
     });
     $$('input[type=date]', f).forEach(function (d) { var n = new Date(); d.min = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); });
@@ -103,49 +103,169 @@
   setInterval(osvezi, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 
-  /* --- Bočica: 72 unapred iscrtana kadra (na telefonu manja), bez grafičke kartice. Uvek se vidi jedan ceo kadar, bez preklapanja, pa je oštra i dok se okreće. Prevlačenje, strelice i jedan okret na početku. */
-  function bocica() {
-    var k = $('[data-bocica]'); if (!k) return;
-    var N = 72, POC = 66, mali = innerWidth * Math.min(devicePixelRatio || 1, 2) < 900, c = $('canvas', k), x = c.getContext('2d'), sl = [], ima = 0, ugao = POC, brz = 0, vuce = false, px = 0, rad = false, uvodT = 0, bio = null;
+  /* --- Uvod: tri filma, svaki parfem izlazi iz svog mirisa. Unapred iscrtano, pa radi i bez grafičke kartice.
+     Film uvek ide do kraja, pa kreće sledeći; dugmad vode pravo na izabrani. */
+  function uvod() {
+    var k = $('[data-uvod]'); if (!k) return;
+    var K = $$('.kadar', k), V = $$('video', k), P = $$('.prica', k), D = $$('[data-ide]', k), pz = $('[data-pauza]', k), sad = 0, hoce = !mirno, vidi = true, usao = false;
+    var vrsta = innerWidth <= 820 ? '-m' : innerWidth * (devicePixelRatio || 1) > 2100 ? '-v' : '';
+    function put(i, sta) { return V[i].dataset.film + vrsta + sta; }
+    function slika(i) { var s = $('img', K[i]); if (!s.src) s.src = put(i, '.webp'); }
+    function spremi(i) { if (!V[i].getAttribute('src')) { V[i].src = put(i, '.mp4'); V[i].preload = 'auto'; V[i].load(); } }
+    function stanje() { pz.classList.toggle('stoji', !hoce); pz.setAttribute('aria-label', hoce ? 'Zaustavi video' : 'Pusti video'); }
+    function mir(i) { slika(i); K[i].classList.add('mirno'); D[i].style.setProperty('--p', 1); }
+    function pusti() {
+      if (!hoce || !vidi || document.hidden) return; var i = sad; spremi(i); K[i].classList.remove('mirno');
+      var p = V[i].play(); if (p) p.then(function () { usao = true; }, function (e) { if (i === sad && e.name !== 'AbortError') { hoce = false; stanje(); mir(i); } });
+    }
+    function idi(i, rucno) {
+      if (i !== sad) V[sad].pause(); sad = i;
+      [K, P].forEach(function (g) { g.forEach(function (e, j) { e.classList.toggle('vidi', j === i); }); });
+      D.forEach(function (e, j) { e.setAttribute('aria-pressed', j === i); e.style.setProperty('--p', 0); });
+      if (rucno && !mirno) { hoce = true; stanje(); }
+      if (!hoce) return mir(i);
+      if (V[i].readyState) V[i].currentTime = 0; pusti();
+    }
+    V.forEach(function (v, i) {
+      v.addEventListener('timeupdate', function () { if (i === sad && v.duration) { D[i].style.setProperty('--p', Math.min(1, v.currentTime / v.duration)); if (v.currentTime > 1.5) spremi((i + 1) % V.length); } });
+      v.addEventListener('playing', function () { K[i].classList.remove('mirno'); });
+      v.addEventListener('ended', function () { if (i === sad) idi((i + 1) % V.length); });
+      v.addEventListener('error', function () { if (i === sad) mir(i); });
+    });
+    D.forEach(function (b, i) { b.addEventListener('click', function () { idi(i, true); }); });
+    pz.addEventListener('click', function () { hoce = !hoce; stanje(); if (hoce) pusti(); else V[sad].pause(); });
+    new IntersectionObserver(function (z) { vidi = z[0].isIntersecting; if (vidi) pusti(); else V[sad].pause(); }, { threshold: .15 }).observe(k);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) V[sad].pause(); else pusti(); });
+    /* telefon: snimak zauzme tačno onoliko koliko ostane, da naslov i dugme stanu iznad donje trake */
+    var traka = $$('body > *').filter(function (e) { var s = getComputedStyle(e); return s.position === 'fixed' && s.bottom === '0px' && e.offsetHeight > 40 && e.offsetHeight < 130; })[0];
+    function vrhU(e) { var y = 0; while (e && e !== k) { y += e.offsetTop; e = e.offsetParent; } return y; }
+    function visina() {
+      if (innerWidth > 820) return;
+      var h = vrhU($('h1', k)), kraj = 0;
+      P.forEach(function (e) { var d = $('.dugme', e); kraj = Math.max(kraj, vrhU(d) + d.offsetHeight - h); });
+      var ima = document.documentElement.clientHeight - (traka ? traka.offsetHeight : 0) - (k.getBoundingClientRect().top + scrollY) - kraj - 14 + 64;
+      k.style.setProperty('--fv', Math.round(Math.max(230, Math.min(ima, innerWidth * 1.25))) + 'px');
+    }
+    var sir = innerWidth, vis = innerHeight; visina();
+    addEventListener('resize', function () { if (innerWidth !== sir || Math.abs(innerHeight - vis) > 130) { sir = innerWidth; vis = innerHeight; visina(); } });
+    addEventListener('load', visina); if (document.fonts) document.fonts.ready.then(visina);
+    new MutationObserver(function () { setTimeout(visina, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    /* spora veza: dok snimak ne stigne, stoji fotografija */
+    setTimeout(function () { if (sad === 0 && hoce && !V[0].currentTime) { slika(0); K[0].classList.add('mirno'); } }, 2200);
+    stanje(); if (!hoce) mir(0); else { K[0].classList.add('vidi'); spremi(0); } K[0].classList.add('vidi');
+  }
+
+  /* --- Kuća Etar: bočica od 36 iscrtanih kadrova za svaki miris; prevlačenje, strelice i okret pri promeni mirisa */
+  function kuca() {
+    var k = $('[data-kuca]'); if (!k) return;
+    var b = $('[data-bocica]', k), c = $('canvas', b), x = c.getContext('2d'), N = 36, sl = {}, koji = 'ruza', novi = '', ugao = 0, brz = 0, vuce = false, px = 0, rad = false, okret = 0, od = 0, bio = null;
+    function skup(id, kad) {
+      if (sl[id]) return sl[id].ok ? kad && kad() : kad && sl[id].red.push(kad);
+      var g = sl[id] = { s: [], n: 0, ok: false, red: kad ? [kad] : [] };
+      for (var i = 0; i < N; i++) (function (i) {
+        var s = new Image(); s.decoding = 'async'; s.src = 'img/spin/' + id + '-' + ('0' + i).slice(-2) + '.webp'; g.s[i] = s;
+        s.decode().then(function () {}, function () {}).then(function () { if (++g.n === N) { g.ok = true; g.red.forEach(function (f) { f(); }); } });
+      })(i);
+    }
     function crtaj() {
-      var A = sl[((Math.round(ugao) % N) + N) % N];
-      if (!A || !A.naturalWidth) return;
-      if (c.width !== A.naturalWidth) { c.width = A.naturalWidth; c.height = A.naturalHeight; } else if (A === bio) return;
-      bio = A; x.clearRect(0, 0, c.width, c.height); x.drawImage(A, 0, 0);
-      k.classList.add('radi-se');
+      var g = sl[koji], A = g && g.s[((Math.round(ugao) % N) + N) % N]; if (!A || !A.naturalWidth || A === bio) return;
+      bio = A; x.clearRect(0, 0, c.width, c.height); x.drawImage(A, 0, 0, c.width, c.height); b.classList.add('radi-se');
     }
     function korak(t) {
-      if (uvodT) {
-        var p = Math.min(1, (t - uvodT) / 2600), e = 1 - Math.pow(1 - p, 3); ugao = POC - N * (1 - e); if (p === 1) { uvodT = 0; ugao = POC; }
+      if (okret) {
+        /* pun okret; boja se menja dok je bočica okrenuta bokom */
+        var p = Math.min(1, (t - okret) / 1500), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; ugao = od + (N - od) * e;
+        if (novi && ugao >= N * .25 && p > .3) { koji = novi; novi = ''; }
+        if (p === 1) { okret = 0; ugao = 0; }
       } else if (!vuce) {
-        brz *= .93; ugao += brz;
-        if (Math.abs(brz) < .02) { var cilj = Math.round(ugao); ugao += (cilj - ugao) * .2; if (Math.abs(cilj - ugao) < .01) { ugao = cilj; brz = 0; crtaj(); rad = false; return; } }
+        brz *= .92; ugao += brz;
+        if (Math.abs(brz) < .02) { var m = Math.round(ugao); ugao += (m - ugao) * .25; if (Math.abs(m - ugao) < .01) { ugao = m; brz = 0; crtaj(); rad = false; return; } }
       }
       crtaj(); requestAnimationFrame(korak);
     }
     function kreni() { if (!rad) { rad = true; requestAnimationFrame(korak); } }
-    function ucitaj() {
-      for (var i = 0; i < N; i++) (function (i) {
-        var s = new Image(); s.decoding = 'async'; s.src = 'img/' + (mali ? 'bm' : 'b') + ('0' + i).slice(-2) + '.webp'; sl[i] = s;
-        (s.decode ? s.decode() : new Promise(function (r) { s.onload = r; })).then(function () { if (++ima === N && !mirno && !vuce && !rad && scrollY < innerHeight * .5) { uvodT = performance.now(); kreni(); } }, function () {});
-      })(i);
+    function okreni(id) {
+      novi = id; skup(id, function () {
+        if (novi !== id) return; if (mirno) { koji = id; novi = ''; ugao = 0; crtaj(); return; }
+        ugao = ((ugao % N) + N) % N; od = ugao > N * .5 ? ugao - N : ugao; okret = performance.now(); brz = 0; kreni();
+      });
     }
-    if (document.readyState === 'complete') ucitaj(); else addEventListener('load', ucitaj);
-    k.addEventListener('pointerdown', function (e) { vuce = true; uvodT = 0; px = e.clientX; brz = 0; k.classList.add('vuce'); k.setPointerCapture(e.pointerId); kreni(); });
-    k.addEventListener('pointermove', function (e) { if (!vuce) return; var d = (e.clientX - px) / Math.max(260, k.clientWidth * .6) * N * .75; px = e.clientX; ugao += d; brz = d * .6; });
-    function pusti() { vuce = false; k.classList.remove('vuce'); }
-    k.addEventListener('pointerup', pusti); k.addEventListener('pointercancel', pusti);
-    k.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); uvodT = 0; brz = e.key === 'ArrowLeft' ? -.5 : .5; kreni(); } });
+    $$('[data-kk]', k).forEach(function (a) { $('h3 button', a).addEventListener('click', function () {
+      if (a.classList.contains('vidi')) return;
+      $$('[data-kk]', k).forEach(function (e) { e.classList.toggle('vidi', e === a); $('h3 button', e).setAttribute('aria-expanded', e === a); }); okreni(a.dataset.kk);
+    }); });
+    var o = new IntersectionObserver(function (z) { if (!z[0].isIntersecting) return; o.disconnect(); skup('ruza', function () { crtaj(); if (!mirno && koji === 'ruza' && !novi && !vuce) { od = 0; okret = performance.now(); kreni(); } skup('citrus', function () { skup('oud'); }); }); }, { rootMargin: '30% 0px' }); o.observe(b);
+    b.addEventListener('pointerdown', function (e) { if (!sl.ruza) return; vuce = true; if (novi && sl[novi] && sl[novi].ok) { koji = novi; novi = ''; } okret = 0; px = e.clientX; brz = 0; b.classList.add('vuce'); b.setPointerCapture(e.pointerId); kreni(); });
+    b.addEventListener('pointermove', function (e) { if (!vuce) return; var d = (e.clientX - px) / Math.max(260, b.clientWidth * .6) * N * .75; px = e.clientX; ugao += d; brz = d * .6; });
+    function pusti() { vuce = false; b.classList.remove('vuce'); }
+    b.addEventListener('pointerup', pusti); b.addEventListener('pointercancel', pusti);
+    b.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); okret = 0; if (novi) { koji = novi; novi = ''; } brz = e.key === 'ArrowLeft' ? -.36 : .36; kreni(); } });
   }
 
-  /* --- Video: učita se i pusti kad je u ekranu; dugme ga zaustavlja */
-  function video() {
-    var v = $('[data-video]'), b = $('[data-pauza]'); if (!v) return; var hoce = !mirno;
-    function stanje() { b.classList.toggle('stoji', v.paused); b.setAttribute('aria-label', v.paused ? 'Pusti video' : 'Zaustavi video'); }
-    function pusti() { if (!v.src) v.src = innerWidth < 700 ? v.dataset.mob : innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video; var p = v.play(); if (p) p.catch(stanje); }
-    v.addEventListener('play', stanje); v.addEventListener('pause', stanje); stanje();
-    b.addEventListener('click', function () { hoce = v.paused; if (hoce) pusti(); else v.pause(); });
-    new IntersectionObserver(function (z) { if (z[0].isIntersecting) { if (hoce) pusti(); } else v.pause(); }).observe(v);
+  /* --- Snimak iza teksta: učita se tek kad je blizu */
+  function podloga() {
+    $$('video[data-src]').forEach(function (v) {
+      if (mirno) return;
+      new IntersectionObserver(function (z) { if (z[0].isIntersecting) { if (!v.src) v.src = innerWidth < 700 ? v.dataset.mob : v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { rootMargin: '20% 0px' }).observe(v);
+    });
+  }
+
+  /* --- Butici: svaki ima svoje radno vreme */
+  function gradovi() {
+    var g = $$('[data-grad]'); if (!g.length) return;
+    function o() { var m = sada().min; g.forEach(function (e) { var kraj = +e.dataset.grad, ot = m >= 600 && m < kraj; e.classList.toggle('zatvoreno', !ot); $('[data-stanje]', e).textContent = ot ? 'Otvoreno sada · radimo do ' + hm(kraj) : m < 600 ? 'Zatvoreno · otvaramo danas u 10:00' : 'Zatvoreno · otvaramo sutra u 10:00'; }); }
+    o(); setInterval(o, 30000);
+  }
+
+  /* --- Zakazivanje: do tri mirisa, butik, dan i sat; listić sa strane sve vreme pokazuje izbor */
+  function zakazi() {
+    var f = $('[data-zakazi]'); if (!f) return;
+    var MAX = 3, pol = $('.polica', f), izb = [], butik = 'Beograd', dan = null, sat = '', dani = $('.dani', f), sati = $('.sati-b', f), mes = $('.mesta', f);
+    var KRAJ = { 'Beograd': 22, 'Novi Sad': 21 }, DAN = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'];
+    function jez() { return H.lang || 'sr-Latn'; }
+    function kad(d, o) { return new Intl.DateTimeFormat(jez(), Object.assign({ timeZone: 'UTC' }, o)).format(d); }
+    function dva(n) { return ('0' + n).slice(-2); }
+    function listaDana() {
+      var q = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (p) { q[p.type] = +p.value; });
+      var prvi = sada().min >= (KRAJ[butik] - 1) * 60 ? 1 : 0, l = [];
+      for (var i = 0; i < 7; i++) l.push(new Date(Date.UTC(q.year, q.month - 1, q.day + i + prvi, 12)));
+      l.danas = Date.UTC(q.year, q.month - 1, q.day, 12); return l;
+    }
+    function upisi() {
+      $('#miris').value = izb.length ? izb.map(function (b) { return b.dataset.ime; }).join(', ') : 'Još ne znam';
+      $('#butik').value = butik; $('#vreme').value = sat;
+      $('#datum').value = DAN[dan.getUTCDay()] + ', ' + dva(dan.getUTCDate()) + '.' + dva(dan.getUTCMonth() + 1) + '.' + dan.getUTCFullYear() + '.';
+      $('[data-l=butik]', f).textContent = butik; $('[data-l=vreme]', f).textContent = sat; $('[data-l=dan]', f).textContent = kad(dan, { weekday: 'long', day: 'numeric', month: 'numeric' });
+    }
+    function crtajDane() {
+      var l = listaDana(); if (!dan || !l.some(function (d) { return +d === +dan; })) dan = l[0];
+      dani.innerHTML = l.map(function (d) { return '<button type="button" data-ne-prevodi data-d="' + +d + '" aria-pressed="' + (+d === +dan) + '"><span>' + kad(d, { weekday: 'short' }) + '</span><b>' + d.getUTCDate() + '</b><span>' + kad(d, { month: 'short' }) + '</span></button>'; }).join('');
+      crtajSate(+dan === l.danas);
+    }
+    function crtajSate(danas) {
+      var m = danas ? sada().min : 0, h = [], slob; for (var i = 10; i < KRAJ[butik]; i++) h.push({ t: i + ':00', ima: i * 60 > m + 20 });
+      slob = h.filter(function (x) { return x.ima; }); if (!slob.some(function (x) { return x.t === sat; })) sat = (slob.filter(function (x) { return x.t === '17:00'; })[0] || slob[0]).t;
+      sati.innerHTML = h.map(function (x) { return '<button type="button" data-ne-prevodi data-t="' + x.t + '" aria-pressed="' + (x.t === sat) + '"' + (x.ima ? '' : ' disabled') + '>' + x.t + '</button>'; }).join(''); upisi();
+    }
+    function crtajMesta(novo) {
+      mes.innerHTML = izb.length ? izb.map(function (b) { return '<img src="' + $('img', b).getAttribute('src') + '" alt="' + b.dataset.ime + '" data-ne-prevodi' + (b === novo ? '' : ' class="krivo"') + '>'; }).join('') : '<p>Poslužavnik je prazan. Izaberite miris ili ostavite izbor nama.</p>';
+      pol.classList.toggle('puna', izb.length >= MAX);
+      $$('button', pol).forEach(function (b) { b.setAttribute('aria-pressed', b.hasAttribute('data-prazno') ? !izb.length : izb.indexOf(b) >= 0); }); upisi();
+    }
+    function izaberi(b) { var i = izb.indexOf(b); if (i >= 0) izb.splice(i, 1); else { if (izb.length >= MAX) izb.shift(); izb.push(b); } crtajMesta(b); }
+    function uzmiButik(n) { butik = n; $$('[data-butik]', f).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.butik === n); }); crtajDane(); }
+    pol.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-prazno')) { izb = []; crtajMesta(); } else izaberi(b); });
+    f.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-butik],[data-d],[data-t]'); if (!b) return;
+      if (b.dataset.butik) uzmiButik(b.dataset.butik);
+      else if (b.dataset.d) { dan = new Date(+b.dataset.d); crtajDane(); $('[data-d="' + b.dataset.d + '"]', dani).focus(); }
+      else { sat = b.dataset.t; $$('button', sati).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); upisi(); }
+    });
+    $$('[data-biraj]').forEach(function (a) { a.addEventListener('click', function () { uzmiButik(a.dataset.biraj); }); });
+    document.addEventListener('jezik', crtajDane);
+    crtajDane(); var q = new URLSearchParams(location.search).get('miris'), p = q && $$('button', pol).filter(function (b) { return b.dataset.proba === q; })[0];
+    if (p) { izaberi(p); requestAnimationFrame(function () { $('#proba').scrollIntoView(); }); } else crtajMesta();
   }
 
   /* --- Osam sati: klizač menja fazu mirisa */
@@ -160,7 +280,7 @@
   }
 
   /* --- Mirisi, zapremina i katalog */
-  var MIR = {"br540": {"b": "Maison Francis Kurkdjian", "n": "Baccarat Rouge 540 Extrait", "t": "#E9CFC6", "v": [[70, 41990]], "o": "šafran, gorki badem, ambra, kedar"}, "black-orchid": {"b": "Tom Ford", "n": "Black Orchid", "t": "#E2DBD2", "v": [[50, 18990], [100, 26990]], "o": "crni tartuf, orhideja, pačuli"}, "lost-cherry": {"b": "Tom Ford", "n": "Lost Cherry", "t": "#EBD3D2", "v": [[30, 24990], [50, 33990]], "o": "crna višnja, liker, tonka zrno"}, "sauvage": {"b": "Dior", "n": "Sauvage Eau de Parfum", "t": "#DCE1E8", "v": [[60, 12490], [100, 16490]], "o": "bergamot, sečuanski biber, ambroksan"}, "kirke": {"b": "Tiziana Terenzi", "n": "Kirkè", "t": "#ECE2CC", "v": [[100, 23990]], "o": "marakuja, breskva, mošus, sandalovina"}, "cinnabar": {"b": "Estée Lauder", "n": "Cinnabar", "t": "#EFD9C0", "v": [[50, 8990]], "o": "karanfilić, cimet, tamjan, vanila"}, "intense-cafe": {"b": "Montale", "n": "Intense Café", "t": "#E2D7E3", "v": [[50, 9990], [100, 13990]], "o": "kafa, ruža, vanila, beli mošus"}, "my-way": {"b": "Giorgio Armani", "n": "My Way", "t": "#F0DBE0", "v": [[30, 7990], [50, 10990], [90, 14990]], "o": "cvet narandže, tuberoza, jasmin, vanila"}, "bal-dafrique": {"b": "Byredo", "n": "Bal d’Afrique", "t": "#E7E4DC", "v": [[50, 19990], [100, 27990]], "o": "bergamot, kadifica, vetiver, mošus"}, "good-girl": {"b": "Kilian Paris", "n": "Good Girl Gone Bad", "t": "#EEE7DF", "v": [[50, 26990]], "o": "jasmin, tuberoza, ruža, kajsija"}, "escentric02": {"b": "Escentric Molecules", "n": "Escentric 02", "t": "#E5E3DA", "v": [[30, 5990], [100, 12990]], "o": "ambroksan, vetiver, iris, tamjan"}, "musk-kashmir": {"b": "Attar Collection", "n": "Musk Kashmir", "t": "#E1E1DE", "v": [[100, 9990]], "o": "mošus, kašmir, ruža, oud"}, "pleasures": {"b": "Estée Lauder", "n": "Pleasures Intense", "t": "#EFD8E3", "v": [[50, 7490], [100, 10990]], "o": "božur, beli ljiljan, pačuli"}, "zara-oriental": {"b": "Zara", "n": "Woman Oriental", "t": "#EFE3CF", "v": [[100, 2990]], "o": "vanila, ambra, sandalovina"}};
+  var MIR = {"etar-ruza": {"b": "Etar", "n": "Ruža", "t": "", "v": [[50, 12900], [100, 18900]], "o": "ruža, malina, pačuli"},"etar-citrus": {"b": "Etar", "n": "Citrus", "t": "", "v": [[50, 12900], [100, 18900]], "o": "limun, bergamot, neroli"},"etar-oud": {"b": "Etar", "n": "Oud", "t": "", "v": [[50, 12900], [100, 18900]], "o": "oud, dim, sandalovina"}, "br540": {"b": "Maison Francis Kurkdjian", "n": "Baccarat Rouge 540 Extrait", "t": "#E9CFC6", "v": [[70, 41990]], "o": "šafran, gorki badem, ambra, kedar"}, "black-orchid": {"b": "Tom Ford", "n": "Black Orchid", "t": "#E2DBD2", "v": [[50, 18990], [100, 26990]], "o": "crni tartuf, orhideja, pačuli"}, "lost-cherry": {"b": "Tom Ford", "n": "Lost Cherry", "t": "#EBD3D2", "v": [[30, 24990], [50, 33990]], "o": "crna višnja, liker, tonka zrno"}, "sauvage": {"b": "Dior", "n": "Sauvage Eau de Parfum", "t": "#DCE1E8", "v": [[60, 12490], [100, 16490]], "o": "bergamot, sečuanski biber, ambroksan"}, "kirke": {"b": "Tiziana Terenzi", "n": "Kirkè", "t": "#ECE2CC", "v": [[100, 23990]], "o": "marakuja, breskva, mošus, sandalovina"}, "cinnabar": {"b": "Estée Lauder", "n": "Cinnabar", "t": "#EFD9C0", "v": [[50, 8990]], "o": "karanfilić, cimet, tamjan, vanila"}, "intense-cafe": {"b": "Montale", "n": "Intense Café", "t": "#E2D7E3", "v": [[50, 9990], [100, 13990]], "o": "kafa, ruža, vanila, beli mošus"}, "my-way": {"b": "Giorgio Armani", "n": "My Way", "t": "#F0DBE0", "v": [[30, 7990], [50, 10990], [90, 14990]], "o": "cvet narandže, tuberoza, jasmin, vanila"}, "bal-dafrique": {"b": "Byredo", "n": "Bal d’Afrique", "t": "#E7E4DC", "v": [[50, 19990], [100, 27990]], "o": "bergamot, kadifica, vetiver, mošus"}, "good-girl": {"b": "Kilian Paris", "n": "Good Girl Gone Bad", "t": "#EEE7DF", "v": [[50, 26990]], "o": "jasmin, tuberoza, ruža, kajsija"}, "escentric02": {"b": "Escentric Molecules", "n": "Escentric 02", "t": "#E5E3DA", "v": [[30, 5990], [100, 12990]], "o": "ambroksan, vetiver, iris, tamjan"}, "musk-kashmir": {"b": "Attar Collection", "n": "Musk Kashmir", "t": "#E1E1DE", "v": [[100, 9990]], "o": "mošus, kašmir, ruža, oud"}, "pleasures": {"b": "Estée Lauder", "n": "Pleasures Intense", "t": "#EFD8E3", "v": [[50, 7490], [100, 10990]], "o": "božur, beli ljiljan, pačuli"}, "zara-oriental": {"b": "Zara", "n": "Woman Oriental", "t": "#EFE3CF", "v": [[100, 2990]], "o": "vanila, ambra, sandalovina"}};
   function rsd(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.') + ' RSD'; }
   function cenaZa(id, ml) { return MIR[id].v.filter(function (v) { return v[0] === ml; })[0][1]; }
   function katalog() {
@@ -250,7 +370,7 @@
       $('.k-prazno', dlg).focus();
     });
   }
-  korpaRadi(); katalog(); bocica(); video(); vreme();
+  korpaRadi(); katalog(); uvod(); kuca(); podloga(); vreme(); gradovi(); zakazi();
 })();
 
 /* --- Naslovi: ako se reč prelomi na pola (duge reči u prevodima), slova se smanje dok ne stane cela */
