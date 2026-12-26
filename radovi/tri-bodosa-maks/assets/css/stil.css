@@ -54,7 +54,7 @@ html.zatvoreno .kontakt .vib{background:var(--mesing);color:var(--zelena)}
 .jez{position:relative}
 .jez summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--zelena);cursor:pointer;font-weight:500}
 .jez summary::-webkit-details-marker{display:none}
-.jez>div{position:absolute;right:0;top:calc(100% + 12px);width:224px;padding:8px;border-radius:26px;background:var(--krem);color:var(--mastilo);box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
+.jez>div{max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain;position:absolute;right:0;top:calc(100% + 12px);width:224px;padding:8px;border-radius:26px;background:var(--krem);color:var(--mastilo);box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
 .jez>div>*{display:flex;align-items:center;width:100%;min-height:46px;padding:0 16px;border:0;border-radius:20px;background:none;text-decoration:none;text-align:left;cursor:pointer}
 .jez>div>:hover{background:var(--krem-2)}
 .jez>div>:is([aria-current],[aria-pressed=true]){background:var(--somot);color:var(--krem)}
@@ -372,3 +372,6 @@ html:is(.mirno,:not(.js)) .senka-d{background:linear-gradient(0deg,var(--zelena)
 .mapa .dugmad .dugme{padding:0 19px}
 .uz{white-space:nowrap}
 .polje select{appearance:none;-webkit-appearance:none;padding-right:48px;background:#f8f2e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b2a22' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.500l6 6 6-6'/%3E%3C/svg%3E") right 18px center/20px no-repeat}
+/* duge reči u nemačkom i ruskom */
+@media(max-width:560px){html:is([lang=de],[lang=ru]) h1:not(.ulaz h1,.naslov h1){font-size:min(46px,9.4vw)}}
+html[lang=de] .dan-p small{font-size:12px;letter-spacing:-.02em}

@@ -272,17 +272,17 @@
   <!-- Prvo najjači primer (Maks), pa manji paketi, radovi i na kraju cene. Sve pojedinosti su na paketi.html, svi radovi na radovi.html. -->
   <section class="sec sec--prva" id="primer">
     <div class="glavni">
-      <a class="film" id="film-maks" href="radovi/tri-bodosa-maks/index.html" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/paketi/maks-laptop.webp" data-film="img/paketi/maks" aria-label="Snimak sajta „Tri bođoša“ u paketu Maks dok se skroluje"></video></a>
+      <a class="film" id="film-maks" data-primer="maks" href="radovi/tri-bodosa-maks/index.html" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/paketi/maks-laptop.webp" data-film="img/paketi/maks" aria-label="Snimak sajta „Tri bođoša“ u paketu Maks dok se skroluje"></video></a>
       <div class="glavni__t">
         <span class="eyebrow">Paket Maks</span>
         <h2>Sajt koji se pamti</h2>
         <p>Video, filmski efekti i porudžbina iz menija. Restoran je izmišljen, sajt radi.</p>
-        <div class="dug"><a class="btn btn--ink" id="primer-maks" href="radovi/tri-bodosa-maks/index.html">Otvorite sajt</a><a class="btn btn--line" href="paketi.html#maks">Šta ulazi u paket</a></div>
+        <div class="dug"><a class="btn btn--ink" id="primer-maks" data-primer="maks" href="radovi/tri-bodosa-maks/index.html">Otvorite sajt</a><a class="btn btn--line" href="paketi.html#maks">Šta ulazi u paket</a></div>
       </div>
     </div>
     <div class="manji" role="group" aria-label="Isti restoran u manjim paketima">
-      <a id="primer-pro" href="radovi/tri-bodosa-pro/index.html"><div class="phone"><span><img src="img/tri-bodosa/pro.webp" alt="Sajt „Tri bođoša“ u paketu Pro, na telefonu" loading="lazy" width="600" height="1108"></span></div><div><h3>Pro</h3><p>Isti restoran na pet stranica, sa drugim jezikom i formom za upit.</p></div></a>
-      <a href="radovi/tri-bodosa/index.html"><div class="phone"><span><img src="img/tri-bodosa/osnovni.webp" alt="Sajt „Tri bođoša“ u paketu Osnovni, na telefonu" loading="lazy" width="600" height="1108"></span></div><div><h3>Osnovni</h3><p>Isti restoran na jednoj stranici: meni, radno vreme i poziv.</p></div></a>
+      <a id="primer-pro" data-primer="pro" href="radovi/tri-bodosa-pro/index.html"><div class="phone"><span><img data-jez="img/tri-bodosa/pro" src="img/tri-bodosa/pro.webp" alt="Sajt „Tri bođoša“ u paketu Pro, na telefonu" loading="lazy" width="600" height="1108"></span></div><div><h3>Pro</h3><p>Isti restoran na pet stranica, sa drugim jezikom i formom za upit.</p></div></a>
+      <a data-primer="osnovni" href="radovi/tri-bodosa/index.html"><div class="phone"><span><img data-jez="img/tri-bodosa/osnovni" src="img/tri-bodosa/osnovni.webp" alt="Sajt „Tri bođoša“ u paketu Osnovni, na telefonu" loading="lazy" width="600" height="1108"></span></div><div><h3>Osnovni</h3><p>Isti restoran na jednoj stranici: meni, radno vreme i poziv.</p></div></a>
     </div>
   </section>
 
@@ -308,7 +308,7 @@
           <div class="pkc__p">45.000<small>din</small></div>
           <p class="pkc__d"><b>Sajt koji se pamti.</b> <span>Za lokal koji želi da se izdvoji. Gost pogleda ponudu i odmah poruči, zakaže ili izračuna cenu, a mi sredimo i ono van sajta: mapu, stalak i domen.</span></p>
           <span class="pkc__r">Rok: oko 3 nedelje</span>
-          <div class="dug"><a class="btn btn--ink" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Maks%20%2845.000%20din%29%20za%20sajt.">Izaberite Maks</a><a class="btn btn--line" id="paket-maks" href="radovi/tri-bodosa-maks/index.html">Otvorite primer</a></div>
+          <div class="dug"><a class="btn btn--ink" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20paket%20Maks%20%2845.000%20din%29%20za%20sajt.">Izaberite Maks</a><a class="btn btn--line" id="paket-maks" data-primer="maks" href="radovi/tri-bodosa-maks/index.html">Otvorite primer</a></div>
         </div>
         <ul>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><div><b>Sve iz paketa Pro</b><span>Do 5 stranica, drugi jezik, animacije i forma za upit.</span></div></li>
@@ -496,7 +496,7 @@
         <h3>Želite ovakav meni?</h3>
         <p>Napišite nam ime lokala i broj stolova, pa vam šaljemo ponudu.</p>
       </div>
-      <div class="mcta"><a class="btn btn--ink" id="mUpit" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20elektronski%20meni%20sa%20QR%20kodom.">Pošaljite upit na WhatsApp</a><a class="btn btn--line" id="primer-meni" href="radovi/tri-bodosa-pro/meni.html">Pogledajte primer menija</a></div>
+      <div class="mcta"><a class="btn btn--ink" id="mUpit" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20elektronski%20meni%20sa%20QR%20kodom.">Pošaljite upit na WhatsApp</a><a class="btn btn--line" id="primer-meni" data-primer="meni" href="radovi/tri-bodosa-pro/meni.html">Pogledajte primer menija</a></div>
     </div>
     <p class="note"><b>Demo.</b> Restoran Tri bođoša je izmišljen, a pločica pokazuje kako bi izgledala za vaš lokal. Karta na stalku: © OpenStreetMap contributors.</p>
   </section>
@@ -650,14 +650,7 @@ if(ms){ms.addEventListener('load',mPosalji);[].forEach.call(document.querySelect
 var mu=document.getElementById('mUpit');if(mu)mu.addEventListener('click',function(){mu.href='https://wa.me/381621892689?text='+encodeURIComponent((window.prevedi||function(x){return x})('Zdravo! Zanima me elektronski meni sa QR kodom.'))});
 })();
 </script>
-<script>
-/* primeri Pro i Maks postoje na srpskom, engleskom i mađarskom: link i slike prate izabrani jezik, a za ostale jezike otvara se engleski */
-document.addEventListener('jezik',function(e){var l=e.detail.jezik,x=l==='sr'?'':l==='hu'?l:'en';
-document.getElementById('primer-meni').setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/'+(x==='hu'?'etlap':'menu'):'meni')+'.html');
-document.getElementById('primer-pro').setAttribute('href','radovi/tri-bodosa-pro/'+(x?x+'/':'')+'index.html');
-['primer-maks','film-maks','paket-maks'].forEach(function(i){document.getElementById(i).setAttribute('href','radovi/tri-bodosa-maks/'+(x||'index')+'.html')});
-[].forEach.call(document.querySelectorAll('#primer-pro img'),function(m){var s=m.getAttribute('src').replace(/(-en|-hu)?\.webp$/,(x?'-'+x:'')+'.webp');if(m.getAttribute('src')!==s)m.src=s})});
-</script>
+<script src="js/primeri.js"></script>
 <script src="js/film.js"></script>
 <script src="js/mape.js"></script>
 <script src="js/prevodi.js"></script>

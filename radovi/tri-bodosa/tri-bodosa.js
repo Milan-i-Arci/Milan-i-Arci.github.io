@@ -11,8 +11,9 @@
     Object.keys(IZUZECI).forEach(function (k) { s = s.replace(new RegExp(k, 'g'), IZUZECI[k]); });
     return s.replace(/lj|nj|dž|[a-zčćđšž]/gi, function (x) { return SLOVA[x] || x; });
   }
+  var TB = window.TB; /* tekstovi radnog vremena na stranim jezicima; srpska strana ga nema */
   var pismo = 'lat', cvorovi = [], atributi = [], naslov = document.title;
-  try { if (localStorage.getItem(KLJUC) === 'cir') pismo = 'cir'; } catch (e) {}
+  if (!TB) try { if (localStorage.getItem(KLJUC) === 'cir') pismo = 'cir'; } catch (e) {}
   function p(s) { return pismo === 'cir' ? cir(s) : s; }
 
   function popisi() {
@@ -49,6 +50,7 @@
     var tekst = otvoreno ? 'Otvoreno sada, do ' + (danas[1] === 24 ? 'ponoći' : danas[1] + ' h')
       : t.sat < danas[0] ? 'Zatvoreno, otvaramo danas u ' + danas[0] + ' h'
       : 'Zatvoreno, otvaramo sutra u ' + sutra[0] + ' h';
+    if (TB) tekst = (otvoreno ? (danas[1] === 24 ? TB.otvp : TB.otv) : t.sat < danas[0] ? TB.zatd : TB.zats).replace('{h}', otvoreno ? danas[1] : t.sat < danas[0] ? danas[0] : sutra[0]);
     tekst = p(tekst);
     document.documentElement.classList.toggle('zatvoreno', !otvoreno);
     document.querySelectorAll('[data-radi]').forEach(function (e) { if (e.textContent !== tekst) e.textContent = tekst; });
@@ -57,13 +59,16 @@
     });
   }
 
-  popisi();
-  primeniPismo();
-  document.querySelector('[data-pismo]').addEventListener('click', function () {
-    pismo = pismo === 'cir' ? 'lat' : 'cir';
-    try { localStorage.setItem(KLJUC, pismo); } catch (e) {}
+  if (TB) osvezi();
+  else {
+    popisi();
     primeniPismo();
-  });
+    document.querySelector('[data-pismo]').addEventListener('click', function () {
+      pismo = pismo === 'cir' ? 'lat' : 'cir';
+      try { localStorage.setItem(KLJUC, pismo); } catch (e) {}
+      primeniPismo();
+    });
+  }
   setInterval(osvezi, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 })();

@@ -22,8 +22,9 @@
   }
   function sati(datum) { var p = praznik(datum); return raspon(p ? p.radi : (D.radnoVreme || {})[DANI[dan(datum)]]); }
   function hhmm(x) { x = x % 24; var m = Math.round((x % 1) * 60); return Math.floor(x) + ':' + (m < 10 ? '0' : '') + m; }
-  function h(x) { return J === 'en' || x % 1 ? hhmm(x) : String(x % 24); }
-  function odDo(r) { return h(r[0]) + '–' + (r[1] === 24 ? (J === 'en' ? '24:00' : 24) : h(r[1])) + TB.h; }
+  var PUN = 'en ru sk ro'.indexOf(J) >= 0; /* jezici koji sat pišu kao 9:00 */
+  function h(x) { return PUN || x % 1 ? hhmm(x) : String(x % 24); }
+  function odDo(r) { return h(r[0]) + '–' + (r[1] === 24 ? (PUN ? '24:00' : 24) : h(r[1])) + TB.h; }
   function sklop(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
   function stanje(t) {
     var juce = sati(pomeri(t.datum, -1)), danas = sati(t.datum), do_ = null;
@@ -53,10 +54,10 @@
   pokusaj(function () {
     $$('[data-dan]').forEach(function (e) { var v = (D.radnoVreme || {})[e.dataset.dan], r = raspon(v); $('dd', e).textContent = r ? odDo(r) : TB.zatv; });
     var t = sada().datum, sl = (D.praznici || []).filter(function (x) { return x && x.datum >= t && x.datum <= pomeri(t, 21); }).sort(function (a, b) { return a.datum < b.datum ? -1 : 1; });
-    if (sl.length) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); var d = +x.datum.slice(8), m = +x.datum.slice(5, 7); return (J === 'en' ? d + '\u00a0' + TB.mes[m - 1] : J === 'hu' ? TB.mes[m - 1] + '\u00a0' + d + '.' : d + '.\u00a0' + m + '.') + ' ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
+    if (sl.length) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); var d = +x.datum.slice(8), m = +x.datum.slice(5, 7); return ('en ru ro'.indexOf(J) >= 0 ? d + '\u00a0' + TB.mes[m - 1] : J === 'hu' ? TB.mes[m - 1] + '\u00a0' + d + '.' : d + '.\u00a0' + m + '.') + ' ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
   });
   /* Jela dobijaju redni broj po redosledu u meniju, isti u strani i u korpi. */
-  function novac(x, srpski) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, srpski || sr ? '.' : J === 'en' ? ',' : '\u00a0') + '\u00a0RSD'; }
+  function novac(x, srpski) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, srpski || sr || J === 'de' || J === 'ro' ? '.' : J === 'en' ? ',' : '\u00a0') + '\u00a0RSD'; }
   function ime(j) { return !sr && Array.isArray(j[J]) && j[J][0] || j.naziv; }
   function opis(j) { return !sr && Array.isArray(j[J]) ? j[J][1] : j.opis; }
   var JELA = [];
@@ -127,7 +128,7 @@
   function imeTel(f, k) { var e = f.elements; return [[e.ime, greska(e.ime, k + '-ime', e.ime.value.trim() ? '' : TB.gIme)], [e.tel, greska(e.tel, k + '-tel', e.tel.value.replace(/\D/g, '').length < 8 ? TB.gTel : '')]]; }
   function proveraUzivo(f) { f.addEventListener('input', function (e) { var g = e.target.getAttribute && e.target.getAttribute('aria-describedby'); if (g) greska(e.target, g, ''); }); }
   function prvaGreska(l) { var x = l.filter(function (r) { return !r[1]; })[0]; if (x) { x[0].focus({ preventScroll: true }); x[0].scrollIntoView({ block: 'center', behavior: mirno ? 'auto' : 'smooth' }); } return !!x; }
-  function gost(e) { return '\nIme: ' + e.ime.value.trim() + '\nTelefon: ' + e.tel.value.trim() + (e.napomena.value.trim() ? '\nNapomena: ' + e.napomena.value.trim() : '') + (sr ? '' : '\nJezik gosta: ' + (J === 'en' ? 'engleski' : 'mađarski')); }
+  function gost(e) { return '\nIme: ' + e.ime.value.trim() + '\nTelefon: ' + e.tel.value.trim() + (e.napomena.value.trim() ? '\nNapomena: ' + e.napomena.value.trim() : '') + (sr ? '' : '\nJezik gosta: ' + { en: 'engleski', hu: 'mađarski', de: 'nemački', ru: 'ruski', sk: 'slovački', ro: 'rumunski' }[J]); }
   posle.push(function () { $$('.greska').forEach(function (g) { if (g.dataset.t) g.textContent = p(g.dataset.t); }); });
   $$('[data-osoba]').forEach(function (b) { b.dataset.r = b.dataset.r || b.getAttribute('aria-label'); });
 
@@ -204,10 +205,10 @@
         x.forEach(function (v) { var o = radio('vreme', hhmm(v), hhmm(v) === vr, false), s = document.createElement('span'); o.className = 'pil'; s.textContent = hhmm(v); o.append(s); q.append(o); }); r.append(n, q); vE.append(r);
       });
     }
-    function osoba(n) { return TB.osobe.split('|')[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2].replace('{n}', n); }
+    function osoba(n) { return TB.osobe.split('|')[sr || J === 'ru' ? (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2) : n === 1 ? 0 : n < (J === 'ro' ? 20 : 5) ? 1 : 2].replace('{n}', n); }
     function sazetak() {
       $('[data-broj-osoba]').textContent = ode; $('[data-veliko]').hidden = ode <= 8; $('[data-osoba="-1"]').disabled = ode <= 1; $('[data-osoba="1"]').disabled = ode >= max;
-      var m = dat && TB.mes[dat.slice(5, 7) - 1], n = dat && +dat.slice(8), d = dat && TB.dan[dan(dat)] + ', ' + (J === 'hu' ? m + ' ' + n + '.' : J === 'en' ? n + ' ' + m : n + '. ' + m);
+      var m = dat && TB.mes[dat.slice(5, 7) - 1], n = dat && +dat.slice(8), d = dat && TB.dan[dan(dat)] + ', ' + (J === 'hu' ? m + ' ' + n + '.' : 'en ru ro'.indexOf(J) >= 0 ? n + ' ' + m : n + '. ' + m);
       $('[data-sazetak]').textContent = p([d ? d.charAt(0).toUpperCase() + d.slice(1) + (vr ? ' ' + TB.u + ' ' + vr : '') : '', osoba(ode)].filter(Boolean).join(', '));
     }
     /* fotografija pokazuje salu u izabrano vreme, a bašta svoju sliku */
