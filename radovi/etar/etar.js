@@ -110,7 +110,7 @@
     var K = $$('.kadar', k), V = $$('video', k), P = $$('.prica', k), D = $$('[data-ide]', k), pz = $('[data-pauza]', k), sad = 0, hoce = !mirno, vidi = true, usao = false;
     var vrsta = innerWidth <= 820 ? '-m' : innerWidth * (devicePixelRatio || 1) > 2100 ? '-v' : '';
     function put(i, sta) { return V[i].dataset.film + vrsta + sta; }
-    function slika(i) { var s = $('img', K[i]); if (!s.src) s.src = put(i, '.webp'); }
+    function slika(i) { var s = $('img', K[i]); if (!s.src) s.src = vrsta ? put(i, '.webp') : V[i].dataset.film + '-s.webp'; }
     function spremi(i) { if (!V[i].getAttribute('src')) { V[i].src = put(i, '.mp4'); V[i].preload = 'auto'; V[i].load(); } }
     function stanje() { pz.classList.toggle('stoji', !hoce); pz.setAttribute('aria-label', hoce ? 'Zaustavi video' : 'Pusti video'); }
     function mir(i) { slika(i); K[i].classList.add('mirno'); D[i].style.setProperty('--p', 1); }
