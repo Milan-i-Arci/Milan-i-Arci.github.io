@@ -1,6 +1,8 @@
 /* Prevodi za ovaj sajt: "srpski tekst":[engleski, mađarski, nemački, ruski, slovački, rumunski].
    Kad se menja srpski tekst na strani, promeniti ga i ovde. # menja bilo koji broj, * bilo koji tekst. */
 window.PREVODI={
+"Mrtvo dizanje sa šipkom u sali":["Barbell deadlift in the gym","Felhúzás rúddal a teremben","Kreuzheben mit der Langhantel im Studio","Становая тяга со штангой в зале","Mŕtvy ťah s osou v posilňovni","Îndreptări cu bara în sală"],
+"Magnezijum na dlanovima pre dizanja":["Chalk on the palms before a lift","Magnézia a tenyéren emelés előtt","Magnesia an den Händen vor dem Heben","Магнезия на ладонях перед подходом","Magnézium na dlaniach pred zdvihom","Magneziu pe palme înainte de ridicare"],
 "Raspored":["Schedule","Órarend","Kursplan","Расписание","Rozvrh","Orar"],
 "Treneri":["Trainers","Edzők","Trainer","Тренеры","Tréneri","Antrenori"],
 "Članarine":["Memberships","Bérletek","Mitgliedschaft","Абонементы","Členstvá","Abonamente"],
