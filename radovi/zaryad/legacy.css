@@ -160,3 +160,4 @@ form .dug .b{flex:1 1 200px}.gre{color:#9a2f16;font-weight:700}.sit{font-size:16
 @media (max-width:520px){.red b{font-size:22px;letter-spacing:-.02em}}@media (max-width:374px){.red b{font-size:18px}.red div{grid-template-columns:16px 62px minmax(0,1fr) auto;column-gap:8px}}
 @media (max-width:374px){.dno{gap:6px;padding-left:8px;padding-right:8px;grid-template-columns:repeat(3,minmax(0,auto))}.dno .b{font-size:15px;padding:6px 8px}}
 @media (max-width:374px){.fut .logo{font-size:30px;flex-wrap:wrap}html[lang=ru] .red b{font-size:15.5px}}
+.krt td{white-space:nowrap}
