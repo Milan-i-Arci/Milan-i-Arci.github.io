@@ -24,3 +24,5 @@ html:not([lang^=sr]) .ui-btn{font-size:9px}
 @media(max-width:370px){.top__nav a[href="#sajtovi"]{display:none}}
 @media(max-width:340px){.top__nav{gap:8px}}
 html:not([lang^=sr]) .logo .fallback{font-size:clamp(28px,8.6vw,108px)}
+/* privatnost je u zaglavlju, ali sitno i sporedno */
+.top__nav a[href="privatnost.html"]{font-size:12.5px;font-weight:400;opacity:.7}
