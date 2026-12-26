@@ -90,3 +90,6 @@ body{font-size:19px;line-height:1.55}h1,h2,h3{font-weight:400}.dugme{font-weight
  .vrsta>img{position:static;height:110vw;order:0}.vrsta>div,.lat>div{padding:36px var(--rub) 48px}.prica>img{height:100vw}
  .platno{height:54svh;min-height:380px}.kaze{bottom:14px;font-size:19px}.alat{padding:24px var(--rub) 40px}.saveti ol{grid-template-columns:1fr}.gal [data-galerija]{grid-template-columns:repeat(2,1fr)}.svadba{grid-template-columns:1fr}
 }
+/* privatnost je u zaglavlju, ali sitno i sporedno */
+@media(min-width:1061px){.vrh nav a[href="privatnost.html"]{font-size:13.5px;font-weight:400;opacity:.8}}
+@media(max-width:1060px){.vrh nav a[href="privatnost.html"]{font-size:16px;font-weight:400;min-height:48px;border:0;opacity:.85}}

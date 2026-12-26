@@ -63,7 +63,7 @@ footer{background:var(--vrh);color:var(--vrh-t);padding:clamp(40px,5vw,72px) var
 .napomena{background:#dcebe3}h1,h2,h3,.logo{font-weight:900;letter-spacing:-.025em}h1{font-size:clamp(44px,7.4vw,124px);line-height:.92}h2{font-size:clamp(32px,4.4vw,70px);line-height:.98}h3{font-size:clamp(26px,2.4vw,38px)}.logo{font-size:25px}
 .dugme{padding:0 30px 0 24px}
 .uvod{position:relative;display:grid;align-items:end;min-height:calc(100svh - 106px);background:#4f6040;color:#fff;overflow:hidden}.uvod>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:60% 60%}
-.uvod>div{position:relative;padding:40px var(--rub) clamp(36px,5vw,76px);display:grid;justify-items:start}.uvod h1{text-shadow:0 2px 30px rgba(28,42,20,.55)}.uvod p{font-size:clamp(19px,1.5vw,23px);font-weight:700;margin:18px 0 24px}
+.uvod>div{position:relative;padding:40px var(--rub) clamp(36px,5vw,76px);display:grid;justify-items:start}.uvod h1{text-shadow:0 2px 30px rgba(28,42,20,.55)}.uvod>div{background:linear-gradient(to top,rgba(28,42,20,.62),rgba(28,42,20,.3) 55%,transparent)}.uvod p{text-shadow:0 1px 3px rgba(20,32,14,.75),0 0 16px rgba(20,32,14,.8);font-size:clamp(19px,1.5vw,23px);font-weight:700;margin:18px 0 24px}
 .tok{position:relative;padding:clamp(80px,9vw,150px) var(--rub);display:grid;gap:clamp(110px,14vw,230px);overflow:hidden}
 .reka{position:absolute;inset:0;pointer-events:none}.reka>path{fill:none;stroke-linecap:round}.reka .obala{stroke:#e9f2ec;stroke-width:clamp(120px,21vw,330px)}.reka .voda{stroke:#cfe3d8;stroke-width:clamp(74px,14vw,220px)}.reka .matica{stroke:#a9cbbb;stroke-width:3;stroke-dasharray:26 40}
 .st{position:relative;width:min(43%,640px)}.st.d{justify-self:end}.st p{margin:14px 0 20px;max-width:27em}.st>a:not(.dugme){font-weight:700;display:inline-block;padding:8px 0;text-decoration-color:var(--akc);text-decoration-thickness:3px}.st .sl{margin-bottom:26px}
@@ -82,3 +82,6 @@ footer{background:var(--vrh);color:var(--vrh-t);padding:clamp(40px,5vw,72px) var
 @media(max-width:820px){.st,.st.d{width:80%;justify-self:start}.tok{gap:84px}.reka .obala{stroke-width:110px}.reka .voda{stroke-width:70px}.kuca>div{width:96%}.kuca img{height:70svh}
 .pod>div,.tabla dl>div,.pola,.kk>div,.upis{grid-template-columns:minmax(0,1fr)}.pod>img{height:44svh}.pola .sl img{height:46svh}.pola>div:last-child{padding-left:var(--rub)}.uvod{min-height:calc(100svh - 90px)}.uvod>div{padding-bottom:96px}.uvod>img{object-position:66% 50%}
 .disc article{min-height:0;display:block}.disc article>img{position:static;height:40svh}.disc article>div,.disc article:nth-of-type(2)>div{width:auto;clip-path:none;padding:24px var(--rub) 48px}.gal>div{columns:2}.upis form{padding-left:var(--rub)}}
+/* privatnost je u zaglavlju, ali sitno i sporedno */
+@media(min-width:1061px){.vrh nav a[href="privatnost.html"]{font-size:13.5px;font-weight:400;opacity:.8}}
+@media(max-width:1060px){.vrh nav a[href="privatnost.html"]{font-size:16px;font-weight:400;min-height:48px;border:0;opacity:.85}}

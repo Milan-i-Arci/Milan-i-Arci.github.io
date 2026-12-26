@@ -9,7 +9,7 @@
     if (!x.isIntersecting) return; var e = x.target; o.unobserve(e); e.classList.add('ide'); e.classList.remove('ceka');
     setTimeout(function () { e.classList.remove('ide'); e.style.removeProperty('--k-d'); }, 1900);
   }); }, { rootMargin: '0px 0px -8% 0px' });
-  var grupe = $$('.miris,.trake a,.nota .okvir,.redovi li,.dva dl div,.butici article').filter(function (e) { return e.offsetParent && e.getBoundingClientRect().top > innerHeight * .92; });
+  var grupe = $$('.miris,.redovi li,.dva dl div,.mapa').filter(function (e) { return e.offsetParent && e.getBoundingClientRect().top > innerHeight * .92; });
   grupe.forEach(function (e) {
     var r = e.getBoundingClientRect(), red = [].filter.call(e.parentNode.children, function (x) { return x.offsetParent && Math.abs(x.getBoundingClientRect().top - r.top) < 4; });
     var i = red.length > 1 ? red.indexOf(e) : e.tagName === 'LI' || e.parentNode.tagName === 'DL' ? [].indexOf.call(e.parentNode.children, e) % 5 : 0;
@@ -18,11 +18,21 @@
   /* filter i pretraga premeštaju kartice: što je tada sakriveno ne sme da ostane prazno */
   $$('#q,#nota,#red,[data-f],[data-ponisti]').forEach(function (e) { ['input', 'change', 'click'].forEach(function (v) { e.addEventListener(v, function () { $$('.miris.ceka').forEach(function (m) { o.unobserve(m); m.classList.remove('ceka'); m.style.removeProperty('--k-d'); }); }); }); });
 
-  /* --- Dubina: slike nota kasne za okvirom */
-  var dub = $$('.trake a,.nota .okvir'), vid = [], c = 0;
-  dub.forEach(function (e) { e.setAttribute('data-dubina', ''); });
+  /* --- Dubina: velike slike kasne za okvirom */
+  var dub = $$('.grad .pomak,.sa-slikom>img,.tok .okvir img'), vid = [], c = 0;
   var od = new IntersectionObserver(function (z) { z.forEach(function (x) { var i = vid.indexOf(x.target); if (x.isIntersecting) { if (i < 0) vid.push(x.target); } else if (i >= 0) vid.splice(i, 1); }); crtaj(); }, { rootMargin: '10% 0px' });
   dub.forEach(function (e) { od.observe(e); });
+
+  /* --- Tok probe: osvetli se korak koji je u sredini; note: označi se ona koja je na ekranu */
+  var kor = $$('[data-tok] li'), not = $$('.nota'), skok = $$('.skok a');
+  function sredina() {
+    if (kor.length) { var n = 0, naj = 1e9; kor.forEach(function (e, i) { var r = e.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .52); if (d < naj) { naj = d; n = i; } }); kor.forEach(function (e, i) { e.classList.toggle('sada', i === n); }); }
+    if (skok.length) { var t = -1; not.forEach(function (e, i) { if (e.getBoundingClientRect().top < innerHeight * .5) t = i; }); skok.forEach(function (e, i) { if (i === t) { if (!e.hasAttribute('aria-current')) { e.setAttribute('aria-current', 'true'); e.parentNode.scrollTo({ left: e.offsetLeft - 60, behavior: 'smooth' }); } } else e.removeAttribute('aria-current'); }); }
+  }
+
+  /* visoka nota ne sme da bude pokrivena dok se ne pročita do dna */
+  function vrhovi() { not.forEach(function (e) { e.style.setProperty('--gore', Math.min(138, innerHeight - e.offsetHeight) + 'px'); }); }
+  vrhovi(); addEventListener('resize', vrhovi); addEventListener('load', vrhovi); D.addEventListener('jezik', vrhovi);
 
   /* --- Osam sati: skrol pomera sate; klizač i dalje radi prstom ili mišem */
   var v = D.querySelector('[data-vreme]'), put, kl, zad = -1;
@@ -38,7 +48,8 @@
   }
   function crtaj() {
     c = 0; sati(); var V = innerHeight;
-    vid.forEach(function (e) { var r = e.getBoundingClientRect(), q = ((r.top + r.height / 2) / V - .5) * -1, y = Math.round(Math.max(-.6, Math.min(.6, q)) * r.height * .12), s = e.querySelector('img'); s.style.transform = 'translate3d(0,' + y + 'px,0)'; e.style.setProperty('--y', y + 'px'); });
+    sredina();
+    vid.forEach(function (e) { var r = e.parentNode.getBoundingClientRect(), q = (r.top + r.height / 2) / V - .5; e.style.transform = 'translate3d(0,' + Math.round(Math.max(-.7, Math.min(.7, q)) * r.height * -.11) + 'px,0)'; });
   }
   function kasnije() { if (!c) c = requestAnimationFrame(crtaj); }
   addEventListener('scroll', kasnije, { passive: true }); addEventListener('resize', kasnije); crtaj();

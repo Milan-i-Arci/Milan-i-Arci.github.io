@@ -136,6 +136,8 @@ html.zatvoreno :is(.dugmad,.traka) .vib:hover{background:#ebc684}
 .zlatna .dugmad .dugme{border-color:var(--zelena);color:var(--zelena);background:none}
 .zlatna .dugmad .dugme:hover{background:#e6c17c}
 html:not(.zatvoreno) .zlatna .dugmad .puno,html.zatvoreno .zlatna .dugmad .vib{background:var(--zelena);color:var(--krem)}
+html.zatvoreno .zlatna .dugmad .puno{color:var(--zelena)}
+html.zatvoreno .zlatna .dugmad .puno:hover{background:#e6c17c}
 footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:28px var(--rub);color:var(--zelena-tekst);font-size:15px}
 
 @media(max-width:1040px){.vrh nav{display:none}}
