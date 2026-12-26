@@ -179,7 +179,13 @@
   function slova() {
     var t = $('[data-slova]'); if (!t) return;
     var r = $('input', t), red = $('.redovi', t), dirano = false;
-    function mutno() { red.style.setProperty('--mutno', Math.max(0, Math.abs(r.value - 68) / 68 * 13 - .3).toFixed(2) + 'px'); }
+    /* tri gotova sloja (oštro, malo mutno, mutno) se pretapaju; zamućenje se ne računa u hodu */
+    var sloj = document.createElement('span'); while (red.firstChild) sloj.appendChild(red.firstChild);
+    var S = [sloj, sloj.cloneNode(true), sloj.cloneNode(true)]; S.forEach(function (x) { red.appendChild(x); });
+    function mutno() {
+      var m = Math.max(0, Math.abs(r.value - 68) / 68 * 2.1 - .06), a = Math.min(1, m), b = Math.max(0, Math.min(1, m - 1));
+      S[0].style.opacity = 1 - a; S[1].style.opacity = a * (1 - b); S[2].style.opacity = b;
+    }
     r.addEventListener('input', function () { dirano = true; mutno(); });
     if (mirno) return;
     r.value = 6; mutno();
