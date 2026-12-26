@@ -1,7 +1,7 @@
 # Izvori za magic-fit
 
 Fotografije prikazuju pravu teretanu. Uzete su sa sajta teretane i sa njenog profila na Google mapama, isečene i smanjene.
-Prava pripadaju teretani i autorima slika: pre prave upotrebe sajta treba dobiti njihovu saglasnost.
+Teretana je odobrila upotrebu (preneo Milan, 26.12.2026.).
 
 | Fajl | Izvor |
 |---|---|
