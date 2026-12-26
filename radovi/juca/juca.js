@@ -124,9 +124,9 @@
     $$('[data-otkrij]').forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight * .9) { e.classList.add('ceka-pogled'); o.observe(e); } });
   }
 
-  function kadVidi(e, kako, prag) {
+  function kadVidi(e, kako, prag, ranije) {
     if (!window.IntersectionObserver) return kako();
-    var o = new IntersectionObserver(function (z) { if (z.some(function (x) { return x.isIntersecting; })) { o.disconnect(); kako(); } }, { threshold: prag || 0, rootMargin: prag ? '0px' : '600px' });
+    var o = new IntersectionObserver(function (z) { if (z.some(function (x) { return x.isIntersecting; })) { o.disconnect(); kako(); } }, { threshold: prag || 0, rootMargin: ranije || '0px' });
     o.observe(e);
   }
 
@@ -170,8 +170,12 @@
     s = $('.prizor', okvir); var p = mesto(); x = cx = p[0]; y = cy = p[1]; stavi();
     if (!mirno) { x = -mera().w * .1; stavi(); }
     kadVidi(okvir, udji, .35);
-    /* ostale slike se učitaju unapred, da promena bude odmah oštra */
-    kadVidi(okvir, function () { $$('.prizor[hidden] img', okvir).forEach(function (i) { new Image().src = i.src; }); });
+    /* sve slike krenu unapred: oštra je isečena sočivom, pa bi inače čekala da sočivo uđe */
+    kadVidi(okvir, function () {
+      function sve() { $$('img', okvir).forEach(function (i) { i.loading = 'eager'; }); }
+      var prva = $('.slika img', okvir); $$('.prizor:not([hidden]) img', okvir).forEach(function (i) { i.loading = 'eager'; });
+      if (prva.complete && prva.naturalWidth) sve(); else { prva.addEventListener('load', sve); prva.addEventListener('error', sve); }
+    }, 0, '1800px');
     var sir = innerWidth; addEventListener('resize', function () { if (innerWidth === sir) return; sir = innerWidth; var p = mesto(); x = cx = p[0]; y = cy = p[1]; stavi(); });
   }
 
