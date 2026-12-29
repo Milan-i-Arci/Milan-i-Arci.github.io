@@ -1,0 +1,63 @@
+## radovi/juca/pregled.html
+SKIP Instagram @optikajuca
+SKIP Juca
+SKIP Unsplash, Pexels
+SKIP Vissza a főoldalra
+SKIP Viszontlátásra.
+SKIP © OpenStreetMap
+## radovi/juca/index.html
+SKIP Instagram @optikajuca
+SKIP Juca
+SKIP Unsplash, Pexels
+SKIP Vissza a főoldalra
+SKIP Viszontlátásra.
+SKIP © OpenStreetMap
+## radovi/juca/privatnost.html
+SKIP Instagram @optikajuca
+SKIP Juca
+SKIP Juca Optika, Kralja Petra I 22, 25101 Sombor.
+SKIP Unsplash, Pexels
+SKIP Vissza a főoldalra
+~ Juca Optika
+## radovi/juca/kontakt.html
+SKIP Dobar dan, šaljem upit sa sajta. Treba mi: popravka ili podešavanje naočara Kad mi odgovara: subotom Ime: Probni Tekst Telefon: 0641234567 N
+SKIP Instagram @optikajuca
+SKIP Juca
+SKIP Unsplash, Pexels
+SKIP Vissza a főoldalra
+SKIP Viszontlátásra.
+SKIP © OpenStreetMap
+## radovi/juca/okviri.html
+Amber
+Aviator
+Crystal
+Duo
+Junior Flex
+Milano
+Noir
+Polar Classic
+SKIP Amber
+SKIP Aviator
+SKIP Crystal
+SKIP Duo
+SKIP Instagram @optikajuca
+SKIP Juca
+SKIP Junior Flex
+SKIP Milano
+SKIP Noir
+SKIP Polar Classic
+SKIP Studio
+SKIP Torino
+SKIP Unsplash, Pexels
+SKIP Vissza a főoldalra
+SKIP Viszontlátásra.
+SKIP © OpenStreetMap
+Studio
+Torino
+## radovi/juca/stakla.html
+SKIP Instagram @optikajuca
+SKIP Juca
+SKIP Unsplash, Pexels
+SKIP Vissza a főoldalra
+SKIP Viszontlátásra.
+SKIP © OpenStreetMap
