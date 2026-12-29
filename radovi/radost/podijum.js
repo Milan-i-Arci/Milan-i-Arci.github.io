@@ -23,7 +23,7 @@
     bacata: { tempo: 126, par: 'isto', k: [['L', -.72, 0, 1, '1', 'l'], ['R', -.26, 0, 1, '2', 's'], ['L', -1.2, 0, 1, '3', 'l'], ['R', -.8, .06, 1, '4', 't'], ['R', -.24, 0, 1, '5', 'd'], ['L', -.7, 0, 1, '6', 's'], ['R', R, 0, 1, '7', 'd'], ['L', -.16, .06, 1, '8', 't']], r: { n: 4, b: [0, 2, 3], x: [0, .5, 1, 1.5, 2, 2.5], c: [3, 3.5] } },
     merenge: { tempo: 132, par: 'okret', k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(function (i) { return [i % 2 ? 'R' : 'L', i % 2 ? .24 : -.24, i % 4 < 2 ? .05 : -.03, 1, String(i % 8 + 1), 'm', 'm', (i + 1) * 22.5, 0, 0]; }), r: { n: 2, b: [0, 1], x: [0, .25, .5, 1, 1.5, 1.75] } }
   };
-  PLES.hod = { tempo: 92, par: 'isto', k: [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return [i % 2 ? 'L' : 'R', i % 2 ? L : R, i * .78, 1, String(i), i === 8 ? 's' : 'n']; }), r: { n: 1 } }; PLES.hod.k[7][2] = 5.46;
+  PLES.hod = { tempo: 92, par: 'isto', k: [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return [i % 2 ? 'L' : 'R', i % 2 ? L : R, i * .66, 1, String(i), i === 8 ? 's' : 'n']; }), r: { n: 1 } }; PLES.hod.k[7][2] = 4.62;
   var RASPON = { m: [-10, 0, 6, 12, 18, 24, 30], z: [-7, 0, 4, 8, 12, 16, 20] };
 
   /* ---------- cipele ---------- */
@@ -76,7 +76,7 @@
       Z.k.forEach(function (k) { [['v', k.n], ['p', k.np]].forEach(function (a) { var m = meta(k, a[0]); noge[a[0] + a[1]] = { x: m[0] - Z.D[0], y: m[1] - Z.D[1], u: m[2] + (k.f !== undefined && P.poc === undefined ? (P.k[P.k.length - 1][7] < 0 ? 360 : -360) : 0), n: 0, c: 0 }; }); });
       for (var q in noge) { var n = noge[q]; n.ox = n.x; n.oy = n.y; n.ou = n.u; }
       if (traka) { traka.textContent = ''; polja = Z.k.map(function (k, i) { var s = document.createElement('i'); s.style.flexGrow = k.t; s.dataset.neP = ''; s.setAttribute('data-ne-prevodi', ''); s.textContent = k.b; s.addEventListener('click', function () { idi(i); }); traka.appendChild(s); return s; }); }
-      if (STOJI) { for (var h in noge) { noge[h].x = noge[h].ox = h[1] === 'L' ? L : R; noge[h].y = noge[h].oy = h[0] === 'v' ? -RAZ / 2 : RAZ / 2; } Z.D = [0, 0]; kam = kamC = [0, 2.7 * U]; natpis(); return; }
+      if (STOJI) { for (var h in noge) { noge[h].x = noge[h].ox = h[1] === 'L' ? L : R; noge[h].y = noge[h].oy = h[0] === 'v' ? -RAZ / 2 : RAZ / 2; } Z.D = [0, 0]; kam = kamC = [0, 2.3 * U]; natpis(); return; }
       centar(true); natpis();
     }
     function centar(odmah) { var a = 1e9, b = 1e9, c = -1e9, d = -1e9; if (Z.D[0] || Z.D[1]) { a = b = 1e9; for (var q in noge) { a = Math.min(a, noge[q].x); c = Math.max(c, noge[q].x); b = Math.min(b, noge[q].y); d = Math.max(d, noge[q].y); } } else Z.k.forEach(function (k) { ['v', 'p'].forEach(function (i) { var m = meta(k, i); a = Math.min(a, m[0]); c = Math.max(c, m[0]); b = Math.min(b, m[1]); d = Math.max(d, m[1]); }); }); kamC = [(a + c) / 2 * U, (b + d) / 2 * U]; if (odmah) kam = kamC.slice(); }
@@ -153,7 +153,7 @@
     /* u prijavi: napravi korake do n-tog; na kraju staze cipele ostaju gde su stigle */
     self.do = function (n) { if (STOJI && gde === 0 && doKor === 8) return; doKor = Math.max(doKor, n); if (gde < doKor && !jedan) { jedan = true; kreni(); } };
     self.kreni = kreni; cekaju.add(kreni);
-    function velicina() { var r = platno.parentElement.getBoundingClientRect(); if (!r.width) return; W = Math.round(r.width); H = Math.round(r.height); K = Math.min(2, devicePixelRatio || 1); platno.width = sp.width = Math.round(W * K); platno.height = sp.height = Math.round(H * K); var u = +(kut.dataset.sirina || 1.62), v = 1.18; mera = Math.min(W * (1 - pomak()[0]) / u, H * (1 - pomak()[1]) / v, 760); mera = Math.max(mera, W < 700 ? 250 : 380); if (STOJI) mera = Math.min(W / 3.5, H / .62); pomX = W * pomak()[2]; pomY = H * pomak()[3]; podZnak = ''; vidi = vidi || false; kreni(); }
+    function velicina() { var r = platno.parentElement.getBoundingClientRect(); if (!r.width) return; W = Math.round(r.width); H = Math.round(r.height); K = Math.min(2, devicePixelRatio || 1); platno.width = sp.width = Math.round(W * K); platno.height = sp.height = Math.round(H * K); var u = +(kut.dataset.sirina || 1.62), v = 1.18; mera = Math.min(W * (1 - pomak()[0]) / u, H * (1 - pomak()[1]) / v, 760); mera = Math.max(mera, W < 700 ? 250 : 380); if (STOJI) mera = Math.min(W / 3.5, H / .62); if (gore) mera *= .76; pomX = W * pomak()[2]; pomY = H * pomak()[3]; podZnak = ''; vidi = vidi || false; kreni(); }
     /* koliko mesta uzima tekst preko poda: širina, visina, pomeraj sredine */
     function pomak() { return W < 821 ? [0, .2, 0, .0] : (kut.dataset.pomak ? kut.dataset.pomak.split(',').map(Number) : [0, .16, .02, 0]); }
     new ResizeObserver(velicina).observe(platno.parentElement);
@@ -168,7 +168,7 @@
     self.ples = function (i, bez) { if (!PLES[i]) return; ime = i; pocetak(); var r = S$('[name][value="' + i + '"]'); if (r && !r.checked) r.checked = true; kut.dispatchEvent(new CustomEvent('ples', { detail: i })); if (!bez) kreni(); };
     if (igraj) igraj.addEventListener('click', function () { self.pusti(!ide); });
     var b; if (b = S$('[data-jedan]')) b.addEventListener('click', function () { ide = false; stanje(); if (jedan) { zavrsi(); faza = 0; } jedan = true; natpis(); kreni(); });
-    if (b = S$('[data-pogled]')) b.addEventListener('click', function () { stara = stara || document.createElement('canvas'); stara.width = platno.width; stara.height = platno.height; stara.getContext('2d').drawImage(platno, 0, 0); preliv = MIRNO ? 0 : 1; gore = !gore; this.setAttribute('aria-pressed', gore); if (gore) { spremne('m90-0'); spremne('z90-0'); } podZnak = ''; kreni(); });
+    if (b = S$('[data-pogled]')) b.addEventListener('click', function () { stara = stara || document.createElement('canvas'); stara.width = platno.width; stara.height = platno.height; stara.getContext('2d').drawImage(platno, 0, 0); preliv = MIRNO ? 0 : 1; gore = !gore; this.setAttribute('aria-pressed', gore); if (gore) { spremne('m90-0'); spremne('z90-0'); } velicina(); });
     if (b = S$('[data-zvuk]')) b.addEventListener('click', function () { if (zvuk) { zvuk.gasi(); zvuk = null; } else { zvuk = new Zvuk(); zak = -1; if (!ide) self.pusti(true); } this.setAttribute('aria-pressed', !!zvuk); });
     if (b = S$('[data-tempo]')) b.addEventListener('input', function () { tempo = this.value / 100; });
     kut.addEventListener('change', function (e) { var n = e.target.name || ''; if (/^ples/.test(n)) { var bio = ide; self.ples(e.target.value); if (bio || !MIRNO) self.pusti(true); } if (/^uloga/.test(n)) { uloga = e.target.value; natpis(); kreni(); } });
