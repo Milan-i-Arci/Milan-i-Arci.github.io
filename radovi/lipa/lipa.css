@@ -34,6 +34,7 @@ header .menu a{white-space:nowrap}
 html[lang=de] .hero h1{font-size:clamp(36px,5.2vw,76px);max-width:7.4em}
 @media (max-width:760px){html[lang=de] .hero h1{font-size:clamp(36px,11vw,58px)}}
 
+.ttl{line-height:1.08}
 .thumbs button{width:auto;min-width:86px;max-width:132px;padding-inline:8px}
 
 /* meni: štampan list na kariranom stolnjaku */
