@@ -64,7 +64,7 @@
  "Wir verwenden keine Tracking-Cookies und keine Analyse. Die gewählte Sprache und Währung werden nur in Ihrem Browser gespeichert.",
  "Мы не используем отслеживающие файлы cookie и аналитику. Выбранные язык и валюта запоминаются только в вашем браузере.",
  "Nepoužívame sledovacie súbory cookie ani analytiku. Zvolený jazyk a menu si web pamätá iba vo vašom prehliadači.",
- "Nu folosim cookie-uri de urmărire și nici analiză. Limba și moneda alese sunt reținute doar în browserul dumneavoastră."],
+ "Nu folosim cookie-uri de urmărire și nici instrumente de analiză. Limba și moneda alese sunt reținute doar în browserul dumneavoastră."],
 "Možete tražiti da vidite, ispravite ili obrišete svoje podatke. Javite nam se:":[
  "You can ask to see, correct or delete your data. Contact us:",
  "Kérheti adatai megtekintését, helyesbítését vagy törlését. Keressen minket:",
