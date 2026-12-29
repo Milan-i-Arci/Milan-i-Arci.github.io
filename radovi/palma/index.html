@@ -27,36 +27,14 @@ Error generating stack: `+e.message+`
   <link rel="stylesheet" href="../../js/meni.css">
 <style>header nav>.jezik{margin-left:auto;margin-right:10px;--jz-r:999px}@media (min-width:1024px){header nav>.jezik{margin-left:0}}html:not([lang^="sr"]) dl.hero-fade dt{overflow-wrap:normal;hyphens:none}@media (max-width:480px){html:not([lang^="sr"]) dl.hero-fade dt{font-size:17px}html[lang^="hu"] h1.display-caps{font-size:min(38px,9.7vw)}html[lang^="ro"] h1.display-caps{font-size:min(36px,9.2vw)}}/* kvačice i akcenti na velikim slovima se više ne odsecaju */.display-caps>.overflow-hidden{padding-top:.22em;margin-top:-.22em}</style>
 <script src="../../js/jezik-rano.js" data-sajt="palma"></script>
+<style>/* kvačice da ne dodiruju susedni red */html:not([lang^="sr"]) body .hero-line{line-height:1.25}html:not([lang^="sr"]) body h2.display-caps{line-height:1.24}html:not([lang^="sr"]) body .dsh-t1{line-height:1.24}html:not([lang^="sr"]) body blockquote.font-display{line-height:1.15}</style>
 </head>
   <body>
     <div id="root"></div>
-  <!-- Milan i Arči: nazad na portfolio -->
-<a id="mia-back" href="../../radovi.html" aria-label="Nazad na Milan i Arči — svi radovi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="mia-t">Svi radovi</span><span class="mia-m" aria-hidden="true">Milan i Arči</span></a>
-<style>
-#mia-back{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;background:rgba(18,18,18,.78);color:#fff;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 30px -10px rgba(0,0,0,.55);font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-decoration:none;text-transform:none;transition:padding .3s cubic-bezier(.2,.7,.2,1),transform .2s,background-color .2s;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap;max-width:calc(100vw - 28px)}
-#mia-back:hover{background:rgba(0,0,0,.9)}
-#mia-back:active{transform:scale(.96)}
-#mia-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#mia-back svg{flex:none;transition:transform .2s}
-#mia-back:hover svg{transform:translateX(-3px)}
-#mia-back .mia-m{font-weight:800;letter-spacing:-.01em;padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#8d8d8d 0%,#fff 45%,#bdbdbd 55%,#fafafa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#mia-back .mia-t,#mia-back .mia-m{transition:opacity .2s,max-width .3s cubic-bezier(.2,.7,.2,1);max-width:140px;display:inline-block}
-#mia-back.mia-s{padding:0 14px 0 13px}
-#mia-back.mia-s .mia-t,#mia-back.mia-s .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
-/* na laptopu je dugme mala strelica u levoj margini, da ne prekriva sadržaj; natpis se otvara na prelaz mišem ili fokus */
-@media (min-width:900px){#mia-back,#mia-back.mia-s{left:6px;height:40px;gap:0;padding:0 11px}
-#mia-back .mia-t,#mia-back .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}
-#mia-back:is(:hover,:focus-visible){gap:8px;padding:0 16px 0 11px}
-#mia-back:is(:hover,:focus-visible) .mia-t,#mia-back:is(:hover,:focus-visible) .mia-m{opacity:1;max-width:180px}
-#mia-back:is(:hover,:focus-visible) .mia-m{padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.22)}}
-/* na telefonu je dugme mala strelica, da ne prekriva dugmad strane */
-@media (max-width:899px){#mia-back,#mia-back.mia-s{gap:0;padding:0 14px;bottom:calc(86px + env(safe-area-inset-bottom))}#mia-back .mia-t,#mia-back .mia-m{opacity:0;max-width:0;padding:0;margin:0;border:0}}
+  <style>
 /* galerija bez praznog mesta na telefonu */
 @media (max-width:767px){[class~="auto-rows-[200px]"]>:nth-child(4){grid-column:span 2}}
-@media print{#mia-back{display:none}}
-@media (prefers-reduced-motion:reduce){#mia-back,#mia-back *{transition:none}}
 </style>
-<script>(function(){var b=document.getElementById('mia-back'),y=scrollY,t;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('mia-s',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(function(){b.classList.remove('mia-s')},1400)},{passive:true})})();</script>
 
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>
@@ -70,5 +48,6 @@ Error generating stack: `+e.message+`
   var s=document.createElement('script');s.src='../../js/jezik.js';document.body.appendChild(s);
 },25)})();
 </script>
+<script src="../../js/povratak.js" defer></script>
 </body>
 </html>
