@@ -83,5 +83,5 @@ footer{background:var(--vrh);color:var(--vrh-t);padding:clamp(40px,5vw,72px) var
 .pod>div,.tabla dl>div,.pola,.kk>div,.upis{grid-template-columns:minmax(0,1fr)}.pod>img{height:44svh}.pola .sl img{height:46svh}.pola>div:last-child{padding-left:var(--rub)}.uvod{min-height:calc(100svh - 90px)}.uvod>div{padding-bottom:96px}.uvod>img{object-position:66% 50%}
 .disc article{min-height:0;display:block}.disc article>img{position:static;height:40svh}.disc article>div,.disc article:nth-of-type(2)>div{width:auto;clip-path:none;padding:24px var(--rub) 48px}.gal>div{columns:2}.upis form{padding-left:var(--rub)}}
 /* razmak redova: da se kvačice i repovi slova ne dodiruju sa susednim redom, na svim jezicima */
-html[lang] body h1{line-height:0.99}html:not([lang^="sr"]) body h1{line-height:1.12}html:not([lang^="sr"]) body h2{line-height:1.04}html:not([lang^="sr"]) body dt{line-height:0.9}
+html[lang] body h1{line-height:0.99}html:not([lang^="sr"]) body h1{line-height:1.15}html:not([lang^="sr"]) body h2{line-height:1.04}html:not([lang^="sr"]) body dt{line-height:0.9}
 .gal a{overflow:hidden;border-radius:12px}

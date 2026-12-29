@@ -100,4 +100,4 @@ h1:lang(hu){font-size:clamp(2.6rem,15.4vw,7rem);line-height:1}h1:lang(ro){font-s
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .pruge{clip-path:none}}
 /* razmak redova: da se kvačice i repovi slova ne dodiruju sa susednim redom, na svim jezicima */
 html:not([lang^="sr"]) body h1{line-height:1.01}html:not([lang^="sr"]) body h2{line-height:1.09}
-.prilike .slika,.mera .slika{border-radius:14px}
+.prilike .slika,.kroj .uz .slika{border-radius:14px}
