@@ -10,8 +10,17 @@
     dugme.addEventListener('click', function () { stanje(dugme.getAttribute('aria-expanded') !== 'true'); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') { stanje(false); dugme.focus(); } });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) stanje(false); });
-    matchMedia('(min-width:1001px)').addEventListener('change', function () { stanje(false); });
+    matchMedia('(min-width:1101px)').addEventListener('change', function () { stanje(false); });
   }
+
+  /* visina natpisa na vrhu, da prva slika krene od same ivice ekrana */
+  var nap = $('.napomena'); if (nap && window.ResizeObserver) new ResizeObserver(function () { document.documentElement.style.setProperty('--nap', nap.offsetHeight + 'px'); }).observe(nap);
+
+  /* zaglavlje je providno preko prve slike, a puno čim se krene naniže */
+  var vrh = $('.vrh'), prag = function () { vrh.classList.toggle('puno', scrollY > 40); }; if (vrh) { addEventListener('scroll', prag, { passive: true }); prag(); }
+
+  /* delovi koji ožive kad uđu u ekran */
+  if ('IntersectionObserver' in window) { var uz = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('zivo'); uz.unobserve(e.target); } }); }, { threshold: .3 }); $$('[data-uzivo]').forEach(function (e) { uz.observe(e); }); }
 
   /* slike se otkriju kad uđu u ekran; prelaz ide po vremenu, pa se uvek završi.
      Posmatra se roditelj, jer se skrivena (isečena) slika ne računa kao vidljiva. */
@@ -21,14 +30,18 @@
   }
 
   /* galerija */
-  var slike = $$('[data-galerija] a'), okvir = $('.uvecano');
+  var sve = $$('[data-galerija] a'), slike = sve, okvir = $('.uvecano');
   if (slike.length && okvir) {
     var gde = 0, velika = $('img', okvir), opis = $('p', okvir);
     var prikazi = function (i) {
       gde = (i + slike.length) % slike.length; var m = $('img', slike[gde]);
       velika.src = slike[gde].href; velika.alt = m.alt; opis.textContent = m.alt;
     };
-    slike.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); prikazi(i); okvir.showModal(); }); });
+    sve.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); prikazi(slike.indexOf(a)); okvir.showModal(); }); });
+    var filt = $('[data-filter]'); if (filt) filt.addEventListener('change', function (e) {
+      var v = e.target.value, zid = $('[data-galerija]'), primeni = function () { sve.forEach(function (a) { a.hidden = !!v && a.dataset.v !== v; }); slike = sve.filter(function (a) { return !a.hidden; }); };
+      if (document.startViewTransition && !MIRNO) document.startViewTransition(primeni); else primeni();
+    });
     $('[data-nazad]', okvir).addEventListener('click', function () { prikazi(gde - 1); });
     $('[data-napred]', okvir).addEventListener('click', function () { prikazi(gde + 1); });
     $('[data-zatvori]', okvir).addEventListener('click', function () { okvir.close(); });
@@ -48,7 +61,7 @@
     function u(p) { var e = $('[name=' + p + ']', f); return e; }
     function proveri(e) {
       var ok = e.checkValidity() && (e.type !== 'tel' || !e.value.trim() || e.value.replace(/\D/g, '').length >= 6) && (!e.required || e.value.trim() !== '');
-      var g = document.getElementById('g-' + e.name); if (g) g.hidden = ok; e.setAttribute('aria-invalid', !ok); if (g) ok ? e.removeAttribute('aria-describedby') : e.setAttribute('aria-describedby', g.id);
+      var g = document.getElementById('g-' + e.id); if (g) g.hidden = ok; e.setAttribute('aria-invalid', !ok); if (g) ok ? e.removeAttribute('aria-describedby') : e.setAttribute('aria-describedby', g.id);
       return ok;
     }
     var polja = $$('input,select,textarea', f);
@@ -58,7 +71,7 @@
       var lose = polja.filter(function (e) { return !proveri(e); }); if (lose.length) { (lose[0].dataset.fokus ? $(lose[0].dataset.fokus) : lose[0]).focus(); return; }
       var redovi = [f.dataset.upit];
       polja.forEach(function (e) {
-        var v = e.type === 'checkbox' ? (e.checked ? e.dataset.sr : '') : e.tagName === 'SELECT' ? (e.selectedOptions[0].dataset.sr || '') : e.type === 'date' && e.value ? e.value.split('-').reverse().map(Number).join('.') + '.' : e.value.trim();
+        var v = e.type === 'checkbox' || e.type === 'radio' ? (e.checked ? e.dataset.sr : '') : e.tagName === 'SELECT' ? (e.selectedOptions[0].dataset.sr || '') : e.type === 'date' && e.value ? e.value.split('-').reverse().map(Number).join('.') + '.' : e.value.trim();
         if (!v || !e.dataset.p) return;
         var z = redovi[redovi.length - 1]; if (e.type === 'checkbox' && z.indexOf(e.dataset.p + ': ') === 0) redovi[redovi.length - 1] = z + ', ' + v; else redovi.push(e.dataset.p + ': ' + v);
       });
