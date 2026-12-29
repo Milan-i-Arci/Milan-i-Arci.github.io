@@ -236,24 +236,29 @@ function beleska(){beleske.forEach(function(p){
   p.textContent=s;if(s&&kurs&&kurs.i){var a=document.createElement('a');a.href='https://www.exchangerate-api.com';a.target='_blank';a.rel='noopener';a.textContent='Rates By Exchange Rate API';p.appendChild(document.createTextNode(' '));p.appendChild(a)}
 })}
 
-/* ---------- kurs: jednom dnevno se objavljuje nov, proverava se na 3 sata ---------- */
+/* ---------- kurs: jednom dnevno se objavljuje nov, proverava se na 3 sata, a dok nema današnjeg na pola sata ---------- */
 function ispravan(r){ /* 1 dinar u ostalim valutama; štiti od pogrešnih podataka */
   var g={EUR:[.005,.012],USD:[.005,.016],GBP:[.004,.012],HUF:[1,8],RON:[.02,.09],RUB:[.2,3]},o={RSD:1};
   for(var k in g){var x=+r[k];if(!(x>=g[k][0]&&x<=g[k][1]))return null;o[k]=x}return o}
-function uzmi(lista){
+function danas(){return new Date().toISOString().slice(0,10)}
+function uzmi(lista){ /* redom kroz izvore dok se ne nađe današnji kurs; stariji nikad ne zamenjuje noviji */
   if(!lista.length){if(!kurs)kurs=false;return primeni()}
   var l=lista[0],ac=window.AbortController?new AbortController():null,t=setTimeout(function(){ac&&ac.abort()},7000);
-  fetch(l[0],ac?{signal:ac.signal}:{}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){clearTimeout(t);
-    var r=ispravan(l[1](j));if(!r)throw 0;kurs={r:r,d:l[2](j),t:Date.now(),i:l[3]};JZ.pis('kurs',JSON.stringify(kurs));primeni()}).catch(function(){clearTimeout(t);uzmi(lista.slice(1))});
+  fetch(l[0],ac?{signal:ac.signal,cache:'no-cache'}:{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){clearTimeout(t);
+    var r=ispravan(l[1](j)),d=l[2](j);if(!r)throw 0;
+    if(!kurs||!(kurs.d>d)){kurs={r:r,d:d,t:Date.now(),i:l[3]};JZ.pis('kurs',JSON.stringify(kurs));primeni()}else kurs.t=Date.now();
+    if(d<danas())uzmi(lista.slice(1))}).catch(function(){clearTimeout(t);uzmi(lista.slice(1))});
 }
 function velika(o){var r={};for(var k in o)r[k.toUpperCase()]=o[k];return r}
 function ucitajKurs(){
   if(!ima||!window.fetch)return;
   if(!kurs)try{var k=JSON.parse(JZ.cit('kurs'));if(k&&ispravan(k.r))kurs=k}catch(e){}
-  if(kurs&&Date.now()-kurs.t<108e5)return;
+  if(kurs&&Date.now()-kurs.t<(kurs.d<danas()?18e5:108e5))return;
   var a=[function(j){return velika(j.rsd)},function(j){return j.date},0];
-  uzmi([['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/rsd.min.json'].concat(a),['https://latest.currency-api.pages.dev/v1/currencies/rsd.min.json'].concat(a),
-    ['https://open.er-api.com/v6/latest/RSD',function(j){return j.rates},function(j){return new Date(j.time_last_update_utc).toISOString().slice(0,10)},1]]);
+  /* jsDelivr je poslednji: adresu @latest pregledač čuva do 7 dana, pa je datum kursa znao da zaostane */
+  uzmi([['https://latest.currency-api.pages.dev/v1/currencies/rsd.min.json'].concat(a),
+    ['https://open.er-api.com/v6/latest/RSD',function(j){return j.rates},function(j){return new Date(j.time_last_update_utc).toISOString().slice(0,10)},1],
+    ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/rsd.min.json'].concat(a)]);
 }
 
 /* ---------- primena ---------- */
