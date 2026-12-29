@@ -128,8 +128,8 @@ h1{font-size:clamp(38px,5vw,80px)}h2{font-size:clamp(32px,4vw,60px)}h3{font-size
 .uvod .rec{align-self:center;padding:clamp(40px,5vw,84px) 0}
 .rec>p:not(.radi){margin-top:24px;max-width:44ch;font-size:clamp(17px,1.3vw,21px);color:#38523f}
 .rec .dugmad{margin-top:32px}.rec .radi{margin-top:30px}
-.scena{position:relative;margin-right:calc(var(--rub)*-1);padding-top:clamp(36px,3.6vw,64px)}
-.veliki{--o:.78;width:min(78%,560px);margin:0 auto}.veliki::before{border-radius:50% 50% 0 0/calc(50%*var(--o)) calc(50%*var(--o)) 0 0;background-size:380px}.veliki::after{inset:16px 16px 0;border-bottom:0;border-radius:50% 50% 0 0/calc(50%*var(--o)) calc(50%*var(--o)) 0 0}
+.scena{position:relative;justify-self:end;width:calc(100% + var(--rub));max-width:790px;margin-right:calc(var(--rub)*-1);padding-top:clamp(36px,3.6vw,64px)}
+.veliki{--o:.78;width:min(78%,620px);margin:0 auto}.veliki::before{border-radius:50% 50% 0 0/calc(50%*var(--o)) calc(50%*var(--o)) 0 0;background-size:380px}.veliki::after{inset:16px 16px 0;border-bottom:0;border-radius:50% 50% 0 0/calc(50%*var(--o)) calc(50%*var(--o)) 0 0}
 .buket{position:absolute;z-index:3;right:0;bottom:6%;width:102%;max-width:none;height:auto;transition:transform 1.7s cubic-bezier(.16,1,.3,1)}.ceka .buket{transform:translateX(46%) rotate(5deg)}
 .latice{position:absolute;inset:0;z-index:4;pointer-events:none}.latice i{position:absolute;left:var(--x);bottom:var(--y);width:var(--v);aspect-ratio:1.35;rotate:var(--r);background:linear-gradient(140deg,#fff 10%,#f9d5d6 90%);border-radius:72% 34% 66% 40%/62% 58% 44% 52%;box-shadow:0 2px 4px rgb(20 53 38/.22);animation:pada var(--t) cubic-bezier(.3,.1,.4,1) both .5s}
 .ceka .latice i{animation:none;opacity:0}
@@ -223,7 +223,7 @@ main{overflow-x:clip}
 @media(max-width:900px){
   .uvod,.uz,.svadba,.ime,.dole,.kako,.o-vrh .t,.pit,.k-vrh,.v-vrh,.nega,.savet{grid-template-columns:minmax(0,1fr)}
   .uvod .rec{padding:28px 0 0}.rec .dugmad{margin-top:22px}.rec .radi{margin-top:18px}.rec>p:not(.radi){margin-top:14px}
-  .scena{padding:17vw 0 0;margin-left:calc(var(--rub)*-1)}.veliki{width:min(74%,440px);--o:.8}.buket{width:min(104%,560px);bottom:4%}:is(.uvod,.v-vrh)::before{--m:linear-gradient(rgb(0 0 0/.28) 48%,#000 70%)}:is(.povodi,.ime,.pit,.kako,.nega)::before{--m:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.42))}
+  .scena{padding:17vw 0 0;width:calc(100% + 2*var(--rub));max-width:none}.veliki{width:min(74%,440px);--o:.8}.buket{width:min(104%,560px);bottom:4%}:is(.uvod,.v-vrh)::before{--m:linear-gradient(rgb(0 0 0/.28) 48%,#000 70%)}:is(.povodi,.ime,.pit,.kako,.nega)::before{--m:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.42))}
   .o-vrh .t{grid-template-columns:minmax(0,1fr)!important}.o-vrh .t .list-oblik{grid-area:auto;height:66vw;margin-top:12px}.savet{gap:40px}.savet .luk{margin-top:60px;width:min(78%,380px)}.nega{padding-inline:22px}.nega .luk{width:min(66%,300px);margin-top:50px}.kako{padding:22px 22px 40px}.kako .siroka{height:66vw}
   .strana-vrh.sa-slikom{grid-template-columns:minmax(0,1fr) 38%;gap:0 10px}.nosac{height:52vw;margin:0 -10px 0 0}.nosac img{height:auto;width:112%;align-self:flex-start}
   .povodi ul{padding:0;min-height:0;margin-top:20px}.povodi a,.povodi .na a{font-size:clamp(30px,8.6vw,52px);color:#fff;gap:18px;padding:8px 0}.povodi .na span,.povodi .na .i{translate:none}.povodi a .i{opacity:1;margin-left:auto;font-size:44px;color:var(--akc)}
