@@ -20,7 +20,7 @@ window.PREVODI={
 "Sombora.":["of Sombor.","Zomborban.","von Sombor.","Сомбора.","Sombora.","Somborului."],
 "Domaća kafa ujutru, kapućino uz laptop i čaša vina uveče. Mirno mesto sa baštom, bez gužve i bez čekanja.":["Serbian coffee in the morning, a cappuccino by the laptop and a glass of wine in the evening. A quiet place with a garden, no crowds and no waiting.","Reggel szerb kávé, laptop mellé kapucsínó, este egy pohár bor. Nyugodt hely kerthelyiséggel, tömeg és várakozás nélkül.","Morgens ein serbischer Mokka, zum Laptop ein Cappuccino, abends ein Glas Wein. Ein ruhiger Ort mit Garten, ohne Gedränge und ohne Wartezeit.","Утром сербский кофе, капучино за ноутбуком, вечером бокал вина. Тихое место с террасой, без толпы и ожидания.","Ráno srbská káva, kapučíno pri notebooku a večer pohár vína. Pokojné miesto so záhradkou, bez davu a bez čakania.","Dimineața o cafea sârbească, un cappuccino lângă laptop și seara un pahar de vin. Un loc liniștit cu grădină, fără aglomerație și fără așteptare."],
 "Pogledaj meni":["See the menu","Megnézem az itallapot","Zur Karte","Посмотреть меню","Pozrieť menu","Vezi meniul"],
-"Kako do nas":["How to find us","Így talál ránk","So finden Sie uns","Как нас найти","Ako k nám","Cum ajungeți la noi"],
+"Kako do nas":["How to find us","Így talál ránk","So finden Sie uns","Как нас найти","Kde nás nájdete","Cum ajungeți la noi"],
 "svaki dan":["every day","minden nap","täglich","каждый день","každý deň","în fiecare zi"],
 "din po osobi":["RSD per person","dinár/fő","RSD pro Person","RSD на человека","RSD na osobu","RSD de persoană"],
 "Bašta":["Garden","Kert","Garten","Терраса","Záhradka","Grădină"],

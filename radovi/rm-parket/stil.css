@@ -206,3 +206,5 @@ svg.k4 .lak rect{transform:none}svg.k4 .o4{opacity:1;transition-delay:1s}
 @media(max-width:560px){.upit{grid-template-columns:minmax(0,1fr)}.posalji .dugme{flex:1 1 100%}h1{font-size:clamp(34px,10.4vw,46px)}}
 @media(max-width:360px){.logo{font-size:21px}.logo svg{width:32px;height:32px}.vrh{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* razmak redova: da se kvačice i repovi slova ne dodiruju sa susednim redom, na svim jezicima */
+html:not([lang^="sr"]) body h2{line-height:1.2}
