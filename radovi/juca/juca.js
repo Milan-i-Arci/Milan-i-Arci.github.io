@@ -39,83 +39,88 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('otvoren')) { otvori(false); b.focus(); } });
   }
 
-  /* --- Tabla za proveru vida: slova su mutna, naočare se spuste preko njih,
-     pa se približe dok cela tabla ne postane oštra. Ide samo od sebe, jednom po poseti.
-     Mutna slika je na platnu preko pravog teksta, a stakla su rupe u njoj. */
-  function tabla() {
-    var t = $('[data-tabla]'); if (!t) return;
-    var c = $('canvas', t), g = c.getContext('2d'), vec = false;
-    try { vec = sessionStorage.getItem('juca:tabla') === '1'; } catch (e) {}
-    if (mirno || vec || document.hidden) { c.remove(); return; }
-    var W, V, D, mutno;
-    function mera() {
-      var o = t.getBoundingClientRect(); W = o.width; V = o.height; D = Math.min(devicePixelRatio || 1, 2);
-      c.width = W * D; c.height = V * D;
-      /* zamućenje: slova se smanje pa rastegnu; radi u svakom pregledaču i bez grafičkog ubrzanja */
-      var m = Math.max(.045, 22 / W), a = document.createElement('canvas'), k = a.getContext('2d'), zatv = H.classList.contains('zatvoreno');
-      a.width = Math.ceil(W); a.height = Math.ceil(V);
-      var p = k.createRadialGradient(W / 2, V * .45, 0, W / 2, V * .45, Math.max(W * .6, V * .8));
-      p.addColorStop(0, zatv ? '#e3e3d6' : '#fffef6'); p.addColorStop(.6, zatv ? '#d2d2c2' : '#f6f4e8'); p.addColorStop(1, zatv ? '#b9baa9' : '#e4e1cc');
-      k.fillStyle = p; k.fillRect(0, 0, W, V); k.fillStyle = '#241811'; k.textBaseline = 'middle'; k.textAlign = 'left';
-      $$('.r', t).forEach(function (r) {
-        var q = r.getBoundingClientRect(), s = getComputedStyle(r);
-        k.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily; if ('letterSpacing' in k) k.letterSpacing = s.letterSpacing;
-        k.fillText(r.textContent.toUpperCase(), q.left - o.left, q.top - o.top + q.height / 2);
+  /* --- Početni ekran: osoba stigne mutna, zlatno sočivo doplovi do njenih naočara, zastane, pa naraste dok sve ne postane oštro.
+     Zamućenje je gotova sličica, a oštra slika se samo otkriva krugom, pa ide glatko i bez grafičke kartice. */
+  function izlog() {
+    var o = $('[data-izlog]'); if (!o) return;
+    var L = $$('.lice', o), B = $$('[data-biraj]'), prsten = $('.prsten', o), na = 0, krug = 0, sat = 0, vidi = true, izabrano = false, ide = false;
+    /* gde su naočare na slici: računar (2400×1240), telefon (900×1500) */
+    var MESTA = [[[1660, 480], [450, 850]], [[1552, 653], [281, 1138]], [[1558, 447], [279, 853]]];
+    function tacka(i) {
+      var t = innerWidth <= 820, w = o.clientWidth, v = o.clientHeight, sw = t ? 900 : 2400, sv = t ? 1500 : 1240, k = Math.max(w / sw, v / sv), p = MESTA[i][t ? 1 : 0];
+      return { x: p[0] * k + (w - sw * k) * (t ? .5 : 1), y: p[1] * k + (v - sv * k) * (t ? 1 : .12), w: w, v: v };
+    }
+    function gotovo(i) { L.forEach(function (l, n) { l.hidden = n !== i; l.style.zIndex = ''; l.style.opacity = ''; }); var a = $('.ostro', L[i]); a.style.clipPath = ''; prsten.style.opacity = 0; ide = false; dalje(); }
+    function dalje() { clearTimeout(sat); if (!mirno && !izabrano) sat = setTimeout(function () { if (vidi && !document.hidden) pokazi((na + 1) % L.length); else dalje(); }, 5200); }
+    function pokazi(i, prvi) {
+      var moj = ++krug, l = L[i], a = $('.ostro', l), img = $('img', a); clearTimeout(sat);
+      na = i; B.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); });
+      $$('img', l).forEach(function (m) { m.loading = 'eager'; });
+      if (mirno) return gotovo(i);
+      ide = true; a.style.clipPath = 'circle(0px at 0 0)'; prsten.style.opacity = 0;
+      L.forEach(function (x, n) { x.style.zIndex = n === i ? 1 : 0; }); l.style.opacity = prvi ? 1 : 0; l.hidden = false;
+      var slika = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      slika.then(function () {
+        if (moj !== krug) return;
+        var od = 0, T = tacka(i), r0 = Math.min(T.w, T.v * 1.3) * (T.w < 820 ? .29 : .2), R = Math.hypot(Math.max(T.x, T.w - T.x), Math.max(T.y, T.v - T.y)) + 20, poc = prvi ? 250 : 450;
+        prsten.style.zIndex = 2;
+        (function kadar(s) {
+          if (moj !== krug) return; if (!od) od = s; var ms = s - od;
+          if (!prvi) l.style.opacity = Math.min(1, ms / 450);
+          var u = Math.max(0, Math.min(1, (ms - poc) / 1150)), e = 1 - Math.pow(1 - u, 4), g = Math.max(0, Math.min(1, (ms - poc - 1500) / 1000)), z = g < .5 ? 4 * g * g * g : 1 - Math.pow(-2 * g + 2, 3) / 2;
+          var x = -r0 * 1.2 + (T.x + r0 * 1.2) * e, y = T.v * .82 + (T.y - T.v * .82) * e, r = r0 + (R - r0) * z;
+          if (g >= 1) return gotovo(i);
+          a.style.clipPath = 'circle(' + r.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
+          prsten.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (r / 96).toFixed(3) + ')'; prsten.style.opacity = Math.max(0, 1 - z * 2.2);
+          requestAnimationFrame(kadar);
+        })(performance.now());
       });
-      var b = document.createElement('canvas'); b.width = Math.ceil(W * m); b.height = Math.ceil(V * m);
-      var n = document.createElement('canvas'), kn = n.getContext('2d'); n.width = a.width / 4; n.height = a.height / 4;
-      kn.imageSmoothingQuality = 'high'; kn.drawImage(a, 0, 0, n.width, n.height);
-      var kb = b.getContext('2d'); kb.imageSmoothingQuality = 'high'; kb.drawImage(n, 0, 0, b.width, b.height); mutno = b;
     }
-    /* oblik jednog stakla, poluprečnik 1, središte 0,0; s = -1 levo, 1 desno */
-    function staklo(s) {
-      g.moveTo(-.98 * s, -.5);
-      g.bezierCurveTo(-.92 * s, -.86, -.4 * s, -.92, .1 * s, -.9); g.bezierCurveTo(.72 * s, -.88, 1.04 * s, -.78, 1.02 * s, -.3);
-      g.bezierCurveTo(1 * s, .42, .62 * s, .9, 0, .9); g.bezierCurveTo(-.6 * s, .9, -1.02 * s, .34, -.98 * s, -.5); g.closePath();
-    }
-    var RAZ = 1.24;
-    function crtaj(x, y, r, nagib, vidljivo) {
-      g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, V);
-      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(mutno, 0, 0, W, V);
-      g.translate(x, y); g.rotate(nagib); g.scale(r, r);
-      g.globalCompositeOperation = 'destination-out';
-      [-1, 1].forEach(function (s) { g.save(); g.translate(s * RAZ, 0); g.beginPath(); staklo(s); g.fill(); g.restore(); });
-      g.globalCompositeOperation = 'source-over'; g.globalAlpha = vidljivo; g.lineCap = 'round'; g.lineJoin = 'round';
-      [['#7d5a22', .105, .014], ['#d8b271', .085, 0], ['#f6e2b4', .022, -.018]].forEach(function (l) {
-        g.strokeStyle = l[0]; g.lineWidth = l[1];
-        [-1, 1].forEach(function (s) { g.save(); g.translate(s * RAZ, l[2]); g.beginPath(); staklo(s); g.stroke(); g.restore(); });
-        g.beginPath(); g.moveTo(-.3, -.22 + l[2]); g.quadraticCurveTo(0, -.5 + l[2], .3, -.22 + l[2]);
-        g.moveTo(-.36, -.66 + l[2]); g.quadraticCurveTo(0, -.8 + l[2], .36, -.66 + l[2]);
-        g.moveTo(-RAZ - 1, -.46 + l[2]); g.lineTo(-RAZ - 1.2, -.5 + l[2]); g.moveTo(RAZ + 1, -.46 + l[2]); g.lineTo(RAZ + 1.2, -.5 + l[2]); g.stroke();
-      });
-      g.globalAlpha = 1;
-    }
-    function izlaz(x) { return 1 - Math.pow(1 - x, 4); }
-    function ulaz(x) { return x * x * x; }
-    var od = 0, gotovo = false;
-    function kraj() { if (gotovo) return; gotovo = true; c.remove(); try { sessionStorage.setItem('juca:tabla', '1'); } catch (e) {} }
-    function kadar(s) {
-      if (gotovo) return; if (!od) od = s;
-      var ms = s - od, r0 = Math.min(W / 5.2, V / 2.5), y0 = V * .4;
-      if (ms < 1500) { var a = izlaz(Math.max(0, Math.min(1, (ms - 250) / 1050))); crtaj(W / 2, -r0 * 1.4 + (y0 + r0 * 1.4) * a, r0, (1 - a) * -.22, 1); }
-      else if (ms < 2100) crtaj(W / 2, y0, r0, 0, 1);
-      else if (ms < 3000) { var b = ulaz((ms - 2100) / 900); crtaj(W / 2 + r0 * 11 * RAZ * b, y0 + V * .1 * b, r0 * (1 + 10 * b), 0, 1 - b); }
-      else return kraj();
-      requestAnimationFrame(kadar);
-    }
-    mera(); crtaj(-9999, 0, 1, 0, 1);
-    var spremno = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    spremno.then(function () { setTimeout(function () { if (gotovo) return; mera(); requestAnimationFrame(kadar); }, 60); });
-    addEventListener('resize', kraj); document.addEventListener('visibilitychange', function () { if (document.hidden) kraj(); });
-    document.addEventListener('jezik', function () { if (!gotovo) mera(); });
-    setTimeout(kraj, 6000);
+    B.forEach(function (b, i) { b.addEventListener('click', function () { if (i === na && ide) return; izabrano = true; pokazi(i); }); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (z) { vidi = z[z.length - 1].isIntersecting; }, { threshold: .3 }).observe(o);
+    addEventListener('resize', function () { if (ide) { krug++; gotovo(na); } });
+    if (mirno) return;
+    pokazi(0, true);
+    /* ostale slike stignu posle učitavanja strane, da sledeća osoba ne kasni */
+    addEventListener('load', function () { setTimeout(function () { $$('img', o).forEach(function (m) { m.loading = 'eager'; }); }, 600); });
   }
-  /* dugačak prevod u prva tri reda: veličina prati dužinu reči da red uvek stane na tablu */
-  function redovi() {
-    var t = $('[data-tabla]'); if (!t) return;
-    [['.r1', .74, 20], ['.r2', .78, 15], ['.r3', .72, 6.2]].forEach(function (x, i) {
-      var n = $(x[0], t).textContent.trim().length; t.style.setProperty('--v' + (i + 1), Math.min(x[2], 84 / (n * x[1])) + 'vw');
-    });
+  /* na telefonu naslov uvek staje, i kad je prevod duži */
+  function naslov() { var h = $('.rec h1'); if (h) h.style.setProperty('--h1', Math.min(13, 88 / (Math.max.apply(null, $$('span', h).map(function (x) { return x.textContent.trim().length; })) * .5)) + 'vw'); }
+
+  /* --- Kako vidi neko sa dioptrijom: naočare se skidaju i vraćaju, a mogu i da se pomeraju mišem ili prstom.
+     Tri jačine zamućenja su gotove slike koje se pretapaju. */
+  function pogled() {
+    var o = $('[data-pogled]'); if (!o) return;
+    var n = $('.nao', o), R = $('.jacina input'), I = $('.jacina output'), D = $('[data-skini]'), M = $$('[data-mana]'), mana = 0, nose = false, dirano = false, x, y, cx, cy, br = .1, crta = 0;
+    function mera() { return { w: o.clientWidth, v: o.clientHeight }; }
+    function stavi() { n.style.setProperty('--x', x.toFixed(1) + 'px'); n.style.setProperty('--y', y.toFixed(1) + 'px'); }
+    function kadar() { x += (cx - x) * br; y += (cy - y) * br; if (Math.abs(cx - x) + Math.abs(cy - y) < .4) { x = cx; y = cy; crta = 0; } else crta = requestAnimationFrame(kadar); stavi(); }
+    function idi(a, b, k) { cx = a; cy = b; br = mirno ? 1 : k; if (!crta) crta = requestAnimationFrame(kadar); }
+    function dom() { var m = mera(); return [m.w * .5, m.v * (innerWidth > 820 ? .52 : .56)]; }
+    function nosi(da) { nose = da; var d = dom(); if (da && y < -mera().v * .3) x = d[0]; idi(d[0], da ? d[1] : -mera().v * .7, .085); var s = $$('span', D); s[0].hidden = !da; s[1].hidden = da; }
+    function jacina() {
+      var v = +R.value, t = v / +R.max * 3;
+      ['.m1', '.m2', '.m3'].forEach(function (k, i) { $$(k, o).forEach(function (m) { m.style.opacity = Math.max(0, Math.min(1, t - i)).toFixed(3); }); });
+      I.textContent = (mana === 1 ? '+' : '−') + v.toFixed(2).replace('.', ',');
+    }
+    function izaberi(i) {
+      mana = i; M.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+      $$('.nacin', o).forEach(function (q, k) { q.hidden = k !== i; }); $$('[data-opis]').forEach(function (q, k) { q.hidden = k !== i; });
+      $$('.dan', n).forEach(function (q) { q.hidden = i === 2; }); $$('.noc', n).forEach(function (q) { q.hidden = i !== 2; });
+      R.max = i === 2 ? 3 : i === 1 ? 4 : 6; R.value = i === 2 ? 1.5 : i === 1 ? 2.5 : 3; jacina();
+    }
+    M.forEach(function (b, i) { b.addEventListener('click', function () { dirano = true; izaberi(i); }); });
+    R.addEventListener('input', jacina);
+    D.addEventListener('click', function () { dirano = true; nosi(!nose); });
+    var drzi = false;
+    function za(e) { if (!nose) return; dirano = true; var q = o.getBoundingClientRect(); idi(Math.max(q.width * .2, Math.min(q.width * .8, e.clientX - q.left)), Math.max(q.height * .22, Math.min(q.height * .85, e.clientY - q.top)), .16); }
+    o.addEventListener('pointerdown', function (e) { drzi = true; if (e.pointerType !== 'mouse') try { o.setPointerCapture(e.pointerId); } catch (z) {} za(e); });
+    o.addEventListener('pointermove', function (e) { if (drzi || e.pointerType === 'mouse') za(e); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { o.addEventListener(k, function () { drzi = false; }); });
+    x = cx = dom()[0]; y = cy = mirno ? dom()[1] : -mera().v * .7; nose = mirno; stavi(); jacina(); nosi(mirno);
+    kadVidi(o, function () { $$('img', o).forEach(function (i) { i.loading = 'eager'; }); }, 0, '1500px');
+    if (!mirno) kadVidi(o, function () { setTimeout(function () { if (!dirano) nosi(true); }, 1300); }, .5);
+    var sir = innerWidth; addEventListener('resize', function () { if (innerWidth === sir) return; sir = innerWidth; var d = dom(); x = cx = d[0]; y = cy = nose ? d[1] : -mera().v * .7; stavi(); });
   }
 
   function otkrivanje() {
@@ -179,16 +184,19 @@
     var sir = innerWidth; addEventListener('resize', function () { if (innerWidth === sir) return; sir = innerWidth; var p = mesto(); x = cx = p[0]; y = cy = p[1]; stavi(); });
   }
 
-  /* --- Tabla sa točkićem: krene mutna, sama se izoštri iz tri okreta, posle okreće posetilac */
+  function slojevi(red) {
+    var sloj = document.createElement('span'); while (red.firstChild) sloj.appendChild(red.firstChild);
+    var S = [sloj, sloj.cloneNode(true), sloj.cloneNode(true)]; S.forEach(function (x) { red.appendChild(x); }); return S;
+  }
+  /* --- Tabla kroz naočare: slova u staklima su mutna, sama se izoštre iz tri okreta, posle okreće posetilac */
   function slova() {
     var t = $('[data-slova]'); if (!t) return;
-    var r = $('input', t), red = $('.redovi', t), dirano = false;
+    var r = $('input', t), dirano = false;
     /* tri gotova sloja (oštro, malo mutno, mutno) se pretapaju; zamućenje se ne računa u hodu */
-    var sloj = document.createElement('span'); while (red.firstChild) sloj.appendChild(red.firstChild);
-    var S = [sloj, sloj.cloneNode(true), sloj.cloneNode(true)]; S.forEach(function (x) { red.appendChild(x); });
+    var OBA = $$('.redovi', t).map(slojevi);
     function mutno() {
       var m = Math.max(0, Math.abs(r.value - 68) / 68 * 2.1 - .06), a = Math.min(1, m), b = Math.max(0, Math.min(1, m - 1));
-      S[0].style.opacity = 1 - a; S[1].style.opacity = a * (1 - b); S[2].style.opacity = b;
+      OBA.forEach(function (S) { S[0].style.opacity = 1 - a; S[1].style.opacity = a * (1 - b); S[2].style.opacity = b; });
     }
     r.addEventListener('input', function () { dirano = true; mutno(); });
     if (mirno) return;
@@ -219,8 +227,18 @@
       z.forEach(function (g) { g.style.transform = 'translate(' + (a / d * n).toFixed(1) + 'px,' + (b / d * n).toFixed(1) + 'px)'; });
     }, { passive: true });
   }
-  /* poslednji red staje celom širinom na svakom jeziku */
-  function zavrsni() { var p = $('.kraj p'); if (p) p.style.setProperty('--vk', Math.min(17, 86 / (p.textContent.trim().length * .62)) + 'vw'); }
+  /* poslednji red staje celom širinom na svakom jeziku; ispod oštrog natpisa je mutna kopija koja nestane kad sova stavi naočare */
+  function zavrsni() {
+    var p = $('[data-vidimo]'); if (!p) return; var t = (p.firstElementChild || p).textContent.trim();
+    p.style.setProperty('--vk', Math.min(17, 86 / (t.length * .56)) + 'vw');
+    if (!p.firstElementChild) { var a = document.createElement('span'); a.textContent = t; p.textContent = ''; p.appendChild(a); }
+    if (mirno) return; var m = p.children[1]; if (!m) { m = p.appendChild(document.createElement('span')); m.setAttribute('aria-hidden', 'true'); m.setAttribute('data-ne-prevodi', ''); } m.textContent = t;
+  }
+  /* delovi koji čekaju da dođu na ekran */
+  function cekaju() {
+    if (mirno) return;
+    [['.u-soc .okvir', .6], ['[data-sklopi]', .6], ['.kraj', .45], ['[data-lupa]', 0]].forEach(function (x) { $$(x[0]).forEach(function (e) { e.classList.add('ceka'); kadVidi(e, function () { requestAnimationFrame(function () { requestAnimationFrame(function () { e.classList.remove('ceka'); }); }); }, x[1]); }); });
+  }
 
   function kolekcija() {
     var sve = $$('.modeli li'), dug = $$('[data-filter]'); if (!sve.length) return;
@@ -274,10 +292,9 @@
     });
   }
 
-  osvezi(); zaglavlje(); stakla(); slova(); velike(); sova(); kolekcija(); upit(); otkrivanje();
-  document.addEventListener('jezik', function () { redovi(); zavrsni(); });
-  /* tabla kreće tek kad je tekst na izabranom jeziku */
-  document.addEventListener('DOMContentLoaded', function () { redovi(); zavrsni(); tabla(); });
+  osvezi(); zaglavlje(); izlog(); stakla(); pogled(); slova(); cekaju(); velike(); sova(); kolekcija(); upit(); otkrivanje();
+  document.addEventListener('jezik', function () { naslov(); zavrsni(); });
+  document.addEventListener('DOMContentLoaded', function () { naslov(); zavrsni(); });
   setInterval(osvezi, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 })();
