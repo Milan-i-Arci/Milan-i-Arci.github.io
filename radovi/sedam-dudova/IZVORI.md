@@ -50,3 +50,9 @@ Kadrovi ispod dudova, kadar za slavlja, grana u prelazu (`dvor/`) i `img/z4` su 
 Istorija duda i svilarstva: Plinije Stariji, Naturalis historia; Vreme, „Dudovača“; Novosti, 20.1.2023, o svilarstvu u Vršcu.
 
 3D dvorište (`dvor/`) je naš model, napravljen u Blenderu, i ne prikazuje pravi raspored salaša. Drveće, trava, crep, malter, sto, korpa i nebo: https://polyhaven.com (CC0): island_tree_01, island_tree_02, shrub_04, grass_medium_01, dandelion_01, leafy_grass, park_dirt, roof_09, white_rough_plaster, wooden_picnic_table, wicker_basket_01, wasteland_clouds.
+
+
+## Dodato 29.12.2026.
+Pexels (Pexels licenca), adresa je pexels.com/photo/<broj>: pita 725993, pasulj 30635687, bundeva 13788765, pileca 10338448, gulas 38441087, paprikas 10338434, perkelt 34636462, paprika 15747862, riba 8696562, smudj 11513615, junece 5638533, ustipci 24870672, pohovano 5652257, salata 36929171, pecena 16575687, tursija 13827647, strudla 4828438, palacinke 8878702, visnje 35672929, krofne 6053926, kafa 2102818, caj 39409808, limunada 18187120, dunja 5987937, kajsija 8836514, soksok 11536258, sokvisnja 28100284, bokal 17690728, zima 5764100, noc 15508361, kajsijacvet 4325149, pacici 12735810, suncokret 849403, sljive 8524123, bundeve 30510843, kazan 10040002, guske 19721228, papricice 5319845, slavdug 19986468, slavljudi 20281151, slavtor 35237592, slavsij 12125368, slavset 30539610, kuhinja 34410090, testo 30926953, kocije 12607029, orman 6619747, bas 28273843, psenica 40908326, orman2 16871486, zimske kobasice 30557313, pupoljak 16338790, dudinje 38511830, kukuruz 11565605, zetva 40908326.
+Sto odozgo (`sto/`) je iscrtan u Blenderu; teksture Poly Haven (CC0): weathered_brown_planks, leafy_grass.
+Godine na strani „O salašu“: Dnevnik 12.8.2019, Wikipedia (Bukovački Salaši), Danas, Gault&Millau 2026.
