@@ -57,25 +57,16 @@
     if (sl.length) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); var d = +x.datum.slice(8), m = +x.datum.slice(5, 7); return ('en ru ro'.indexOf(J) >= 0 ? d + '\u00a0' + TB.mes[m - 1] : J === 'hu' ? TB.mes[m - 1] + '\u00a0' + d + '.' : d + '.\u00a0' + m + '.') + ' ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
   });
   /* Jela dobijaju redni broj po redosledu u meniju, isti u strani i u korpi. */
-  function novac(x, srpski) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, srpski || sr || J === 'de' || J === 'ro' ? '.' : J === 'en' ? ',' : '\u00a0') + '\u00a0RSD'; }
-  function ime(j) { return !sr && Array.isArray(j[J]) && j[J][0] || j.naziv; }
-  function opis(j) { return !sr && Array.isArray(j[J]) ? j[J][1] : j.opis; }
+  function novac(x, srpski) { return TBM.novac(x, srpski ? 'sr' : J); }
+  function ime(j) { return TBM.ime(j, J); }
   var JELA = [];
   pokusaj(function () {
-    if (!Array.isArray(D.meni) || !D.meni.length) return;
-    var k = $('[data-meni]'), list = $('.bez', k), plus = $('.plus', k), rec = plus.getAttribute('aria-label').split(':')[0], nov = document.createDocumentFragment();
-    D.meni.forEach(function (g) {
-      if (!g || !Array.isArray(g.jela)) return; var s = document.createElement('section'), n = document.createElement('h3'), u = document.createElement('ul'); n.textContent = !sr && g[J] || g.grupa || ''; s.append(n, u);
-      g.jela.forEach(function (j) {
-        if (!j || !j.naziv) return; var li = document.createElement('li'), t = document.createElement('div'), r = document.createElement('div'), a = document.createElement('span'), c = document.createElement('span'), i = JELA.push(j) - 1;
-        r.className = 'red'; c.className = 'cena'; a.textContent = ime(j).replace(/(\d) (?=(l|dl|cl)\b)/g, '$1\u00a0'); if (j.bezMesa && list) { var w = a.textContent.match(/^(.*?)(\S+)$/), z = document.createElement('span'); if (w) { z.className = 'uz'; a.textContent = w[1]; z.append(w[2], '\u00a0', list.cloneNode(true)); a.append(z); } }
-        c.textContent = j.cena > 0 ? novac(j.cena) : TB.pitajte; r.append(a, c); t.append(r); if (/^[a-z]+$/.test(j.slika || '')) { li.dataset.sl = j.slika; var im = document.createElement('img'); im.className = 'sl'; im.alt = ''; im.loading = 'lazy'; im.width = im.height = 88; im.src = 'assets/img/jelo-' + j.slika + '-s.webp'; li.append(im); } li.append(t);
-        if (opis(j)) { var o = document.createElement('p'); o.textContent = opis(j); t.append(o); }
-        if (j.cena > 0 && !j.samoUSali) { var b = plus.cloneNode(true); b.dataset.dodaj = i; b.setAttribute('aria-label', rec + ': ' + ime(j)); li.append(b); } u.append(li);
-      }); nov.append(s);
-    });
-    var zn = $('[data-znati]', k); if (nov.childNodes.length) { k.textContent = ''; k.append(nov); if (zn) k.append(zn); }
+    if (!Array.isArray(D.meni) || !D.meni.length) return; JELA = TBM.jela(D);
+    var k = $('[data-meni]'), zn = k && $('[data-znati]', k), t = document.createElement('template'); if (!k) return;
+    t.innerHTML = TBM.html(D, J, TB.pitajte, k.dataset.meni === 'puno'); if (t.content.childNodes.length) { k.textContent = ''; k.append(t.content); if (zn) k.append(zn); }
   });
+  /* dugmad van menija traže jelo po slici, pa redosled u meniju sme da se menja */
+  $$('[data-jelo]').forEach(function (b) { JELA.forEach(function (j, i) { if (j.slika === b.dataset.jelo) b.dataset.dodaj = i; }); });
 
   /* --- Pismo: ćirilica se dobija preslovljavanjem. Reči sa odvojenim n-j, l-j, d-ž upisati u IZUZECI. */
   var KLJUC = 'tri-bodosa:pismo', IZUZECI = { injekc: 'инјекц', 'nadživ': 'наджив', konjug: 'конјуг', RSD: 'РСД', Pexels: 'Пекселс', 'Wikimedia Commons': 'Викимедијина остава' }, SLOVA = {}, pismo = 'lat', cv = [], at = [], naslov = document.title;
@@ -98,10 +89,15 @@
   var jez = $('.jez'); $$('[data-pismo]').forEach(function (b) { b.addEventListener('click', function () { pismo = b.dataset.pismo; try { localStorage.setItem(KLJUC, pismo); } catch (e) {} primeni(); jez.open = false; }); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.jez')) jez.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && jez.open) { jez.open = false; $('summary', jez).focus(); } });
+  (function () {
+    var b = $('.burger'), n = $('.vrh nav'); if (!b || !n) return; function otv(v) { H.classList.toggle('nav-otv', v); b.setAttribute('aria-expanded', v); }
+    b.addEventListener('click', function () { otv(!H.classList.contains('nav-otv')); if (jez) jez.open = false; }); n.addEventListener('click', function (e) { if (e.target.closest('a')) otv(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && H.classList.contains('nav-otv')) { otv(false); b.focus(); } }); addEventListener('pageshow', function () { otv(false); });
+  })();
   setInterval(osvezi, 30000); document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
 
   /* --- Mapa tek na klik */
-  $('[data-mapa-d]').addEventListener('click', function () {
+  if ($('[data-mapa-d]')) $('[data-mapa-d]').addEventListener('click', function () {
     var f = document.createElement('iframe'); f.src = 'https://www.google.com/maps?q=' + encodeURIComponent(D.mapa || 'Sombor') + '&output=embed'; f.title = p(TB.mapa); f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; var k = $('[data-mapa]'); k.append(f); k.classList.add('otvorena');
   });
 
@@ -139,7 +135,7 @@
     try { var u = JSON.parse(sessionStorage.getItem(KK) || '{}'); JELA.forEach(function (j, i) { if (u[j.naziv] > 0 && j.cena > 0 && !j.samoUSali) K[i] = Math.min(20, Math.floor(u[j.naziv])); }); } catch (x) {}
     function kljucevi() { return Object.keys(K).map(Number).sort(function (a, b) { return a - b; }); }
     function suma() { return kljucevi().reduce(function (s, i) { return s + K[i] * JELA[i].cena; }, 0); }
-    function dugme(kol, i, rec) { var iz = $('[data-osoba="' + kol + '"]'), b = document.createElement('button'); b.type = 'button'; b.dataset.kol = kol; b.dataset.i = i; b.append($('svg', iz).cloneNode(true)); b.setAttribute('aria-label', p(iz.dataset.r + ': ' + rec)); return b; }
+    function dugme(kol, i, rec) { var b = document.createElement('button'); b.type = 'button'; b.dataset.kol = kol; b.dataset.i = i; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (kol > 0 ? 'M12 5v14M5 12h14' : 'M5 12h14') + '"/></svg>'; b.setAttribute('aria-label', p((kol > 0 ? dlg.dataset.vise : dlg.dataset.manje) + ': ' + rec)); return b; }
     function osveziKorpu() {
       var k = kljucevi(), n = k.reduce(function (s, i) { return s + K[i]; }, 0), l = $('[data-lista]'); l.textContent = '';
       k.forEach(function (i) {
@@ -148,7 +144,7 @@
       });
       $$('[data-suma]').forEach(function (x) { x.textContent = p(novac(suma())); }); $$('[data-komada]').forEach(function (x) { x.textContent = n; });
       $('[data-prazna]').hidden = n > 0; f.hidden = !n; $$('[data-korpa-otvori]').forEach(function (b) { b.hidden = !n; }); H.classList.toggle('ima-korpu', n > 0);
-      $$('[data-dodaj]').forEach(function (b) { var kom = K[b.dataset.dodaj]; b.classList.toggle('ima', !!kom); b.dataset.kom = kom || ''; });
+      $$('[data-dodaj]').forEach(function (b) { if (b.dataset.dodaj.indexOf(',') > 0) return; var kom = K[b.dataset.dodaj]; b.classList.toggle('ima', !!kom); b.dataset.kom = kom || ''; });
       $('[data-spremno]', f).hidden = true;
       try { var z = {}; k.forEach(function (i) { z[JELA[i].naziv] = K[i]; }); sessionStorage.setItem(KK, JSON.stringify(z)); } catch (x) {}
     }
@@ -164,8 +160,8 @@
       s.value = staro; if (s.selectedIndex < 0) s.selectedIndex = 0; var z = $('[data-zaj]'); z.hidden = stanje(t)[0]; z.textContent = p(TB.zaj);
     }
     document.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-dodaj]'); if (!b || !JELA[b.dataset.dodaj]) return; var i = b.dataset.dodaj; K[i] = Math.min(20, (K[i] || 0) + 1); osveziKorpu(); uKorpu(b, JELA[i]);
-      obE.textContent = p(TB.dodato + ': ' + ime(JELA[i])); obE.classList.add('tu'); clearTimeout(obT); obT = setTimeout(function () { obE.classList.remove('tu'); }, 1900);
+      var b = ev.target.closest('[data-dodaj]'); if (!b) return; var l = b.dataset.dodaj.split(',').filter(function (i) { return JELA[i]; }); if (!l.length) return; l.forEach(function (i) { K[i] = Math.min(20, (K[i] || 0) + 1); }); osveziKorpu(); uKorpu(b, JELA[l[0]]);
+      obE.textContent = p(TB.dodato + ': ' + l.map(function (i) { return ime(JELA[i]); }).join(', ')); obE.classList.add('tu'); clearTimeout(obT); obT = setTimeout(function () { obE.classList.remove('tu'); }, 1900);
     });
     $('[data-lista]').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-kol]'); if (!b) return; var i = +b.dataset.i, kol = b.dataset.kol; K[i] = Math.min(20, K[i] + +kol); if (K[i] < 1) delete K[i]; osveziKorpu();
@@ -188,6 +184,7 @@
   /* --- Zahtev za sto: samo dani i termini u kojima se stvarno radi */
   pokusaj(function () {
     var f = $('[data-rez]'), e = f.elements, R = D.rezervacije || {}, max = R.najviseGostiju || 40, unapred = Math.min(60, R.danaUnapred || 21), kraj = R.krajPre || 1.5, dE = $('[data-dani]'), vE = $('[data-vremena]'), ode = 2, dat = '', vr = '';
+    try { var iz = new URLSearchParams(location.search), mz = iz.get('mesto'); if (mz) $$('[name=mesto]', f).forEach(function (r) { r.checked = r.value === mz; }); if (iz.get('povod')) $$('[name=povod]', f).forEach(function (r) { r.checked = r.value === iz.get('povod'); }); if (+iz.get('osoba') > 0) ode = Math.min(max, Math.round(iz.get('osoba'))); if (/^\d{1,2}$/.test(iz.get('sto') || '')) e.napomena.value = 'Sto ' + iz.get('sto'); } catch (x) {}
     function slobodni(d) { var s = sati(d), t = sada(), l = []; if (s) for (var x = s[0]; x <= s[1] - kraj; x += .5) if (d !== t.datum || x > t.sat + .5) l.push(x); return l; }
     function radio(n, v, ck, dis) { var l = document.createElement('label'), i = document.createElement('input'); i.type = 'radio'; i.name = n; i.value = v; i.checked = ck; i.disabled = dis; l.append(i); return l; }
     function dani() {
@@ -243,7 +240,9 @@
 
   /* --- Naslovna scena: snimak žara, pa tri jela. Svaki prelaz pravi ono što je na tanjiru.
      Prva i poslednja sličica prelaza su iste kao mirne slike ispod njega. Skrol samo bira jelo. Prelaz, kad krene, sam ide do kraja i ne može da stane na pola. */
-  var ulaz = $('[data-ulaz]'), F = document.createElement('div'), nas = $('[data-naslov]'), kor = $$('[data-korak]'), tacke = $$('[data-tacka]'), snimak = $('[data-snimak]'), DP = 1;
+  var ulaz = $('[data-ulaz]'); window.TBX = { p: p, posle: posle, JELA: JELA, J: J, mirno: mirno, stop: function (v) { if (L) L[v ? 'stop' : 'start'](); H.classList.toggle('zakljucan', v); } };
+  if (!ulaz) { if (!mirno) { glatko(); otkrivaj(); } return; }
+  var F = document.createElement('div'), nas = $('[data-naslov]'), kor = $$('[data-korak]'), tacke = $$('[data-tacka]'), snimak = $('[data-snimak]'), DP = 1;
   F.className = 'film'; F.setAttribute('aria-hidden', 'true'); $('[data-platno]').replaceWith(F);
   var JELO = ['corba', 'biftek', 'krempita'], PRELAZ = ['v', 'p', 's'], PRAG = [.08, .38, .68], NATPIS = .6, PRETOP = .55, IZLAZ = 240;
   var st = { p: 0, s: 0, x: null }, vidi = true, mirne = [], blob = {}, klip = {}, krug = 0, ceka = 0, bezFilma = mirno || stedi || slab;
@@ -265,12 +264,14 @@
     var s = c > st.s ? 1 : -1, i = s > 0 ? st.s : st.s - 1, v = klip[ime_(i, s)], n = i + (s > 0 ? 1 : 0), x; if (v && v.readyState < 2 && ceka < .8) return; ceka = 0;
     x = st.x = { i: i, smer: s, t: 0, v: null, stoji: 0 };
     if (!v || v.readyState < 2) return pokazi(n, true); /* snimak još stiže: slika se pretopi, ništa ne trza i ništa nije prazno */
-    x.v = v; clearTimeout(v.odlazi); v.odlazi = 0; if (v.currentTime) v.currentTime = 0; v.playbackRate = Math.abs(c - st.s) > 1 ? 1.7 : 1; /* preskače li se više jela, prelazi idu brže */ v.style.transition = 'opacity ' + (i ? .16 : .3) + 's linear'; v.style.opacity = 1;
+    x.v = v; clearTimeout(v.odlazi); v.odlazi = 0; if (v.currentTime) v.currentTime = 0; v.playbackRate = Math.abs(c - st.s) > 1 ? 1.7 : 1; /* preskače li se više jela, prelazi idu brže */ Object.keys(klip).forEach(function (k) { klip[k].style.zIndex = klip[k] === v ? 2 : 1; }); v.style.transition = 'opacity ' + (i ? .16 : .3) + 's linear'; v.style.opacity = 1;
     var q = v.play(); if (q) q.catch(function () { if (st.x === x && !document.hidden) { x.v = null; v.style.opacity = 0; pokazi(n, true); } });
   }
   function gotovPrelaz() {
     var x = st.x, v = x.v; st.s = x.smer > 0 ? x.i + 1 : x.i; st.x = null; pokazi(st.s); ceka = 0; if (!v) return;
-    v.pause(); v.style.transition = 'opacity ' + IZLAZ + 'ms linear'; v.style.opacity = 0; v.odlazi = setTimeout(function () { v.odlazi = 0; v.currentTime = 0; }, IZLAZ + 40);
+    v.pause(); /* poslednja sličica stoji preko dok mirna slika ispod nje nije stvarno iscrtana, inače se na tren vidi uvodni snimak */
+    var m = mirne[st.s - 1], skloni = function () { v.style.transition = 'opacity ' + IZLAZ + 'ms linear'; v.style.opacity = 0; v.odlazi = setTimeout(function () { v.odlazi = 0; v.currentTime = 0; }, IZLAZ + 40); };
+    clearTimeout(v.odlazi); v.odlazi = setTimeout(function () { var o = v.odlazi, d = function () { if (v.odlazi === o) skloni(); }; if (m && m.decode) m.decode().then(d, d); else d(); }, m ? 420 : 60);
   }
   function korak(dt) { /* prati prelaz; vraća true dok ima posla */
     var c = ciljS(st.p), x = st.x, t; if (!x) { if (c === st.s) return false; ceka += dt; kreniPrelaz(c); return true; }
@@ -278,7 +279,7 @@
     if (x.t >= .999) gotovPrelaz(); return true;
   }
   function odmah() { var x = st.x; if (x && x.v) { x.v.pause(); x.v.style.opacity = 0; x.v.currentTime = 0; } st.x = null; st.s = ciljS(st.p); pokazi(st.s); }
-  function mirneSlike() { mirne.forEach(function (m) { m.remove(); }); mirne = JELO.map(function (n) { var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'assets/img/' + n + (usko ? '-m' : '') + '.webp'; F.insertBefore(m, F.querySelector('video')); return m; }); pokazi(st.s); }
+  function mirneSlike() { mirne.forEach(function (m) { m.remove(); }); mirne = JELO.map(function (n) { var m = new Image(); m.alt = ''; m.decoding = 'sync'; m.src = 'assets/img/' + n + (usko ? '-m' : '') + '.webp'; F.insertBefore(m, F.querySelector('video')); return m; }); pokazi(st.s); }
   function tu(e, v, gore) { var ima = e.classList.contains('tu'); if (!v) e.classList.toggle('gore', !!gore); if (ima !== v) { e.classList.toggle('tu', v); e.inert = !v; } }
   function tekst(P) { /* natpis odlazi čim prelaz krene, a sledeći stiže dok se prelaz smiruje */
     var x = st.x, n = x ? x.t > NATPIS ? x.i + (x.smer > 0 ? 1 : 0) : -1 : st.s;
@@ -290,14 +291,13 @@
     var u = jeUsko(); if (u === usko) return; usko = u; blob = {}; Object.keys(klip).forEach(function (k) { klip[k].remove(); }); klip = {}; st.x = null; if (!mirno) { mirneSlike(); preuzmi(); }
   }
   /* snimak u zaglavlju: manji fajl za telefon, bez snimka kad gost štedi internet ili ne želi kretanje */
-  var vid = $('video', snimak), ide = false, stao = false, pauza = $('[data-pauza]');
+  var vid = $('video', snimak), ide = false;
   function pustiVideo() {
-    var treba = !mirno && !stedi && !stao && vidi && !document.hidden && !st.s && !st.x; if (treba === ide) return; ide = treba;
+    var treba = !mirno && !stedi && vidi && !document.hidden && !st.s && !st.x; if (treba === ide) return; ide = treba;
     if (!treba) return vid.pause();
-    if (!vid.src) { vid.src = 'assets/video/zar' + (usko ? '-m' : '') + '.mp4'; vid.addEventListener('playing', function () { snimak.classList.add('ide'); pauza.hidden = false; }, { once: true }); }
+    if (!vid.src) { vid.src = 'assets/video/zar' + (usko ? '-m' : '') + '.mp4'; vid.addEventListener('playing', function () { snimak.classList.add('ide'); }, { once: true }); }
     var q = vid.play(); if (q) q.catch(function () {});
   }
-  pauza.addEventListener('click', function () { stao = !stao; pauza.setAttribute('aria-pressed', stao); pustiVideo(); });
   var vrtnja = 0, tPre = 0;
   function kadar(t) {
     vrtnja = 0; if (!vidi || document.hidden) { tPre = 0; return; } var dt = Math.min(.05, tPre ? (t - tPre) / 1000 : .016), cilj = prosao(ulaz, DP); tPre = t;
@@ -346,15 +346,18 @@
   function vrti2() { if (!vrt2 && !mirno) vrt2 = requestAnimationFrame(kadar2); }
   function mera2() { pl2.mera(bina2.clientWidth, bina2.clientHeight); posl2 = ''; }
 
+  function glatko() { if (window.Lenis && matchMedia('(pointer:fine)').matches) { L = new Lenis({ lerp: .14, anchors: { offset: -90 } }); (function r(t) { L.raf(t); requestAnimationFrame(r); })(performance.now()); } }
+  function otkrivaj() { var otk = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('tu'); otk.unobserve(x.target); } }); }, { threshold: .35 }); $$('[data-naslov-o],[data-otkrij]').forEach(function (e) { e.classList.add('ceka-o'); otk.observe(e); }); }
+
   /* --- Pokretanje. Točkić miša je blago ujednačen; na telefonu ostaje prirodan skrol. */
   if (!mirno) {
-    if (window.Lenis && matchMedia('(pointer:fine)').matches) { L = new Lenis({ lerp: .14, anchors: { offset: -90 } }); (function r(t) { L.raf(t); requestAnimationFrame(r); })(performance.now()); }
+    glatko();
     mera(); mera2(); st.p = prosao(ulaz, DP); mirneSlike(); odmah(); tekst(st.p);
     addEventListener('scroll', function () { if (vidi) vrti(); if (vidi2) vrti2(); }, { passive: true });
     addEventListener('resize', function () { var u = usko; mera(); if (u !== usko) { sala = []; salaTrazi = false; if (vidi2) ucitajSalu(); } mera2(); vrti(); vrti2(); });
     new IntersectionObserver(function (z) { vidi = z[z.length - 1].isIntersecting; pustiVideo(); if (vidi) vrti(); else { st.p = prosao(ulaz, DP); odmah(); tekst(st.p); } }).observe(ulaz);
     new IntersectionObserver(function (z) { vidi2 = z[z.length - 1].isIntersecting; if (vidi2) { ucitajSalu(); vrti2(); } }, { rootMargin: '120% 0px' }).observe(danE);
-    var otk = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('tu'); otk.unobserve(x.target); } }); }, { threshold: .35 }); $$('[data-naslov-o],[data-otkrij]').forEach(function (e) { e.classList.add('ceka-o'); otk.observe(e); });
+    otkrivaj();
     document.addEventListener('visibilitychange', function () { pustiVideo(); if (!document.hidden) { vrti(); vrti2(); } });
     var kreni = function () { pustiVideo(); setTimeout(preuzmi, 250); }; if (document.readyState === 'complete') kreni(); else addEventListener('load', kreni);
   }
