@@ -6,9 +6,9 @@
   var U = document.querySelector('[data-ulaz]'); if (!U) return;
   var $ = function (s) { return U.querySelector(s); }, $$ = function (s) { return [].slice.call(U.querySelectorAll(s)); }, H = document.documentElement;
   var MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, V = navigator.connection || {}, STEDI = V.saveData || /2g/.test(V.effectiveType || ''), SLAB = navigator.deviceMemory && navigator.deviceMemory < 2;
-  var vid = $('.snimak video'), pauza = $('[data-pauza]'), nas = $('[data-naslov]'), kor = $$('[data-korak]'), cr = $$('[data-crta]'), P = U.dataset.prelaz.split(','), N = P.length, PRAG = [.08, .38, .68], NATPIS = .6, PRETOP = .55, IZLAZ = 240;
+  var vid = $('.snimak video'), nas = $('[data-naslov]'), kor = $$('[data-korak]'), cr = $$('[data-crta]'), P = U.dataset.prelaz.split(','), N = P.length, PRAG = [.08, .38, .68], NATPIS = .6, PRETOP = .55, IZLAZ = 240;
   if (MIRNO) { H.classList.add('mirno'); return; } H.classList.add('uz-film');
-  var F = $('[data-prelazi]'), usko = uskoSad(), vidi = true, pos = 0, na = 0, x = null, petlja = 0, pre = 0, ide = false, stao = false, sl = [], kl = {}, blob = {}, krug = 0, ceka = 0;
+  var F = $('[data-prelazi]'), usko = uskoSad(), vidi = true, pos = 0, na = 0, x = null, petlja = 0, pre = 0, ide = false, sl = [], kl = {}, blob = {}, krug = 0, ceka = 0;
   function uskoSad() { return matchMedia('(max-width:820px),(max-aspect-ratio:9/10)').matches; }
   function o01(a) { return a < 0 ? 0 : a > 1 ? 1 : a; }
   function ka(a, b, dt, v) { var n = a + (b - a) * (1 - Math.exp(-dt * v)); return Math.abs(b - n) < 2e-4 ? b : n; }
@@ -31,7 +31,9 @@
   }
   function gotov() {
     var v = x.v; na = x.s > 0 ? x.i + 1 : x.i; x = null; pokazi(na); ceka = 0; if (!v) return;
-    v.pause(); v.style.transition = 'opacity ' + IZLAZ + 'ms linear'; v.style.opacity = 0; v.odlazi = setTimeout(function () { v.odlazi = 0; v.currentTime = 0; }, IZLAZ + 40);
+    v.pause(); /* poslednja sličica stoji preko dok mirna slika ispod nje nije stvarno iscrtana; inače se na tren vidi uvodni snimak */
+    var m = sl[na - 1], skloni = function () { clearTimeout(v.odlazi); v.style.transition = 'opacity ' + IZLAZ + 'ms linear'; v.style.opacity = 0; v.odlazi = setTimeout(function () { v.odlazi = 0; v.currentTime = 0; }, IZLAZ + 40); };
+    clearTimeout(v.odlazi); v.odlazi = setTimeout(function () { var o = v.odlazi, d = function () { if (v.odlazi === o) skloni(); }; if (m && m.decode) m.decode().then(d, d); else d(); }, m ? 420 : 60);
   }
   function korak(dt) {
     var c = cilj(pos); if (!x) { if (c === na) return false; ceka += dt; kreni(c); return true; }
@@ -39,17 +41,16 @@
     if (x.t >= .999) gotov(); return true;
   }
   function odmah() { if (x && x.v) { x.v.pause(); x.v.style.opacity = 0; x.v.currentTime = 0; } x = null; na = cilj(pos); pokazi(na); }
-  function mirno() { var u = usko; sl.forEach(function (m) { m.remove(); }); sl = P.map(function (_, i) { var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'film/s' + i + (u ? '-m' : '') + '.webp'; F.prepend(m); return m; }).slice(); sl.forEach(function (m) { F.insertBefore(m, F.querySelector('video')); }); }
+  function mirno() { var u = usko; sl.forEach(function (m) { m.remove(); }); sl = P.map(function (_, i) { var m = new Image(); m.alt = ''; m.decoding = 'sync'; m.src = 'film/s' + i + (u ? '-m' : '') + '.webp'; F.prepend(m); if (m.decode) m.decode().catch(function () { }); return m; }); sl.forEach(function (m) { F.insertBefore(m, F.querySelector('video')); }); }
   function tu(e, v, gore) { if (!v) e.classList.toggle('gore', !!gore); if (e.classList.contains('tu') !== v) { e.classList.toggle('tu', v); e.inert = !v; } }
   function tekst() {
     var n = x ? x.t > NATPIS ? x.i + (x.s > 0 ? 1 : 0) : -1 : na; tu(nas, n === 0, true); kor.forEach(function (e, i) { tu(e, n === i + 1, x ? x.s > 0 : na > i + 1); });
     U.classList.toggle('jelo', !!(na || x)); cr.forEach(function (e, i) { var p = o01((pos - PRAG[i]) / ((PRAG[i + 1] || 1) - PRAG[i])).toFixed(3); if (e.p !== p) e.style.setProperty('--p', e.p = p); }); pusti();
   }
   function pusti() {
-    var t = !stao && !STEDI && vidi && !document.hidden && !na && !x; if (t === ide || !vid) return; ide = t; if (!t) return vid.pause();
-    if (!vid.src) { vid.src = usko ? vid.dataset.mob : vid.dataset.src; vid.addEventListener('playing', function () { U.classList.add('snima'); pauza.hidden = false; }, { once: true }); } var q = vid.play(); if (q) q.catch(function () { });
+    var t = !STEDI && vidi && !document.hidden && !na && !x; if (t === ide || !vid) return; ide = t; if (!t) return vid.pause();
+    if (!vid.src) { vid.src = usko ? vid.dataset.mob : vid.dataset.src; vid.addEventListener('playing', function () { U.classList.add('snima'); }, { once: true }); } var q = vid.play(); if (q) q.catch(function () { });
   }
-  pauza.addEventListener('click', function () { stao = !stao; pauza.classList.toggle('stoji', stao); pusti(); });
   function kadar(t) {
     petlja = 0; if (!vidi || document.hidden) { pre = 0; return; } var dt = Math.min(.05, pre ? (t - pre) / 1000 : .016), c = prosao(); pre = t; if (Math.abs(c - pos) > .45) { pos = c; odmah(); } pos = ka(pos, c, dt, 26);
     var ima = korak(dt); tekst(); if (ima || pos !== c) vrti(); else pre = 0;

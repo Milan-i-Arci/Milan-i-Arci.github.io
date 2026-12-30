@@ -161,3 +161,6 @@ form .dug .b{flex:1 1 200px}.gre{color:#9a2f16;font-weight:700}.sit{font-size:16
 @media (max-width:374px){.dno{gap:6px;padding-left:8px;padding-right:8px;grid-template-columns:repeat(3,minmax(0,auto))}.dno .b{font-size:15px;padding:6px 8px}}
 @media (max-width:374px){.fut .logo{font-size:30px;flex-wrap:wrap}html[lang=ru] .red b{font-size:15.5px}}
 .krt td{white-space:nowrap}
+/* razmak redova: da se kvačice i repovi slova ne dodiruju sa susednim redom, na svim jezicima */
+html[lang] body h1{line-height:0.99}html:not([lang^="sr"]) body h1{line-height:1}html:not([lang^="sr"]) body h2{line-height:1.04}
+html:not([lang^="sr"]) body td{line-height:1.05}

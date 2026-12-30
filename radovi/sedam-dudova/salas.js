@@ -1,7 +1,7 @@
-/* Šetnja kroz dvorište (doba dana, sedam priča), zgrade, sijalice, karton uz najavu i snimak peći. */
+/* Šetnja kroz dvorište (doba dana, sedam priča), zgrade, sijalice i snimak peći. */
 (function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, H = document.documentElement, D = $('[data-dvor]'), rucno = false, sad = 0, izbor = $('[name=dud]'), dan = $('[name=datum]'), vreme = $('[name=vreme]');
+  var MIRNO = matchMedia('(prefers-reduced-motion:reduce)').matches, H = document.documentElement, D = $('[data-dvor]'), rucno = false, sad = 0, izbor = $('[name=dud]');
   function o01(a) { return a < 0 ? 0 : a > 1 ? 1 : a; }
   /* doba dana na pogledu iz kapije */
   function doba(i) { if (i === sad) return; sad = i; D.dataset.sat = i; $$('[data-doba]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.doba === i); }); }
@@ -34,7 +34,13 @@
   }
   new IntersectionObserver(function (l, o) { if (l[0].isIntersecting) { o.disconnect(); D.querySelectorAll('img').forEach(function (m) { m.loading = 'eager'; if (m.decode) m.decode().catch(function () { }); }); } }, { rootMargin: '1200px' }).observe(D);
   $$('[data-dud]').forEach(function (b) { b.addEventListener('click', function () { var n = +b.dataset.dud; if (MIRNO) return P[n - 1].scrollIntoView(); idiNa(n, true); }); });
-  $$('[data-sedi]').forEach(function (b) { b.addEventListener('click', function () { izbor.value = b.dataset.sedi; izbor.dispatchEvent(new Event('change', { bubbles: true })); $('#najava').scrollIntoView({ behavior: 'instant' }); izbor.focus({ preventScroll: true }); }); });
+  $$('[data-sedi]').forEach(function (b) { b.addEventListener('click', function () { izbor.value = b.dataset.sedi; izbor.dispatchEvent(new Event('change', { bubbles: true })); $('#najava').scrollIntoView({ behavior: 'instant' }); var t = document.querySelector('[data-izbor="' + b.dataset.sedi + '"]'); if (t) t.focus({ preventScroll: true }); }); });
+
+  /* jelovnik: gore se pali grupa koja se gleda */
+  var GRU = $$('[data-grupe] a'), traka = $('[data-grupe]'), ziva = null;
+  function pali(id) { GRU.forEach(function (a) { var t = a.hash === '#' + id; if (t && a !== ziva) { ziva = a; traka.scrollTo({ left: a.offsetLeft - traka.clientWidth / 2 + a.offsetWidth / 2, behavior: MIRNO ? 'auto' : 'smooth' }); } a.classList.toggle('tu', t); }); }
+  var go = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) pali(e.target.id); }); }, { rootMargin: '-28% 0px -70% 0px' });
+  $$('.karta section').forEach(function (s) { go.observe(s); });
 
   /* zgrade: svaka slika se razlije kao sok od duda preko prethodne; niz sam prođe jednom, dok ga gost ne dodirne */
   var Z = $('[data-zgrade]'), zd = $$('[data-z]'), zs = $$('[data-z-slika]'), zn = 0, sat = 0, dirnuto = MIRNO;
@@ -45,21 +51,6 @@
   /* pokreće se kad se vidi: mrlje, sijalice za slavlje, put od Sombora */
   if (!MIRNO) { H.classList.add('uz-pokret'); [['.zgrade', .3], ['[data-slavlje]', .45], ['[data-put]', .8]].forEach(function (q) { var e = $(q[0]); new IntersectionObserver(function (l, o) { if (l[l.length - 1].isIntersecting) { e.classList.add('krece'); o.disconnect(); } }, { threshold: q[1] }).observe(e); }); $$('.svici,.iskre').forEach(function (e) { new IntersectionObserver(function (l) { e.classList.toggle('zive', l[l.length - 1].isIntersecting); }).observe(e); }); }
 
-  /* karton: ono što gost upiše u najavu vidi se kao cedulja za sto */
-  var KA = $('[data-karton]'), kd = '';
-  function polje(k, v) { KA.querySelector('[data-k=' + k + ']').textContent = v || '–'; }
-  function karton() {
-    var f = dan.form, d = dan.value ? new Date(dan.value + 'T12:00') : null, j = { 'sr-Latn': 'sr-Latn-RS' }[H.lang] || H.lang || 'sr-Latn-RS', t = '';
-    if (d) try { t = d.toLocaleDateString(j, { weekday: 'long', day: 'numeric', month: 'numeric' }); } catch (e) { t = d.toLocaleDateString(); }
-    var v = izbor.value; polje('mesto', v === 'u' ? 'U kući' : v ? 'Dud ' + v : 'Svejedno'); polje('gosti', f.gosti.value); polje('dan', t); polje('vreme', vreme.value); polje('ime', f.ime.value.trim());
-    if (v !== kd) { kd = v; var i = new Image(); i.alt = ''; i.src = 'dvor/' + (+v ? 'mk' + v : 'm-0') + '.webp'; i.className = 'nova'; KA.querySelector('.k-sl').append(i); i.addEventListener('animationend', function () { while (i.previousSibling) i.previousSibling.remove(); }); }
-  }
-  ['input', 'change'].forEach(function (e) { dan.form.addEventListener(e, karton); }); document.addEventListener('jezik', karton); addEventListener('pageshow', karton);
-
-  /* ponedeljkom je zatvoreno, nedeljom se radi do 17 */
-  function proveri() { var d = dan.value ? new Date(dan.value + 'T12:00').getDay() : -1; dan.setCustomValidity(d === 1 ? 'x' : ''); [].forEach.call(vreme.options, function (o) { o.disabled = o.hidden = d === 0 && parseInt(o.value, 10) > 15; }); if (vreme.selectedOptions[0].disabled) vreme.value = '13:00'; }
-  ['input', 'change'].forEach(function (e) { dan.addEventListener(e, proveri, true); }); dan.form.addEventListener('submit', proveri, true);
-  $$('[data-broj]').forEach(function (o) { var i = o.querySelector('input'); o.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { i.value = Math.max(+i.min, Math.min(+i.max, (+i.value || 0) + +b.dataset.za)); i.dispatchEvent(new Event('input', { bubbles: true })); }); }); });
   /* snimak peći radi samo dok se vidi */
   $$('[data-film]').forEach(function (v) { if (MIRNO || navigator.connection && navigator.connection.saveData) return; new IntersectionObserver(function (l) { if (!l[l.length - 1].isIntersecting) return v.pause(); if (!v.src) { v.src = matchMedia('(max-width:820px)').matches ? v.dataset.mob : v.dataset.src; v.addEventListener('playing', function () { v.classList.add('ide'); }, { once: true }); } var p = v.play(); if (p) p.catch(function () { }); }, { rootMargin: '200px' }).observe(v); });
 })();
