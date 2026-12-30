@@ -246,8 +246,9 @@ footer{padding:clamp(28px,4vw,52px) var(--rub) 28px;color:var(--blago);font-size
 .izlog{position:relative;isolation:isolate;grid-area:1/1/3/3;height:max(500px,min(100svh - 190px,860px));border-radius:var(--oblo-v);overflow:hidden;background:#e7cd97}
 .lice,.lice picture,.lice img{position:absolute;inset:0}
 .lice img{object-position:100% 12%}
-.lice[hidden]{display:block!important;visibility:hidden}
-.prsten{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;border:9px solid var(--zlato);box-shadow:inset 0 0 0 1.5px #8a6420,0 0 0 1.5px #8a6420,0 20px 40px -14px rgb(5 30 35/.5);opacity:0;pointer-events:none}
+.lice[hidden]{display:block!important;visibility:hidden}.lice.mutna{will-change:opacity}.lice.mutna .ostro{visibility:hidden}
+.izlog canvas{position:absolute;left:0;top:0;z-index:2}.izlog canvas[hidden]{display:none}.izlog canvas+canvas{width:100%;height:100%}
+.prsten{position:absolute;z-index:3;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;border:9px solid var(--zlato);box-shadow:inset 0 0 0 1.5px #8a6420,0 0 0 1.5px #8a6420,0 20px 40px -14px rgb(5 30 35/.5);opacity:0;pointer-events:none}
 .rec{position:relative;z-index:3;grid-area:1/1;align-self:end;padding:0 0 28px clamp(24px,4.600vw,84px);max-width:min(54vw,900px);pointer-events:none}
 .rec h1{font-size:clamp(44px,6.300vw,min(116px,14svh));letter-spacing:-.035em;line-height:1.05}
 .rec h1 span{display:block}
