@@ -170,13 +170,13 @@
     e.addEventListener('keydown', function (v) { var d = { ArrowLeft: [-.4, 0], ArrowRight: [.4, 0], ArrowUp: [0, -.25], ArrowDown: [0, .25] }[v.key]; if (!d || v.target !== e) return; v.preventDefault(); ja.dirnuto = true; x = steg(x + d[0], -1, 1); y = steg(y + d[1], 0, 1); kreni(); });
     if (window.ResizeObserver) new ResizeObserver(mere).observe(e); mere();
     /* uvod: film kroz sobu. Kamera se podiže ka plafonu, dan prelazi u veče i zvezde se pale. Poslednji kadar je ista slika koja stoji ispod. */
-    var f = $('[data-film-uvod]', e);
-    function skloni() { if (!f) return; var v = f; f = null; ja.podignuto = true; y = cy = 0; namesti(); document.body.classList.remove('film-ide'); document.body.classList.add('film-gotov'); if (!v.animate) return v.remove(); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease', fill: 'forwards' }).onfinish = function () { v.remove(); }; }
+    var f = $('[data-film-uvod]', e), H_ = document.documentElement;
+    function skloni() { if (!f) return; var v = f; f = null; ja.podignuto = true; y = cy = 0; namesti(); H_.classList.remove('film-pokriva'); document.body.classList.remove('film-ide'); document.body.classList.add('film-gotov'); if (!v.animate) return v.remove(); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease', fill: 'forwards' }).onfinish = function () { v.remove(); }; }
     if (uvod && f && !mirno && document.body.classList.contains('film-ide')) {
       try { sessionStorage.setItem('nebo-film', 1); } catch (x) {} y = cy = .72; namesti();
-      f.src = innerWidth < 821 ? f.dataset.mali : f.dataset.velik;
+      f.src = innerWidth < 821 ? f.dataset.mali : f.dataset.velik.replace('.mp4', $('html.lako') ? '-l.mp4' : '.mp4');
       var cuvar = setTimeout(skloni, 9000), prosla = 0;
-      (function prati() { if (!f) return; if (f.duration) { var q = Math.min(1, f.currentTime / f.duration), z = Math.max(0, Math.min(1, (q - .06) / .72)); z = z * z * (3 - 2 * z); y = cy = .72 * (1 - z); namesti(); if (q > .45) document.body.classList.add('film-naslov'); } requestAnimationFrame(prati); })();
+      (function prati() { if (!f) return; if (f.duration) { var q = Math.min(1, f.currentTime / f.duration), z = Math.max(0, Math.min(1, (q - .06) / .72)); z = z * z * (3 - 2 * z); y = cy = .72 * (1 - z); namesti(); if (q > .45) document.body.classList.add('film-naslov'); H_.classList.toggle('film-pokriva', q > .02 && q < .8); } requestAnimationFrame(prati); })();
       f.addEventListener('playing', function () { clearTimeout(cuvar); cuvar = setTimeout(skloni, 14000); }, { once: true });
       f.addEventListener('ended', skloni); f.addEventListener('error', skloni); var pp = f.play(); if (pp) pp.catch(skloni);
     } else if (f) { f.remove(); f = null; document.body.classList.remove('film-ide'); ja.podignuto = true; y = cy = 0; namesti(); document.body.classList.add('film-gotov'); } else ja.podignuto = true;
