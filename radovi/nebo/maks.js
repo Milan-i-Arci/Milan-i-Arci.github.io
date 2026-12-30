@@ -11,7 +11,7 @@
   (function () {
     var e = $('[data-cetiri]'); if (!e) return;
     var s = $('[data-ce-s]', e), p = $('.ce-p', e), polja = $$('.ce-t', e), dug = $$('[data-ce]', e), sv = $('.ce-l', e), la = $('.lampa', e);
-    var g = [0, 1.55, 3.1, 4.65, 6.2], gc = g.slice(), lx = 3.9, ly = 3.7, cx = lx, cy = ly, W = 0, V = 0, raf = 0, dirnuto = 0, vid = false, sad = 2, VIS = .62;
+    var g = [0, 1.55, 3.1, 4.65, 6.2], gc = g.slice(), lx = 3.9, ly = 3.7, cx = lx, cy = ly, W = 0, V = 0, raf = 0, dirnuto = 0, skrol = 0, vid = false, sad = 2, VIS = .62;
     sv.innerHTML = '<path class="a"/><path class="b"/>';
     function mere() { var b = s.getBoundingClientRect(); if (!b.width) return; W = Math.max(b.width, b.height * 1.12 * 4 / 3); V = W * .75; p.style.width = W + 'px'; p.style.height = V + 'px'; p.style.left = (b.width - W) * (b.width < 821 ? .56 : .5) + 'px'; sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none'); crtaj(); }
     function izaberi(i) { sad = i; var sir = innerWidth < 821 ? [.62, .127] : [.49, .17], x = 0; gc = [0]; for (var j = 0; j < 4; j++) { x += SO.x * (j === i ? sir[0] : sir[1]); gc.push(x); } gc[4] = SO.x; dug.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); }); kreni(); }
@@ -28,6 +28,8 @@
     }
     function korak(t) {
       raf = 0; if (!vid) return;
+      /* dok se strana lista, lampa miruje: listanje ima prednost */
+      if (t - skrol < 160 && t - dirnuto > 400) return kreni();
       if (!mirno && t - dirnuto > 3200) { lx = SO.x * (.5 + .40 * Math.sin(t / 2600)); ly = 3.6 + .55 * Math.sin(t / 3700); }
       var mr = 0; [[cx, lx], [cy, ly]].forEach(function (q, i) { var n = q[0] + (q[1] - q[0]) * .13; mr += Math.abs(q[1] - n); if (i) cy = n; else cx = n; });
       for (var i = 1; i < 4; i++) { var n2 = g[i] + (gc[i] - g[i]) * .13; mr += Math.abs(gc[i] - n2); g[i] = n2; }
@@ -41,7 +43,7 @@
       for (var i = 0; i < 4; i++) if (lx >= g[i] && lx < g[i + 1] && i !== sad) { izaberi(i); break; } kreni();
     }
     s.addEventListener('pointermove', function (v) { if (v.pointerType === 'mouse' || v.buttons) gde(v); });
-    s.addEventListener('pointerdown', gde);
+    s.addEventListener('pointerdown', gde); addEventListener('scroll', function () { skrol = performance.now(); }, { passive: true });
     dug.forEach(function (b, i) { b.addEventListener('click', function () { izaberi(i); dirnuto = performance.now() + 1500; lx = (gc[i] + gc[i + 1]) / 2; ly = 3.6; kreni(); }); });
     izaberi(2); g = gc.slice(); if (window.ResizeObserver) new ResizeObserver(mere).observe(s); mere();
     vidljiv(s, function (v) { vid = v; e.classList.toggle('zivo', v); kreni(); }, .08);
@@ -50,7 +52,7 @@
   /* --- Montaža: korak na sredini ekrana pusti svoj snimak. Snimak uvek ide do kraja, unazad kad se skroluje naviše. */
   (function () {
     var e = $('[data-mf]'); if (!e) return;
-    var sl = $$('.mf-o>img', e), li = $$('li', e), nas = $$('li h3', e), m = $$('.mf-m i', e), kut = $('.mf-v', e), mali = innerWidth < 821 ? '-m' : '', sad = 0, cilj = 0, ide = false, ucit = false, F = {};
+    var sl = $$('.mf-o>img', e), li = $$('li', e), nas = $$('li h3', e), m = $$('.mf-m i', e), kut = $('.mf-v', e), mali = innerWidth < 821 ? '-m' : H.classList.contains('lako') ? '-l' : '', sad = 0, cilj = 0, ide = false, ucit = false, F = {};
     function mirna(n) { sl.forEach(function (i, j) { i.classList.toggle('on', j === n); }); }
     function spremi() { if (ucit || mirno) return; ucit = true; ['1f', '2f', '3f', '3n', '2n', '1n'].forEach(function (k) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.src = 'img/film/m' + k + mali + '.mp4'; kut.appendChild(v); F[k] = v; }); }
     function oznaci() { li.forEach(function (i, j) { i.classList.toggle('on', j === cilj); }); m.forEach(function (i, j) { i.classList.toggle('on', j <= cilj); }); }

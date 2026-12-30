@@ -20,7 +20,7 @@
 <script src="../../js/jezik-rano.js" data-sajt="nebo"></script>
 </head>
 <body class="s-pocetna">
-<script>/* uvodni film ide jednom u poseti; sadržaj čeka film samo kad on stvarno ide */(function(){var v=0;try{v=sessionStorage.getItem("nebo-film")}catch(e){}if(!v&&!/[?&]bez-filma/.test(location.search)&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.body.classList.add("film-ide")})()</script>
+<script>/* uvodni film ide jednom u poseti; sadržaj čeka film samo kad on stvarno ide */(function(){var v=0;try{v=sessionStorage.getItem("nebo-film")}catch(e){}if(!v&&!/[?&]bez-filma/.test(location.search)&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.body.classList.add("film-ide");/* slabiji laptop: isti filmovi sa upola manje sličica i manje svetla preko slike */if((navigator.hardwareConcurrency||8)<=4&&innerWidth>820)document.documentElement.classList.add("lako")})()</script>
 <a class="preskoci" href="#sadrzaj">Pređi na sadržaj</a>
 <p class="napomena-vrh">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</p>
 <header class="vrh">
