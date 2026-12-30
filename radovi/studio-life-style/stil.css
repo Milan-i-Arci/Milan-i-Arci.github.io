@@ -106,3 +106,5 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 }
 @media(max-width:360px){.spisak li{font-size:1.05rem;gap:12px}.spisak li b{font-size:1.25rem}.opis,.tri dl div{gap:6px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* razmak redova: da se kvačice i repovi slova ne dodiruju sa susednim redom, na svim jezicima */
+html[lang] body h2{line-height:1.08}html[lang] body h1 span{line-height:1.08}html:not([lang^="sr"]) body h1 span{line-height:1.08}html:not([lang^="sr"]) body h2{line-height:1.1}
