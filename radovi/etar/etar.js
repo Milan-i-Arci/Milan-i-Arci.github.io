@@ -1,159 +1,153 @@
-/* Etar, parfimerija, Maks */
+/* Etar, parfimerija, Maks. Katalog je u podaci.js (window.MIR). */
 (function () {
-  var SATI = { 0: [600, 1320], 1: [600, 1320], 2: [600, 1320], 3: [600, 1320], 4: [600, 1320], 5: [600, 1320], 6: [600, 1320] };
-  var H = document.documentElement, mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function $(s, k) { return (k || document).querySelector(s); }
-  function $$(s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
-
-  /* --- Radno vreme po satu u Somboru, u minutima od ponoći (posle ponoći preko 1440). 0 = nedelja */
-  var DANI = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'], bilo = '';
-  function hm(m) { if (m > 1440) m -= 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+  var H = document.documentElement, D = document, MIR = window.MIR, ID = Object.keys(MIR), mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, k) { return (k || D).querySelector(s); }
+  function $$(s, k) { return Array.prototype.slice.call((k || D).querySelectorAll(s)); }
+  function hm(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
   function sada() {
     var d = {};
     new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
       .formatToParts(new Date()).forEach(function (x) { d[x.type] = x.value; });
     return { dan: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(d.weekday), min: +d.hour * 60 + +d.minute };
   }
-  function osvezi() {
-    var t = sada(), h = SATI[t.dan], j = SATI[(t.dan + 6) % 7], kraj = 0, s, danas = t.dan;
-    if (j && t.min + 1440 < j[1]) { kraj = j[1]; danas = (t.dan + 6) % 7; } else if (h && t.min >= h[0] && t.min < h[1]) kraj = h[1];
-    if (kraj) s = 'Otvoreno sada · radimo do ' + hm(kraj);
-    else if (h && t.min < h[0]) s = 'Zatvoreno · otvaramo danas u ' + hm(h[0]);
-    else for (var i = 1; i < 8; i++) { var d = (t.dan + i) % 7; if (SATI[d]) { s = 'Zatvoreno · otvaramo ' + (i === 1 ? 'sutra' : DANI[d]) + ' u ' + hm(SATI[d][0]); break; } }
-    H.classList.toggle('zatvoreno', !kraj);
-    if (s !== bilo) { bilo = s; $$('[data-radi]').forEach(function (e) { e.textContent = s; }); }
-    $$('[data-dani]').forEach(function (e) { e.classList.toggle('danas', e.dataset.dani.split(',').indexOf(String(danas)) >= 0); });
+  var IK = {
+    kor: '<path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/>', plus: '<path d="M12 5v14M5 12h14"/>', str: '<path d="M5 12h14M13 6l6 6-6 6"/>', stl: '<path d="M19 12H5M11 6l-6 6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', lupa: '<circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20"/>', pok: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-4 0-5-4-2.500-4S12 7 12 7s0-4 2.500-4S16 7 12 7z"/>',
+    kur: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/>', kuca: '<path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/>', kan: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>'
+  };
+  function ik(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + IK[n] + '</svg>'; }
+  function rsd(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.') + ' RSD'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pun(id) { return MIR[id].b === 'Hugo Boss' ? MIR[id].n : MIR[id].b + ' ' + MIR[id].n; }
+  function sr(id) { var v = MIR[id].v; return v[Math.min(1, v.length - 1)]; }
+  function cenaZa(id, ml) { var c = MIR[id].v.filter(function (v) { return v[0] === ml; })[0]; return c ? c[1] : 0; }
+  function sl(id, s, x) { return '<img src="img/p/' + id + '-m.webp" srcset="img/p/' + id + '-m.webp 720w, img/p/' + id + '.webp 1500w" sizes="' + (s || '(max-width:999px) 50vw, 25vw') + '" width="720" height="900" alt="' + esc(pun(id)) + '" data-ne-prevodi ' + (x || 'loading="lazy" decoding="async"') + '>'; }
+  var POR = { svez: 'Sveži', cvet: 'Cvetni', slat: 'Slatki', drvo: 'Drveni', zacin: 'Začinski' }, POL = { f: 'Ženski', m: 'Muški', u: 'Uniseks' };
+  /* cela fotografija je kartica; ime i cena su na njoj, note izađu na prelazak mišem */
+  function kartica(id, s) {
+    var m = MIR[id], v = sr(id);
+    return '<article class="kar" data-miris="' + id + '" style="--b:' + m.c + '"><a href="miris.html?id=' + id + '">' + sl(id, s) + '<span class="kar-t"><small data-ne-prevodi>' + m.b + '</small><b data-ne-prevodi>' + m.n + '</b><span class="kar-n"><span>' + m.p[0].split(', ').slice(0, 2).concat(m.p[2].split(', ').slice(0, 1)).join(', ') + '</span></span><span class="kar-c"><span class="cena">' + rsd(v[1]) + '</span><i data-ne-prevodi>' + v[0] + ' ml</i></span></span></a><button type="button" class="plus" data-dodaj="' + id + '" data-ml="' + v[0] + '" aria-label="Dodajte u korpu">' + ik('plus') + '</button></article>';
+  }
+  function slicni(id, n) {
+    var a = MIR[id], na = a.p.join(', ').split(', ');
+    return ID.filter(function (x) { return x !== id && a.y !== 0 && MIR[x].y !== 0 || x !== id && a.y === 0; }).map(function (x) {
+      var b = MIR[x], z = b.p.join(', ').split(', ').filter(function (q) { return na.indexOf(q) >= 0; });
+      return { id: x, z: z, o: z.length + (b.f === a.f ? 2.5 : 0) + (b.g === a.g ? 2 : b.g === 'u' || a.g === 'u' ? .8 : -2) - (b.b === a.b ? 1.6 : 0) };
+    }).sort(function (p, q) { return q.o - p.o; }).slice(0, n);
   }
 
   function zaglavlje() {
-    var nav = $('#nav'), b = $('.burger'); if (!b) return;
+    var nav = $('#nav'), b = $('.burger'), v = $('.vrh'), y0 = scrollY; if (!b) return;
     function otvori(da) { nav.classList.toggle('otvoren', da); b.setAttribute('aria-expanded', da); }
     b.addEventListener('click', function () { otvori(!nav.classList.contains('otvoren')); });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.vrh') || e.target.closest('#nav a')) otvori(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('otvoren')) { otvori(false); b.focus(); } });
+    D.addEventListener('click', function (e) { if (!e.target.closest('.vrh') || e.target.closest('#nav a')) otvori(false); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('otvoren')) { otvori(false); b.focus(); } });
+    addEventListener('scroll', function () { v.classList.toggle('sabijen', scrollY > 60); }, { passive: true });
   }
 
-  /* --- Slike se otkriju kad uđu u ekran; prelaz uvek ide do kraja */
-  function otkrivanje() {
-    if (mirno || !window.IntersectionObserver) return;
-    var o = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('ceka-pogled'); o.unobserve(x.target); } }); }, { threshold: .2 });
-    $$('[data-otkrij]').forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight * .9) { e.classList.add('ceka-pogled'); o.observe(e); } });
-  }
-
-  /* --- Filter: dugmad [data-filter] i stavke [data-grupa] (jedna ili više grupa, odvojene razmakom) */
-  function filter() {
-    var dug = $$('[data-filter]'), sve = $$('[data-grupa]'); if (!dug.length) return;
-    function primeni(f) {
-      if (!dug.some(function (b) { return b.dataset.filter === f; })) f = 'sve';
-      dug.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f); });
-      sve.forEach(function (l) { l.hidden = f !== 'sve' && l.dataset.grupa.split(' ').indexOf(f) < 0; l.classList.remove('prvi'); });
-      /* red je uvek pun: broj kolona prema broju stavki, a prva se raširi ako nešto fali */
-      var v = sve.filter(function (l) { return !l.hidden; }), n = v.length, k = [5, 4, 3].filter(function (x) { return n % x === 0; })[0] || Math.min(4, n), m = v[0].parentNode;
-      if (n < 3) k = n; m.style.setProperty('--k', k); v[0].style.setProperty('--p', n % k ? k - n % k + 1 : 1);
-      v[0].classList.add('prvi'); m.classList.toggle('neparno', n % 2 === 1);
-    }
-    dug.forEach(function (b) { b.addEventListener('click', function () { primeni(b.dataset.filter); }); });
-    primeni(new URLSearchParams(location.search).get('grupa') || 'sve');
-  }
-
-  /* --- Upit: proveri polja, sastavi poruku na srpskom i otvori Viber ili WhatsApp.
-     Redosled redova u poruci je redosled polja; početak reda je u data-red. */
-  function upit() {
-    var f = $('[data-upit]'); if (!f) return;
-    var q = new URLSearchParams(location.search), spremno = $('[data-spremno]'), polja = $$('[data-red]', f);
-    polja.forEach(function (p) {
-      var v = q.get(p.name); if (!v || p.type === 'hidden') return;
-      if (p.tagName === 'SELECT') { $$('option', p).forEach(function (o) { if (o.value === v || o.dataset.k === v) p.value = o.value; }); } else p.value = v.slice(0, 160);
-    });
-    $$('input[type=date]', f).forEach(function (d) { var n = new Date(); d.min = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); });
-    function lose(p) { var v = p.value.trim(); return p.required && (p.type === 'tel' ? v.replace(/\D/g, '').length < 8 : !v); }
-    function proveri(p) {
-      var g = lose(p), m = $('#g-' + p.id); if (!m) return true;
-      m.hidden = !g; m.textContent = g ? p.dataset.greska : '';
-      if (g) { p.setAttribute('aria-invalid', 'true'); p.setAttribute('aria-describedby', m.id); } else { p.removeAttribute('aria-invalid'); p.removeAttribute('aria-describedby'); }
-      return !g;
-    }
-    /* greška nestaje dok se kuca, da se dugmad ne pomere baš pri dodiru */
-    polja.forEach(function (p) { p.addEventListener('input', function () { if (p.hasAttribute('aria-invalid') && !lose(p)) proveri(p); }); });
-    f.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var l = polja.filter(function (p) { return !proveri(p); });
-      if (l.length) { spremno.hidden = true; l[0].focus(); return; }
-      var tekst = f.dataset.upit + '\n' + polja.map(function (p) {
-        var v = p.value.trim(); if (p.type === 'date' && v) v = v.split('-').reverse().join('.') + '.';
-        return v ? p.dataset.red + ': ' + v : '';
-      }).filter(Boolean).join('\n');
-      $('pre', spremno).textContent = tekst; spremno.hidden = false; spremno.focus({ preventScroll: true });
-      spremno.scrollIntoView({ block: 'nearest', behavior: mirno ? 'auto' : 'smooth' });
-      if (f.hasAttribute('data-demo')) return;
-      var a = document.createElement('a'), br = f.dataset.broj;
-      if (ev.submitter && ev.submitter.value === 'wa') { a.href = 'https://wa.me/' + br + '?text=' + encodeURIComponent(tekst); a.target = '_blank'; a.rel = 'noopener'; }
-      else a.href = 'viber://chat?number=%2B' + br + '&draft=' + encodeURIComponent(tekst);
-      a.click();
-    });
-    $('[data-kopiraj]').addEventListener('click', function () {
-      var b = this, t = $('pre', spremno);
-      function ok() { b.textContent = 'Kopirano'; setTimeout(function () { b.textContent = 'Kopirajte poruku'; }, 1800); }
-      function rucno() { var r = document.createRange(); r.selectNodeContents(t); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand('copy')) ok(); } catch (x) {} }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.textContent).then(ok, rucno); else rucno();
+  /* --- Otkrivanje pri skrolovanju: jednom i uvek do kraja */
+  var oko = !mirno && window.IntersectionObserver ? new IntersectionObserver(function (z) { z.forEach(function (x) {
+    if (!x.isIntersecting) return; var e = x.target; oko.unobserve(e); e.classList.add('ide'); e.classList.remove('ceka');
+    setTimeout(function () { e.classList.remove('ide'); e.style.removeProperty('--k-d'); }, 1900);
+  }); }, { rootMargin: '0px 0px -7% 0px' }) : null;
+  function otkrij(k) {
+    if (!oko) return;
+    $$('.kar,.dva dl div,.mapa,[data-izron]', k).forEach(function (e) {
+      if (!e.offsetParent || e.classList.contains('vidjen') || e.closest('.sina')) return; e.classList.add('vidjen'); var r = e.getBoundingClientRect(); if (r.top < innerHeight * .95) return;
+      e.style.setProperty('--k-d', Math.min(5, Math.round(r.left / Math.max(1, innerWidth) * 4)) * .09 + 's'); e.classList.add('ceka'); oko.observe(e);
     });
   }
 
-  osvezi(); zaglavlje(); filter(); upit(); otkrivanje();
-  setInterval(osvezi, 30000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) osvezi(); });
-
-  /* --- Uvod: tri filma, svaki parfem izlazi iz svog mirisa. Unapred iscrtano, pa radi i bez grafičke kartice.
-     Film uvek ide do kraja, pa kreće sledeći; dugmad vode pravo na izabrani. */
+  /* --- Uvod: jedan film sa četiri parfema. Svaki stoji u svojoj boji, a boja sledećeg ga prekrije. Bez grafičke kartice radi isto. */
   function uvod() {
     var k = $('[data-uvod]'); if (!k) return;
-    var K = $$('.kadar', k), V = $$('video', k), P = $$('.prica', k), D = $$('[data-ide]', k), pz = $('[data-pauza]', k), sad = 0, hoce = !mirno, vidi = true, usao = false;
-    var vrsta = innerWidth <= 820 ? '-m' : innerWidth * (devicePixelRatio || 1) > 2100 ? '-v' : '';
-    function put(i, sta) { return V[i].dataset.film + vrsta + sta; }
-    function slika(i) { var s = $('img', K[i]); if (!s.src) s.src = vrsta ? put(i, '.webp') : V[i].dataset.film + '-s.webp'; }
-    function spremi(i) { if (!V[i].getAttribute('src')) { V[i].src = put(i, '.mp4'); V[i].preload = 'auto'; V[i].load(); } }
-    function stanje() { pz.classList.toggle('stoji', !hoce); pz.setAttribute('aria-label', hoce ? 'Zaustavi video' : 'Pusti video'); }
-    function mir(i) { slika(i); K[i].classList.add('mirno'); D[i].style.setProperty('--p', 1); }
-    function pusti() {
-      if (!hoce || !vidi || document.hidden) return; var i = sad; spremi(i); K[i].classList.remove('mirno');
-      var p = V[i].play(); if (p) p.then(function () { usao = true; }, function (e) { if (i === sad && e.name !== 'AbortError') { hoce = false; stanje(); mir(i); } });
+    var S = 6.6, T = 2.2, P = $$('.prica', k), B = $$('[data-ide]', k), v = $('video', k), pl = $('.platno', k), sad = 0, vidi = true, n = P.length;
+    var vr = innerWidth <= 820 ? 'm' : 'd';
+    function pokazi(i) { if (i === sad) return; sad = i; P.forEach(function (e, j) { e.classList.toggle('vidi', j === i); }); B.forEach(function (e, j) { e.setAttribute('aria-pressed', j === i); }); }
+    function sat() {
+      if (vidi && !v.paused) { var t = v.currentTime + T * .52, i = Math.floor(t / S) % n; if (!pl.classList.contains('skok-u')) { pokazi(i); B[i].style.setProperty('--p', (t % S) / S); } }
     }
-    function idi(i, rucno) {
-      if (i !== sad) V[sad].pause(); sad = i;
-      [K, P].forEach(function (g) { g.forEach(function (e, j) { e.classList.toggle('vidi', j === i); }); });
-      D.forEach(function (e, j) { e.setAttribute('aria-pressed', j === i); e.style.setProperty('--p', 0); });
-      if (rucno && !mirno) { hoce = true; stanje(); }
-      if (!hoce) return mir(i);
-      if (V[i].readyState) V[i].currentTime = 0; pusti();
-    }
-    V.forEach(function (v, i) {
-      v.addEventListener('timeupdate', function () { if (i === sad && v.duration) { D[i].style.setProperty('--p', Math.min(1, v.currentTime / v.duration)); if (v.currentTime > 1.5) spremi((i + 1) % V.length); } });
-      v.addEventListener('playing', function () { K[i].classList.remove('mirno'); });
-      v.addEventListener('ended', function () { if (i === sad) idi((i + 1) % V.length); });
-      v.addEventListener('error', function () { if (i === sad) mir(i); });
-    });
-    D.forEach(function (b, i) { b.addEventListener('click', function () { idi(i, true); }); });
-    pz.addEventListener('click', function () { hoce = !hoce; stanje(); if (hoce) pusti(); else V[sad].pause(); });
-    new IntersectionObserver(function (z) { vidi = z[0].isIntersecting; if (vidi) pusti(); else V[sad].pause(); }, { threshold: .15 }).observe(k);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) V[sad].pause(); else pusti(); });
-    /* telefon: snimak zauzme tačno onoliko koliko ostane, da naslov i dugme stanu iznad donje trake */
-    var traka = $$('body > *').filter(function (e) { var s = getComputedStyle(e); return s.position === 'fixed' && s.bottom === '0px' && e.offsetHeight > 40 && e.offsetHeight < 130; })[0];
+    function pusti() { if (mirno || !vidi || D.hidden) return; var p = v.play(); if (p) p.catch(function () {}); }
+    B.forEach(function (b, i) { b.addEventListener('click', function () {
+      if (mirno || !v.duration) { pokazi(i); var q = 'img/film/uvod-' + (vr === 'm' ? 'm' : 'd') + (i ? '-' + i : '') + '.webp'; $('picture source', k).srcset = q; $('picture img', k).src = q; return; }
+      pl.classList.add('skok-u'); pokazi(i); b.style.setProperty('--p', 0);
+      setTimeout(function () {
+        v.currentTime = i * S + .06;
+        v.addEventListener('seeked', function f() { v.removeEventListener('seeked', f); function g() { pl.classList.remove('skok-u'); pusti(); } v.requestVideoFrameCallback ? (v.requestVideoFrameCallback(g), setTimeout(g, 300)) : g(); });
+      }, 260);
+    }); });
+    if (!mirno) { v.src = 'img/film/uvod-' + vr + '.mp4'; v.addEventListener('playing', function () { k.classList.add('ide-film'); }); setInterval(sat, 90); pusti(); }
+    new IntersectionObserver(function (z) { vidi = z[0].isIntersecting; if (vidi) pusti(); else v.pause(); }, { threshold: .1 }).observe(k);
+    D.addEventListener('visibilitychange', function () { if (D.hidden) v.pause(); else pusti(); });
+    /* telefon: film zauzme tačno onoliko koliko ostane, da naslov i dugme stanu iznad donje trake */
+    var traka = $('.traka');
     function vrhU(e) { var y = 0; while (e && e !== k) { y += e.offsetTop; e = e.offsetParent; } return y; }
     function visina() {
       if (innerWidth > 820) return;
       var h = vrhU($('h1', k)), kraj = 0;
       P.forEach(function (e) { var d = $('.dugme', e); kraj = Math.max(kraj, vrhU(d) + d.offsetHeight - h); });
-      var ima = document.documentElement.clientHeight - (traka ? traka.offsetHeight : 0) - (k.getBoundingClientRect().top + scrollY) - kraj - 14 + 64;
-      k.style.setProperty('--fv', Math.round(Math.max(230, Math.min(ima, innerWidth * 1.25))) + 'px');
+      var ima = H.clientHeight - (traka ? traka.offsetHeight : 0) - (k.getBoundingClientRect().top + scrollY) - kraj - 66 + 50;
+      k.style.setProperty('--fv', Math.round(Math.max(200, Math.min(ima, innerWidth * 1.15))) + 'px');
     }
     var sir = innerWidth, vis = innerHeight; visina();
     addEventListener('resize', function () { if (innerWidth !== sir || Math.abs(innerHeight - vis) > 130) { sir = innerWidth; vis = innerHeight; visina(); } });
-    addEventListener('load', visina); if (document.fonts) document.fonts.ready.then(visina);
-    new MutationObserver(function () { setTimeout(visina, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    addEventListener('load', visina); if (D.fonts) D.fonts.ready.then(visina);
+    new MutationObserver(function () { setTimeout(visina, 60); }).observe(H, { attributes: true, attributeFilter: ['lang'] });
+  }
 
-    /* spora veza: dok snimak ne stigne, stoji fotografija */
-    setTimeout(function () { if (sad === 0 && hoce && !V[0].currentTime) { slika(0); K[0].classList.add('mirno'); } }, 2200);
-    stanje(); if (!hoce) mir(0); else { K[0].classList.add('vidi'); spremi(0); } K[0].classList.add('vidi');
+  /* --- Police koje se listaju: strelice, prevlačenje mišem, prst */
+  function sine() {
+    $$('[data-sina]').forEach(function (s) {
+      var r = $('.sina', s), l = $('[data-l]', s), d = $('[data-d]', s), x0 = 0, s0 = 0, vuce = false, dalje = false;
+      if (s.dataset.sina) r.innerHTML = s.dataset.sina.split(' ').map(function (id) { return kartica(id, '(max-width:700px) 74vw, 26vw'); }).join('');
+      function st() { if (l) { l.disabled = r.scrollLeft < 8; d.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 8; } }
+      function ko(z) { r.scrollBy({ left: z * Math.max(260, r.clientWidth * .7), behavior: mirno ? 'auto' : 'smooth' }); }
+      if (l) { l.onclick = function () { ko(-1); }; d.onclick = function () { ko(1); }; } r.addEventListener('scroll', st, { passive: true }); st(); addEventListener('load', st);
+      r.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; vuce = true; dalje = false; x0 = e.clientX; s0 = r.scrollLeft; });
+      addEventListener('pointermove', function (e) { if (!vuce) return; if (Math.abs(e.clientX - x0) > 5) { dalje = true; r.classList.add('vuce'); } if (dalje) r.scrollLeft = s0 - (e.clientX - x0); });
+      addEventListener('pointerup', function () { vuce = false; r.classList.remove('vuce'); });
+      r.addEventListener('click', function (e) { if (dalje) { e.preventDefault(); e.stopPropagation(); dalje = false; } }, true); r.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+  }
+
+  /* --- Bina: strana stoji, a svaki korak skrola pokrene ceo prelaz do kraja (vek parfema, porodice) */
+  function bine() {
+    $$('[data-bina]').forEach(function (b) {
+      var put = b.parentNode, S = $$('[data-scena]', b), G = $$('[data-gde]', b), n = S.length, sad = 0, red = 0, cek = 0, brk = $('.brojke', b);
+      put.style.setProperty('--n', n);
+      function broj(g) { if (!brk) return; String(g).split('').forEach(function (c, i) { brk.children[i].firstChild.style.transform = 'translate3d(0,-' + c * 10 + '%,0)'; }); brk.setAttribute('aria-label', g); }
+      function stavi(i) {
+        if (i === sad) return; var dole = i > sad, st = S[sad], no = S[i]; sad = i;
+        S.forEach(function (e) { e.classList.remove('odlazi', 'gore'); });
+        st.classList.toggle('gore', !dole); no.classList.toggle('gore', !dole); st.classList.add('odlazi'); st.classList.remove('vidi'); no.classList.remove('spremna'); void no.offsetWidth; no.classList.add('vidi');
+        G.forEach(function (e, j) { if (j === i) e.setAttribute('aria-current', 'true'); else e.removeAttribute('aria-current'); });
+        var g = G[i], tr = g && g.parentNode; if (tr && tr.scrollWidth > tr.clientWidth) tr.scrollTo({ left: g.offsetLeft - tr.clientWidth / 2 + g.offsetWidth / 2, behavior: 'smooth' });
+        broj(no.dataset.scena);
+      }
+      function gde() {
+        cek = 0; var r = put.getBoundingClientRect(), h = r.height - b.offsetHeight; if (h < 60) return;
+        var i = Math.max(0, Math.min(n - 1, Math.floor((parseFloat(getComputedStyle(b).top) - r.top + 4) / h * n))), t = performance.now();
+        if (i !== sad) { if (t < red) { cek = setTimeout(gde, red - t + 10); return; } red = t + (mirno ? 0 : 620); stavi(i > sad ? sad + 1 : sad - 1); if (sad !== i) cek = setTimeout(gde, 640); }
+      }
+      function na(i) { var h = put.offsetHeight - b.offsetHeight, y = put.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(b).top); red = 0; stavi(i); red = performance.now() + 900; H.style.scrollBehavior = 'auto'; scrollTo(0, y + h * (i + .5) / n); H.style.scrollBehavior = ''; }
+      G.forEach(function (g, i) { g.addEventListener('click', function (e) { e.preventDefault(); na(i); }); });
+      addEventListener('scroll', function () { if (!cek) gde(); }, { passive: true }); broj(S[0].dataset.scena); S[0].classList.add('vidi');
+      var hs = location.hash.slice(1); if (hs) S.forEach(function (e, i) { if (e.id === hs && i) addEventListener('load', function () { na(i); }); });
+      gde();
+    });
+  }
+
+  /* --- Ako volite ovaj, probajte ova tri */
+  function volite() {
+    var k = $('[data-volite]'); if (!k) return; var r = $('.birani', k), izl = $('.predlozi', k), g = $('.voli-slika', k), L = k.dataset.volite.split(' ');
+    r.innerHTML = L.map(function (id, i) { return '<button type="button" data-v="' + id + '" aria-pressed="' + !i + '">' + sl(id, '84px') + '<span data-ne-prevodi>' + MIR[id].n + '</span></button>'; }).join('');
+    function daj(id, prvi) {
+      $$('button', r).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === id); });
+      var s = slicni(id, 3), n = D.createElement('div'); n.className = 'vs'; n.innerHTML = '<a href="miris.html?id=' + id + '">' + sl(id, '(max-width:820px) 92vw, 36vw') + '<span class="kar-t"><small data-ne-prevodi>' + MIR[id].b + '</small><b data-ne-prevodi>' + MIR[id].n + '</b></span></a>';
+      g.appendChild(n); if (prvi || mirno) { while (g.children.length > 1) g.firstChild.remove(); } else { n.classList.add('ulazi'); n.addEventListener('animationend', function () { while (g.firstChild && g.firstChild !== n) g.firstChild.remove(); n.classList.remove('ulazi'); }); }
+      izl.innerHTML = s.map(function (x, i) { var m = MIR[x.id], v = sr(x.id); return '<li style="--i:' + i + '"><a href="miris.html?id=' + x.id + '">' + sl(x.id, '140px') + '<span><small data-ne-prevodi>' + m.b + '</small><b data-ne-prevodi>' + m.n + '</b><span class="zaj"><span>Zajedničko</span><em>' + (x.z.length ? x.z.slice(0, 3).join(', ') : POR[m.f].toLowerCase()) + '</em></span><span class="cena">' + rsd(v[1]) + '</span></span></a><button type="button" class="plus" data-dodaj="' + x.id + '" data-ml="' + v[0] + '" aria-label="Dodajte u korpu">' + ik('plus') + '</button></li>'; }).join('');
+    }
+    r.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') daj(b.dataset.v); }); daj(L[0], true);
   }
 
   /* --- Kuća Etar: bočica od 36 iscrtanih kadrova za svaki miris; prevlačenje, strelice i okret pri promeni mirisa */
@@ -218,159 +212,206 @@
     o(); setInterval(o, 30000);
   }
 
-  /* --- Zakazivanje: do tri mirisa, butik, dan i sat; listić sa strane sve vreme pokazuje izbor */
+  /* --- Dubina: velike slike kasne za okvirom; korak probe koji je u sredini se osvetli */
+  function dubina() {
+    if (mirno) return; var dub = $$('.grad .pomak,.tok .okvir img'), kor = $$('[data-tok] li'), z = $$('.zid>div'), c = 0; if (!dub.length && !kor.length && !z.length) return;
+    function crtaj() {
+      c = 0; var V = innerHeight;
+      if (kor.length) { var n = 0, naj = 1e9; kor.forEach(function (e, i) { var r = e.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - V * .52); if (d < naj) { naj = d; n = i; } }); kor.forEach(function (e, i) { e.classList.toggle('sada', i === n); }); }
+      dub.forEach(function (e) { var r = e.parentNode.getBoundingClientRect(); if (r.bottom < -100 || r.top > V + 100) return; var q = (r.top + r.height / 2) / V - .5; e.style.transform = 'translate3d(0,' + Math.round(Math.max(-.7, Math.min(.7, q)) * r.height * -.11) + 'px,0)'; });
+      if (z.length && scrollY < V * 1.2) z.forEach(function (e, i) { e.style.transform = 'translate3d(' + Math.round((i % 2 ? 1 : -1) * scrollY * .32) + 'px,0,0)'; });
+    }
+    addEventListener('scroll', function () { if (!c) c = requestAnimationFrame(crtaj); }, { passive: true }); addEventListener('resize', crtaj); crtaj();
+  }
+
+  /* --- Katalog: pun red pri svakom filteru, kartice se presele umesto da skoče */
+  function bez(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj').replace(/[’']/g, ''); }
+  function katalog() {
+    var mr = $('#mreza'); if (!mr) return;
+    var q = $('#q'), marka = $('#marka'), red = $('#red'), pol = 'sve', por = 'sve', p = new URLSearchParams(location.search), kl = {}, prvi = true;
+    var BR = ID.map(function (i) { return MIR[i].b; }).filter(function (b, i, a) { return a.indexOf(b) === i; }).sort(function (a, b) { return a.localeCompare(b); });
+    marka.insertAdjacentHTML('beforeend', BR.map(function (b) { return '<option value="' + b + '" data-ne-prevodi>' + b + '</option>'; }).join(''));
+    var zid = $('.zid'); if (zid) { var W = 'sauvage-elixir la-belle gabrielle eros-energy coco-mademoiselle ombre-leather flora acqua-profondo la-nuit|twilly no5-leau green-irish paradoxe h24 rose-goldea fahrenheit bright-crystal myslf'.split('|'); zid.innerHTML = W.map(function (r) { return '<div>' + r.split(' ').map(function (i) { return '<img src="img/p/' + i + '-m.webp" width="720" height="900" alt="" decoding="async">'; }).join('') + '</div>'; }).join(''); }
+    ID.forEach(function (id) { var t = D.createElement('div'); t.innerHTML = kartica(id, '(max-width:999px) 50vw, (max-width:1400px) 48vw, 640px'); kl[id] = t.firstChild; kl[id].id = id; });
+    function lista() {
+      var t = bez(q.value.trim()), v = ID.filter(function (id) {
+        var m = MIR[id], no = m.p.join(', ');
+        return (pol === 'sve' || m.g === pol) && (por === 'sve' || m.f === por) && (!marka.value || m.b === marka.value) && (!t || bez(m.b + ' ' + m.n + ' ' + m.k + ' ' + no + ' ' + $('.kar-n', kl[id]).textContent).indexOf(t) >= 0);
+      });
+      if (red.value === 'novo') v.sort(function (a, b) { return MIR[b].y - MIR[a].y; });
+      else if (red.value) v.sort(function (a, b) { return (sr(a)[1] - sr(b)[1]) * (red.value === 'gore' ? 1 : -1); });
+      return v;
+    }
+    function primeni() {
+      var v = lista(), n = v.length, k = n < 4 ? n || 1 : 4, vel = k === 4 ? n % 4 + (n > 24 ? 4 * Math.floor(n / 28) : 0) : 0, staro = {}, na = {};
+      if (!prvi && !mirno) $$('.kar', mr).forEach(function (e) { var r = e.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) staro[e.id] = r; });
+      /* velike kartice: prva i zatim ravnomerno; broj velikih je takav da poslednji red bude pun */
+      for (var i = 0; i < vel; i++) na[n < 12 ? i : Math.round(i * (n - 6) / vel) + (i % 2 ? 1 : 0)] = 1;
+      while (Object.keys(na).length < vel) { for (i = 0; na[i]; i++); na[i] = 1; }
+      var f = D.createDocumentFragment(); v.forEach(function (id, i) { var e = kl[id]; e.classList.toggle('velika', !!na[i]); e.classList.toggle('desno', !!na[i] && i % 3 === 1 && n > 12); f.appendChild(e); });
+      mr.replaceChildren(f); mr.style.setProperty('--k', k); mr.className = 'mreza n' + Math.min(n, 4); mr.hidden = !n; $('#nista').hidden = !!n;
+      $('[data-ukupno]').textContent = n; 
+      $$('[data-pol]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pol === pol); }); $$('[data-por]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.por === por); });
+      if (!prvi && !mirno) v.forEach(function (id, i) { var e = kl[id], r = e.getBoundingClientRect(), s = staro[id]; e.classList.remove('ceka'); if (r.top > innerHeight + 100 || r.bottom < 0) return; e.animate(s ? [{ transform: 'translate3d(' + (s.left - r.left) + 'px,' + (s.top - r.top) + 'px,0)' }, { transform: 'none' }] : [{ opacity: 0, transform: 'translate3d(0,40px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)', delay: s ? 0 : Math.min(8, i) * 25, fill: 'backwards' }); });
+      if (prvi) otkrij(mr); prvi = false;
+    }
+    function gore() { var y = $('.alati').getBoundingClientRect().top + scrollY - 80; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); }
+    $$('[data-pol]').forEach(function (b) { b.addEventListener('click', function () { pol = b.dataset.pol; gore(); primeni(); }); });
+    $$('[data-por]').forEach(function (b) { b.addEventListener('click', function () { por = b.dataset.por; gore(); primeni(); }); });
+    q.addEventListener('input', primeni); marka.addEventListener('change', function () { gore(); primeni(); }); red.addEventListener('change', primeni);
+    $('[data-ponisti]').addEventListener('click', function () { pol = por = 'sve'; q.value = marka.value = red.value = ''; primeni(); });
+    if (POR[p.get('porodica')]) por = p.get('porodica'); if (POL[p.get('za')]) pol = p.get('za'); if (BR.indexOf(p.get('marka')) >= 0) marka.value = p.get('marka');
+    primeni();
+    var ha = location.hash.slice(1); if (kl[ha]) location.replace('miris.html?id=' + ha);
+  }
+
+  /* --- Strana jednog parfema */
+  function strana() {
+    var k = $('[data-strana-mirisa]'); if (!k) return;
+    var id = new URLSearchParams(location.search).get('id'); if (!MIR[id]) id = 'sauvage';
+    var m = MIR[id], v = sr(id), i = ID.indexOf(id), pre = ID[(i + ID.length - 1) % ID.length], sle = ID[(i + 1) % ID.length], F = ['Na početku', 'Posle pola sata', 'Do večeri'];
+    D.title = pun(id) + ' | Etar'; H.style.setProperty('--b', m.c);
+    k.innerHTML = '<div class="mi-slika"><div class="mi-okvir" data-lupa>' + sl(id, '(max-width:820px) 100vw, 50vw', 'fetchpriority="high"') + '</div></div><div class="mi-t"><nav class="mrvice"><a href="mirisi.html">Mirisi</a><a href="mirisi.html?marka=' + encodeURIComponent(m.b) + '" data-ne-prevodi>' + m.b + '</a></nav><h1 data-ne-prevodi>' + m.n + '</h1><p class="mi-pod"><span data-ne-prevodi>' + m.k + '</span><span>' + POL[m.g] + '</span><a href="note.html#' + m.f + '">' + POR[m.f] + '</a>' + (m.y ? '<span data-ne-prevodi>' + m.y + '</span>' : '') + '</p>'
+      + '<div class="mi-kup"><div class="ml" role="group" aria-label="Zapremina">' + m.v.map(function (x) { return '<button type="button" data-ml="' + x[0] + '" data-c="' + x[1] + '" aria-pressed="' + (x === v) + '"><b data-ne-prevodi>' + x[0] + ' ml</b><span class="cena">' + rsd(x[1]) + '</span></button>'; }).join('') + '</div><div class="dugmad"><button type="button" class="dugme puno" data-dodaj="' + id + '" data-ml="' + v[0] + '">' + ik('kor') + '<span>U korpu</span><span class="cena">' + rsd(v[1]) + '</span></button><a class="dugme" href="poklon.html?miris=' + id + '">' + ik('pok') + 'Kao poklon</a></div><p class="mi-pr"><a href="butici.html?miris=' + id + '">Prvo ga probajte u butiku</a></p></div>'
+      + '<h2>Kako se menja na koži</h2><ol class="put-nota">' + m.p.map(function (n, j) { return '<li data-izron><h3>' + F[j] + '</h3><p>' + n.split(', ').map(function (q) { return '<span>' + q + '</span>'; }).join('') + '</p></li>'; }).join('') + '</ol>'
+      + '<ul class="mi-ob"><li>' + ik('kur') + '<span>Beograd istog dana, Srbija za 1–2 dana</span></li><li>' + ik('kor') + '<span>Uz svaku porudžbinu uzorak od 2 ml</span></li><li>' + ik('kuca') + '<span>Bočicu čuvamo 48 sati za probu, bez avansa</span></li></ul></div>';
+    if (id === 'etar-oud') $('.put-nota', k).insertAdjacentHTML('afterend', '<p class="sta-je"><b>Šta je oud?</b> <span>Tamna smola drveta agar. Miriše na staro drvo, kožu i dim.</span></p>');
+    $('.ml', k).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $$('button', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var d = $('[data-dodaj]', k); d.dataset.ml = b.dataset.ml; $('.cena', d).textContent = rsd(+b.dataset.c); });
+    var s = slicni(id, 4); $('[data-slicni]').innerHTML = s.map(function (x) { return kartica(x.id); }).join('');
+    $('[data-sused]').innerHTML = [pre, sle].map(function (x, j) { return '<a href="miris.html?id=' + x + '">' + sl(x, '120px') + '<span><small>' + (j ? 'Sledeći' : 'Prethodni') + '</small><b data-ne-prevodi>' + MIR[x].n + '</b></span>' + ik(j ? 'str' : 'stl') + '</a>'; }).join('');
+    /* lupa: ista fotografija, dva puta bliže, prati miš */
+    var l = $('[data-lupa]', k), im = $('img', l); if (matchMedia('(hover:hover)').matches && !mirno) { l.addEventListener('pointerenter', function () { im.sizes = '1500px'; l.classList.add('blizu'); }); l.addEventListener('pointermove', function (e) { var r = l.getBoundingClientRect(); im.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; }); l.addEventListener('pointerleave', function () { l.classList.remove('blizu'); }); }
+  }
+  /* fotografija sa kartice preraste u fotografiju na strani parfema (pregledači koji to umeju) */
+  D.addEventListener('click', function (e) { var a = e.target.closest('a[href^="miris.html"]'), s = a && $('img', a); if (!s || e.ctrlKey || e.metaKey) return; $$('.mi-okvir').forEach(function (x) { x.style.viewTransitionName = 'none'; }); s.style.viewTransitionName = 'parfem'; setTimeout(function () { s.style.viewTransitionName = ''; }, 1500); });
+
+  /* --- Biranje parfema iz celog kataloga: pretraga i polica koja se lista (zakazivanje, poklon) */
+  function birac(k, visina, kad) {
+    var q = $('input[type=search]', k), r = $('.b-polica', k), iz = [];
+    r.innerHTML = ID.map(function (id) { return '<button type="button" data-b="' + id + '" aria-pressed="false">' + sl(id, '150px') + '<span><small data-ne-prevodi>' + MIR[id].b + '</small><b data-ne-prevodi>' + MIR[id].n + '</b></span><i>' + ik('ok') + '</i></button>'; }).join('');
+    var B = $$('button', r), ni = $('.b-nista', k);
+    q.addEventListener('input', function () { var t = bez(q.value.trim()), n = 0; B.forEach(function (b) { var m = MIR[b.dataset.b]; b.hidden = !!t && bez(m.b + ' ' + m.n + ' ' + m.p.join(' ')).indexOf(t) < 0; if (!b.hidden) n++; }); r.scrollLeft = 0; ni.hidden = !!n; });
+    function crt() { B.forEach(function (b) { b.setAttribute('aria-pressed', iz.indexOf(b.dataset.b) >= 0); }); }
+    function uzmi(id, tiho) { var i = iz.indexOf(id); if (visina === 1) iz = [id]; else if (i >= 0) iz.splice(i, 1); else { if (iz.length >= visina) iz.shift(); iz.push(id); } crt(); if (!tiho) kad(iz, id); }
+    r.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) uzmi(b.dataset.b); });
+    var l = $('[data-l]', k), d = $('[data-d]', k); function ko(z) { r.scrollBy({ left: z * r.clientWidth * .8, behavior: mirno ? 'auto' : 'smooth' }); } l.onclick = function () { ko(-1); }; d.onclick = function () { ko(1); };
+    return { uzmi: function (id) { uzmi(id); var b = $('[data-b="' + id + '"]', r); if (b) r.scrollLeft = b.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2; }, daj: function () { return iz; } };
+  }
+
+  /* --- Zakazivanje: do tri mirisa, butik, dan i sat; pozivnica sa strane sve vreme pokazuje izbor */
   function zakazi() {
     var f = $('[data-zakazi]'); if (!f) return;
-    var MAX = 3, pol = $('.polica', f), izb = [], butik = 'Beograd', dan = null, sat = '', dani = $('.dani', f), sati = $('.sati-b', f), mes = $('.mesta', f);
-    var KRAJ = { 'Beograd': 22, 'Novi Sad': 21 }, DAN = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'];
-    function jez() { return H.lang || 'sr-Latn'; }
-    function kad(d, o) { return new Intl.DateTimeFormat(jez(), Object.assign({ timeZone: 'UTC' }, o)).format(d); }
-    function dva(n) { return ('0' + n).slice(-2); }
+    var butik = 'Beograd', dan = null, sat = '', dani = $('.dani', f), sati = $('.sati-b', f), mes = $('.mesta', f), KRAJ = { 'Beograd': 22, 'Novi Sad': 21 };
+    function kad(d, o) { return new Intl.DateTimeFormat(H.lang || 'sr-Latn', Object.assign({ timeZone: 'UTC' }, o)).format(d); }
     function listaDana() {
       var q = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (p) { q[p.type] = +p.value; });
-      var prvi = sada().min >= (KRAJ[butik] - 1) * 60 ? 1 : 0, l = [];
-      for (var i = 0; i < 7; i++) l.push(new Date(Date.UTC(q.year, q.month - 1, q.day + i + prvi, 12)));
+      var prvi = sada().min >= (KRAJ[butik] - 1) * 60 - 20 ? 1 : 0, l = []; for (var i = 0; i < 7; i++) l.push(new Date(Date.UTC(q.year, q.month - 1, q.day + i + prvi, 12)));
       l.danas = Date.UTC(q.year, q.month - 1, q.day, 12); return l;
     }
-    function upisi() {
-      $('#miris').value = izb.length ? izb.map(function (b) { return b.dataset.ime; }).join(', ') : 'Još ne znam';
-      $('#butik').value = butik; $('#vreme').value = sat;
-      $('#datum').value = DAN[dan.getUTCDay()] + ', ' + dva(dan.getUTCDate()) + '.' + dva(dan.getUTCMonth() + 1) + '.' + dan.getUTCFullYear() + '.';
-      $('[data-l=butik]', f).textContent = butik; $('[data-l=vreme]', f).textContent = sat; $('[data-l=dan]', f).textContent = kad(dan, { weekday: 'long', day: 'numeric', month: 'numeric' });
-    }
+    function upisi() { $('[data-l=butik]', f).textContent = butik; $('[data-l=vreme]', f).textContent = sat; $('[data-l=dan]', f).textContent = kad(dan, { weekday: 'long', day: 'numeric', month: 'long' }); }
     function crtajDane() {
       var l = listaDana(); if (!dan || !l.some(function (d) { return +d === +dan; })) dan = l[0];
-      dani.innerHTML = l.map(function (d) { return '<button type="button" data-ne-prevodi data-d="' + +d + '" aria-pressed="' + (+d === +dan) + '"><span>' + kad(d, { weekday: 'short' }) + '</span><b>' + d.getUTCDate() + '</b><span>' + kad(d, { month: 'short' }) + '</span></button>'; }).join('');
-      crtajSate(+dan === l.danas);
+      dani.innerHTML = l.map(function (d) { return '<button type="button" data-ne-prevodi data-d="' + +d + '" aria-pressed="' + (+d === +dan) + '"><span>' + kad(d, { weekday: 'short' }) + '</span><b>' + d.getUTCDate() + '</b><span>' + kad(d, { month: 'short' }) + '</span></button>'; }).join(''); crtajSate(+dan === l.danas);
     }
     function crtajSate(danas) {
       var m = danas ? sada().min : 0, h = [], slob; for (var i = 10; i < KRAJ[butik]; i++) h.push({ t: i + ':00', ima: i * 60 > m + 20 });
       slob = h.filter(function (x) { return x.ima; }); if (!slob.some(function (x) { return x.t === sat; })) sat = (slob.filter(function (x) { return x.t === '17:00'; })[0] || slob[0]).t;
       sati.innerHTML = h.map(function (x) { return '<button type="button" data-ne-prevodi data-t="' + x.t + '" aria-pressed="' + (x.t === sat) + '"' + (x.ima ? '' : ' disabled') + '>' + x.t + '</button>'; }).join(''); upisi();
     }
-    function crtajMesta(novo) {
-      mes.innerHTML = izb.length ? izb.map(function (b) { return '<img src="' + $('img', b).getAttribute('src') + '" alt="' + b.dataset.ime + '" data-ne-prevodi' + (b === novo ? '' : ' class="krivo"') + '>'; }).join('') : '<p>Poslužavnik je prazan. Izaberite miris ili ostavite izbor nama.</p>';
-      pol.classList.toggle('puna', izb.length >= MAX);
-      $$('button', pol).forEach(function (b) { b.setAttribute('aria-pressed', b.hasAttribute('data-prazno') ? !izb.length : izb.indexOf(b) >= 0); }); upisi();
-    }
-    function izaberi(b) { var i = izb.indexOf(b); if (i >= 0) izb.splice(i, 1); else { if (izb.length >= MAX) izb.shift(); izb.push(b); } crtajMesta(b); }
+    function crtajMesta(iz, novo) { mes.innerHTML = iz.length ? iz.map(function (id, i) { return '<span style="--i:' + (i - (iz.length - 1) / 2) + '"' + (id === novo ? ' class="novo"' : '') + '>' + sl(id, '200px') + '</span>'; }).join('') : '<p>Još niste izabrali miris. Ako želite, izabraćemo zajedno u butiku.</p>'; $('[data-l=mirisi]', f).innerHTML = iz.length ? iz.map(function (id) { return '<span data-ne-prevodi>' + MIR[id].n + '</span>'; }).join('') : '<span>Još ne znam</span>'; }
+    var bi = birac($('.birac', f), 3, crtajMesta);
     function uzmiButik(n) { butik = n; $$('[data-butik]', f).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.butik === n); }); crtajDane(); }
-    pol.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-prazno')) { izb = []; crtajMesta(); } else izaberi(b); });
     f.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-butik],[data-d],[data-t]'); if (!b) return;
-      if (b.dataset.butik) uzmiButik(b.dataset.butik);
-      else if (b.dataset.d) { dan = new Date(+b.dataset.d); crtajDane(); $('[data-d="' + b.dataset.d + '"]', dani).focus(); }
+      var b = e.target.closest('[data-butik],[data-d][aria-pressed],[data-t]'); if (!b) return;
+      if (b.dataset.butik) uzmiButik(b.dataset.butik); else if (b.dataset.d) { var x = b.dataset.d; dan = new Date(+x); crtajDane(); $('[data-d="' + x + '"]', dani).focus(); }
       else { sat = b.dataset.t; $$('button', sati).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); upisi(); }
     });
     $$('[data-biraj]').forEach(function (a) { a.addEventListener('click', function () { uzmiButik(a.dataset.biraj); }); });
-    document.addEventListener('jezik', crtajDane);
-    crtajDane(); var q = new URLSearchParams(location.search).get('miris'), p = q && $$('button', pol).filter(function (b) { return b.dataset.proba === q; })[0];
-    if (p) { izaberi(p); requestAnimationFrame(function () { $('#proba').scrollIntoView(); }); } else crtajMesta();
+    D.addEventListener('jezik', crtajDane);
+    polja(f); f.addEventListener('submit', function (e) { e.preventDefault(); if (!proveri(f)) return; var o = $('.pozivnica', f); o.classList.add('potvrdjena'); $('[data-ime-g]', o).textContent = f.elements.ime.value.trim(); $('.po-kraj', o).hidden = false; $('.po-dug', o).hidden = true; o.scrollIntoView({ block: 'center', behavior: mirno ? 'auto' : 'smooth' }); $('.po-kraj', o).focus({ preventScroll: true }); });
+    crtajMesta([]); crtajDane(); var q = new URLSearchParams(location.search).get('miris'); if (MIR[q]) { bi.uzmi(q); addEventListener('load', function () { $('#proba').scrollIntoView(); }); }
+  }
+  /* polja forme: greška tek posle pokušaja, nestaje dok se kuca */
+  var GR = { ime: 'Unesite ime i prezime.', tel: 'Upišite broj na koji možemo da vam se javimo.', adresa: 'Unesite grad i adresu.' };
+  function lose(p) { var v = p.value.trim(); return p.type === 'tel' ? v.replace(/\D/g, '').length < 8 : !v; }
+  function poruka(p, g) { var m = p.parentNode.querySelector('.greska'); if (g) { p.setAttribute('aria-invalid', 'true'); m.textContent = GR[p.name]; m.hidden = false; } else { p.removeAttribute('aria-invalid'); m.hidden = true; } }
+  function polja(f) { f.addEventListener('input', function (e) { var p = e.target; if (p.hasAttribute && p.hasAttribute('aria-invalid') && !lose(p)) poruka(p, false); }); }
+  function proveri(f) { var l = $$('input[required]', f).filter(function (p) { var g = lose(p); poruka(p, g); return g; }); if (l.length) l[0].focus(); return !l.length; }
+  function polje(n, t, tip, ac, v) { return '<label class="fp"><input name="' + n + '" type="' + tip + '" autocomplete="' + ac + '" placeholder=" " required value="' + esc(v || '') + '"><span>' + t + '</span><small class="greska" role="alert" hidden></small></label>'; }
+
+  /* --- Poklon: kutija, parfem i čestitka se vide dok se slažu */
+  function poklon() {
+    var k = $('[data-poklon]'); if (!k) return; var id = 'coco-mademoiselle', kut = 'plava', t = $('textarea', k), ce = $('.cestitka p', k), KP = 490, ml = 0;
+    function cena() { var v = sr(id); if (!cenaZa(id, ml)) ml = v[0]; $('.pk-ime', k).textContent = MIR[id].b + ' ' + MIR[id].n; $('[data-zap]', k).innerHTML = MIR[id].v.map(function (x) { return '<button type="button" data-ml="' + x[0] + '" aria-pressed="' + (x[0] === ml) + '" data-ne-prevodi>' + x[0] + ' ml</button>'; }).join(''); $('.pk-cena', k).textContent = rsd(cenaZa(id, ml) + KP); }
+    function slika() { var o = $('.pk-foto', k), n = D.createElement('div'); n.className = 'nova'; n.innerHTML = sl(id, '(max-width:820px) 44vw, 24vw'); o.appendChild(n); while (o.children.length > 2) o.firstChild.remove(); }
+    var bi = birac($('.birac', k), 1, function (iz) { id = iz[0]; ml = 0; cena(); slika(); });
+    $$('[data-kutija]', k).forEach(function (b) { b.addEventListener('click', function () { kut = b.dataset.kutija; $$('[data-kutija]', k).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $$('.kutije img', k).forEach(function (x) { x.classList.toggle('vidi', x.dataset.k === kut); }); }); });
+    $('[data-zap]', k).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { ml = +b.dataset.ml; cena(); } });
+    t.addEventListener('input', function () { ce.textContent = t.value || t.placeholder; ce.classList.toggle('dug', t.value.length > 70); $('.pk-br', k).textContent = t.value.length + ' / 140'; }); ce.textContent = t.placeholder;
+    new MutationObserver(function () { if (!t.value) ce.textContent = t.placeholder; }).observe(t, { attributes: true, attributeFilter: ['placeholder'] });
+    $('[data-u-korpu]', k).addEventListener('click', function () { dodaj(id, ml, { k: kut, t: t.value.trim() }); });
+    var q = new URLSearchParams(location.search).get('miris'); bi.uzmi(MIR[q] ? q : id);
   }
 
-  /* --- Osam sati: klizač menja fazu mirisa */
-  function vreme() {
-    var v = $('[data-vreme]'); if (!v) return; var r = $('input', v), sl = $$('.slike img', v), fa = $$('.faze>div', v), bila = 0;
-    function primeni() {
-      var m = +r.value, f = m <= 15 ? 0 : m <= 180 ? 1 : 2, h = Math.floor(m / 60), mi = m % 60;
-      r.style.setProperty('--v', m / 4.8 + '%'); r.setAttribute('aria-valuetext', h + ' h ' + mi + ' min');
-      if (f !== bila) { bila = f; [sl, fa].forEach(function (g) { g.forEach(function (e, i) { e.classList.toggle('vidi', i === f); }); }); }
-    }
-    r.addEventListener('input', primeni); primeni();
-  }
-
-  /* --- Mirisi, zapremina i katalog */
-  var MIR = {"etar-ruza": {"b": "Etar", "n": "Ruža", "t": "", "v": [[50, 12900], [100, 18900]], "o": "ruža, malina, pačuli"},"etar-citrus": {"b": "Etar", "n": "Citrus", "t": "", "v": [[50, 12900], [100, 18900]], "o": "limun, bergamot, neroli"},"etar-oud": {"b": "Etar", "n": "Oud", "t": "", "v": [[50, 12900], [100, 18900]], "o": "oud, dim, sandalovina"}, "br540": {"b": "Maison Francis Kurkdjian", "n": "Baccarat Rouge 540 Extrait", "t": "#E9CFC6", "v": [[70, 41990]], "o": "šafran, gorki badem, ambra, kedar"}, "black-orchid": {"b": "Tom Ford", "n": "Black Orchid", "t": "#E2DBD2", "v": [[50, 18990], [100, 26990]], "o": "crni tartuf, orhideja, pačuli"}, "lost-cherry": {"b": "Tom Ford", "n": "Lost Cherry", "t": "#EBD3D2", "v": [[30, 24990], [50, 33990]], "o": "crna višnja, liker, tonka zrno"}, "sauvage": {"b": "Dior", "n": "Sauvage Eau de Parfum", "t": "#DCE1E8", "v": [[60, 12490], [100, 16490]], "o": "bergamot, sečuanski biber, ambroksan"}, "kirke": {"b": "Tiziana Terenzi", "n": "Kirkè", "t": "#ECE2CC", "v": [[100, 23990]], "o": "marakuja, breskva, mošus, sandalovina"}, "cinnabar": {"b": "Estée Lauder", "n": "Cinnabar", "t": "#EFD9C0", "v": [[50, 8990]], "o": "karanfilić, cimet, tamjan, vanila"}, "intense-cafe": {"b": "Montale", "n": "Intense Café", "t": "#E2D7E3", "v": [[50, 9990], [100, 13990]], "o": "kafa, ruža, vanila, beli mošus"}, "my-way": {"b": "Giorgio Armani", "n": "My Way", "t": "#F0DBE0", "v": [[30, 7990], [50, 10990], [90, 14990]], "o": "cvet narandže, tuberoza, jasmin, vanila"}, "bal-dafrique": {"b": "Byredo", "n": "Bal d’Afrique", "t": "#E7E4DC", "v": [[50, 19990], [100, 27990]], "o": "bergamot, kadifica, vetiver, mošus"}, "good-girl": {"b": "Kilian Paris", "n": "Good Girl Gone Bad", "t": "#EEE7DF", "v": [[50, 26990]], "o": "jasmin, tuberoza, ruža, kajsija"}, "escentric02": {"b": "Escentric Molecules", "n": "Escentric 02", "t": "#E5E3DA", "v": [[30, 5990], [100, 12990]], "o": "ambroksan, vetiver, iris, tamjan"}, "musk-kashmir": {"b": "Attar Collection", "n": "Musk Kashmir", "t": "#E1E1DE", "v": [[100, 9990]], "o": "mošus, kašmir, ruža, oud"}, "pleasures": {"b": "Estée Lauder", "n": "Pleasures Intense", "t": "#EFD8E3", "v": [[50, 7490], [100, 10990]], "o": "božur, beli ljiljan, pačuli"}, "zara-oriental": {"b": "Zara", "n": "Woman Oriental", "t": "#EFE3CF", "v": [[100, 2990]], "o": "vanila, ambra, sandalovina"}};
-  function rsd(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.') + ' RSD'; }
-  function cenaZa(id, ml) { return MIR[id].v.filter(function (v) { return v[0] === ml; })[0][1]; }
-  function katalog() {
-    $$('.ml button').forEach(function (b) {
-      b.addEventListener('click', function () { $$('button', b.parentNode).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('.cena', b.closest('.miris')).textContent = rsd(+b.dataset.c); });
-    });
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dodaj]'); if (!b) return; var m = b.closest('[data-miris]');
-      if (b.dataset.dodaj) dodaj(b.dataset.dodaj, +b.dataset.ml); else dodaj(m.dataset.miris, +$('.ml [aria-pressed=true]', m).dataset.ml);
-    });
-    var mr = $('#mreza'); if (!mr) return;
-    var sve = $$('.miris', mr), q = $('#q'), nota = $('#nota'), red = $('#red'), f = 'sve', p = new URLSearchParams(location.search);
-    function bez(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj'); }
-    function najniza(e) { return Math.min.apply(null, MIR[e.dataset.miris].v.map(function (v) { return v[1]; })); }
-    function primeni() {
-      var t = bez(q.value.trim()), v = sve.filter(function (e) {
-        var m = MIR[e.dataset.miris];
-        return (f === 'sve' || e.dataset.g.split(' ').indexOf(f) >= 0) && (!nota.value || e.dataset.n.split(' ').indexOf(nota.value) >= 0) && (!t || bez(m.b + ' ' + m.n + ' ' + m.o + ' ' + (window.prevedi ? prevedi(m.o) : '')).indexOf(t) >= 0);
-      });
-      if (red.value) v.sort(function (a, b) { return (najniza(a) - najniza(b)) * (red.value === 'gore' ? 1 : -1); });
-      sve.forEach(function (e) { e.hidden = v.indexOf(e) < 0; e.classList.remove('prvi', 'sirok'); });
-      v.concat(sve.filter(function (e) { return e.hidden; })).forEach(function (e) { mr.appendChild(e); });
-      /* red je uvek pun: ako nešto fali, prva kartica se raširi */
-      var n = v.length, k = n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : n < 3 ? n || 1 : 4, s = n % k ? k - n % k + 1 : 1;
-      mr.style.setProperty('--k', n === 1 ? 2 : k); if (n === 1) s = 2;
-      if (n) { v[0].classList.add('prvi'); v[0].style.setProperty('--p', s); v[0].classList.toggle('sirok', s > 1); }
-      mr.classList.toggle('neparno', n % 2 === 1); mr.hidden = !n; $('#nista').hidden = !!n;
-      $$('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f); });
-    }
-    $$('[data-f]').forEach(function (b) { b.addEventListener('click', function () { f = b.dataset.f; primeni(); }); });
-    q.addEventListener('input', primeni); nota.addEventListener('change', primeni); red.addEventListener('change', primeni);
-    $('[data-ponisti]').addEventListener('click', function () { f = 'sve'; q.value = nota.value = red.value = ''; primeni(); });
-    if (p.get('nota')) nota.value = p.get('nota');
-    primeni();
-    if (location.hash) { var c = document.getElementById(location.hash.slice(1)); if (c) requestAnimationFrame(function () { c.scrollIntoView(); }); }
-  }
-
-  /* --- Korpa: pamti se u pregledaču, ista na svim stranama. Demo: ništa se ne šalje. */
-  var korpa = [], nacin = 'kurir', unos = {}, dlg, jav, jt;
-  try { korpa = JSON.parse(localStorage.getItem('etar-korpa') || '[]').filter(function (l) { return MIR[l.id] && MIR[l.id].v.some(function (v) { return v[0] === l.ml; }) && l.k > 0; }); } catch (e) {}
-  function esc(s) { return s.replace(/[<>&"]/g, ''); }
+  /* --- Korpa: tri koraka, pamti se u pregledaču, ista na svim stranama. Demo: ništa se ne šalje. */
+  var korpa = [], nacin = 'kurir', unos = {}, dlg, korak = 0, uzorak = '', KUT = { plava: 'Tamnoplava kutija', bela: 'Bela kutija', bordo: 'Bordo kutija' }, LIM = 10000;
+  try { korpa = JSON.parse(localStorage.getItem('etar-korpa') || '[]').filter(function (l) { return MIR[l.id] && cenaZa(l.id, l.ml) && l.k > 0; }); } catch (e) {}
   function broj() { return korpa.reduce(function (s, l) { return s + l.k; }, 0); }
+  function svega() { return korpa.reduce(function (z, l) { return z + (cenaZa(l.id, l.ml) + (l.p ? 490 : 0)) * l.k; }, 0); }
   function sacuvaj() { try { localStorage.setItem('etar-korpa', JSON.stringify(korpa)); } catch (e) {} $$('[data-broj-k]').forEach(function (e) { e.textContent = broj(); e.hidden = !broj(); }); }
-  function dodaj(id, ml) {
-    var l = korpa.filter(function (x) { return x.id === id && x.ml === ml; })[0]; if (l) l.k++; else korpa.push({ id: id, ml: ml, k: 1 });
-    sacuvaj(); jav.textContent = 'Dodato u korpu'; jav.classList.add('vidi'); clearTimeout(jt); jt = setTimeout(function () { jav.classList.remove('vidi'); }, 2000);
+  function dodaj(id, ml, p) {
+    var l = korpa.filter(function (x) { return x.id === id && x.ml === ml && !x.p && !p; })[0]; if (l) l.k++; else korpa.unshift({ id: id, ml: ml, k: 1, p: p }); sacuvaj(); korak = 0; otvori(id);
   }
-  var X = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  function crtajKorpu(gotovo) {
-    var t = $('.k-telo', dlg), d = $('.k-dno', dlg), s = korpa.reduce(function (z, l) { return z + cenaZa(l.id, l.ml) * l.k; }, 0), bes = s >= 10000;
-    if (gotovo || !korpa.length) {
-      t.innerHTML = gotovo ? '<div class="k-prazno" tabindex="-1"><h3>Porudžbina je spremna</h3><p>' + gotovo + '</p><p>Ovo je demo sajt, pa se porudžbina ne šalje.</p></div>' : '<div class="k-prazno"><h3>Korpa je prazna</h3><p>Izaberite miris ili prvo rezervišite probu u butiku.</p></div>';
-      d.innerHTML = '<a class="dugme puno" href="mirisi.html">Pogledajte mirise</a>'; return;
+  function dostava() { return nacin === 'butik' || svega() >= LIM ? 0 : nacin === 'kurir' ? 390 : 450; }
+  function zbir() { var d = dostava(); return '<dl class="k-zbir"><div><dt>Proizvodi</dt><dd class="cena">' + rsd(svega()) + '</dd></div><div><dt>Dostava</dt><dd class="cena">' + (d ? rsd(d) : 'besplatno') + '</dd></div><div class="uk"><dt>Ukupno</dt><dd class="cena">' + rsd(svega() + d) + '</dd></div></dl>'; }
+  function crtaj(novi) {
+    var t = $('.k-telo', dlg), d = $('.k-dno', dlg), s = svega(), h;
+    if (!korpa.length && korak < 2) korak = 0;
+    $$('.k-kor li', dlg).forEach(function (e, i) { e.classList.toggle('bio', i < korak); if (i === korak) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); }); $('.k-kor', dlg).hidden = !korpa.length && korak < 2;
+    if (korak === 2) {
+      t.innerHTML = '<div class="k-gotovo" tabindex="-1"><span class="pecat"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M25 41l10.500 10.500L56 30"/></svg></span><h3>Porudžbina je spremna</h3><p>' + (nacin === 'butik' ? 'Bočica vas čeka u butiku za 2 sata.' : nacin === 'kurir' ? 'Kurir bi vas pozvao sat vremena pre dolaska.' : 'Broj za praćenje bi stigao u poruci na vaš telefon.') + '</p><p class="k-demo">Ovo je demo sajt, pa se porudžbina ne šalje.</p></div>';
+      d.innerHTML = '<button type="button" class="dugme puno" data-zatvori>Nastavite razgledanje</button>'; $('.k-gotovo', t).focus(); return;
     }
-    function opc(v, n, o, c) { return '<label class="nacin"><input type="radio" name="nacin" value="' + v + '"' + (nacin === v ? ' checked' : '') + '><span>' + n + '<small>' + o + '</small></span><span class="cena">' + (c ? rsd(c) : 'besplatno') + '</span></label>'; }
-    t.innerHTML = korpa.map(function (l, i) {
-      var m = MIR[l.id];
-      return '<div class="stavka" style="--t:' + m.t + '"><span class="mali"><img src="img/' + l.id + '.webp" alt=""></span><div class="i1"><small data-ne-prevodi>' + m.b + '</small><b data-ne-prevodi>' + m.n + '</b><span>' + l.ml + ' ml</span><div class="kol"><button type="button" data-kol="' + i + '" data-d="-1" aria-label="Manje">−</button><output>' + l.k + '</output><button type="button" data-kol="' + i + '" data-d="1" aria-label="Više">+</button></div></div><div><span class="cena">' + rsd(cenaZa(l.id, l.ml) * l.k) + '</span><br><button type="button" class="ukl" data-ukl="' + i + '">Ukloni</button></div></div>';
-    }).join('') + '<fieldset><legend>Način preuzimanja</legend>' + opc('kurir', 'Kurir po Beogradu', 'Istog dana, za porudžbine do 16 h', bes ? 0 : 390) + opc('posta', 'Dostava po Srbiji', '1–2 dana na kućnu adresu', bes ? 0 : 450) + opc('butik', 'Preuzimanje u butiku', 'Spremno za 2 sata', 0) + '</fieldset><fieldset class="k-polja"><legend>Primalac</legend><label>Ime i prezime<input name="ime" autocomplete="name"></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>' + (nacin === 'butik' ? '<label>Butik<select name="butik"><option value="Knez Mihailova 21">Beograd</option><option value="Zmaj Jovina 12">Novi Sad</option></select></label>' : '<label>Grad i adresa<input name="adresa" autocomplete="street-address"></label>') + '<p class="greska" role="alert" hidden></p></fieldset>';
-    var dos = nacin === 'butik' || bes ? 0 : nacin === 'kurir' ? 390 : 450;
-    d.innerHTML = '<div><span>Proizvodi</span><span class="cena">' + rsd(s) + '</span></div><div><span>Dostava</span><span class="cena">' + (dos ? rsd(dos) : 'besplatno') + '</span></div><div class="uk"><span>Ukupno</span><span class="cena">' + rsd(s + dos) + '</span></div><button class="dugme puno" type="submit">Poručite</button><p>Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>';
-    Object.keys(unos).forEach(function (k) { var e = $('[name="' + k + '"]', t); if (e) e.value = unos[k]; });
+    if (!korpa.length) {
+      t.innerHTML = '<div class="k-prazno"><h3>Korpa je prazna</h3><p>Ovo su tri parfema koja najčešće traže.</p><div class="k-pr">' + ['sauvage', 'coco-mademoiselle', 'one-million'].map(function (id) { return kartica(id, '160px'); }).join('') + '</div></div>'; d.innerHTML = '<a class="dugme puno" href="mirisi.html">Pogledajte mirise</a>'; return;
+    }
+    if (korak === 0) {
+      var fali = LIM - s;
+      h = '<div class="k-bes' + (fali <= 0 ? ' ima' : '') + '"><p>' + (fali > 0 ? '<span>Do besplatne dostave</span> <b class="cena">' + rsd(fali) + '</b>' : ik('ok') + '<span>Dostava je besplatna</span>') + '</p><i style="--p:' + Math.min(1, s / LIM) + '"></i></div><ul class="k-lista">' + korpa.map(function (l, i) {
+        var m = MIR[l.id];
+        return '<li' + (l.id === novi && !i ? ' class="nova"' : '') + '><a href="miris.html?id=' + l.id + '" tabindex="-1" aria-hidden="true">' + sl(l.id, '120px') + '</a><div class="k-op"><small data-ne-prevodi>' + m.b + '</small><b data-ne-prevodi>' + m.n + '</b><span data-ne-prevodi>' + m.k + ', ' + l.ml + ' ml</span>' + (l.p ? '<span class="k-pok">' + ik('pok') + '<span>' + KUT[l.p.k] + '</span></span>' + (l.p.t ? '<q data-ne-prevodi>' + esc(l.p.t) + '</q>' : '') : '') + '<div class="kol"><button type="button" data-kol="' + i + '" data-z="-1" aria-label="Manje">−</button><output>' + l.k + '</output><button type="button" data-kol="' + i + '" data-z="1" aria-label="Više">+</button></div></div><div class="k-des"><span class="cena">' + rsd((cenaZa(l.id, l.ml) + (l.p ? 490 : 0)) * l.k) + '</span><button type="button" class="ukl" data-ukl="' + i + '" aria-label="Ukloni">' + ik('kan') + '</button></div></li>';
+      }).join('') + '</ul>';
+      var uz = slicni(korpa[0].id, 3); if (!uz.some(function (x) { return x.id === uzorak; })) uzorak = uz[0].id;
+      h += '<fieldset class="k-uz"><legend>Izaberite uzorak od 2 ml</legend><p>Dobijate ga uz porudžbinu, besplatno.</p><div>' + uz.map(function (x) { return '<label><input type="radio" name="uzorak" value="' + x.id + '"' + (x.id === uzorak ? ' checked' : '') + '>' + sl(x.id, '110px') + '<span data-ne-prevodi>' + MIR[x.id].n + '</span></label>'; }).join('') + '</div></fieldset>';
+      t.innerHTML = h; d.innerHTML = zbir() + '<button type="button" class="dugme puno" data-korak="1">Dalje na dostavu' + ik('str') + '</button>'; return;
+    }
+    function opc(v, i, n, o, c) { return '<label class="nacin"><input type="radio" name="nacin" value="' + v + '"' + (nacin === v ? ' checked' : '') + '>' + ik(i) + '<span><b>' + n + '</b><small>' + o + '</small></span><span class="cena">' + (c ? rsd(c) : 'besplatno') + '</span></label>'; }
+    var bes = s >= LIM;
+    t.innerHTML = '<fieldset class="k-nac"><legend>Kako želite da preuzmete?</legend>' + opc('kurir', 'kur', 'Kurir po Beogradu', 'Istog dana, za porudžbine do 16 h', bes ? 0 : 390) + opc('posta', 'pok', 'Dostava po Srbiji', '1–2 dana na kućnu adresu', bes ? 0 : 450) + opc('butik', 'kuca', 'Preuzimanje u butiku', 'Spremno za 2 sata', 0) + '</fieldset><fieldset class="k-polja"><legend>Primalac</legend>' + polje('ime', 'Ime i prezime', 'text', 'name', unos.ime) + polje('tel', 'Telefon', 'tel', 'tel', unos.tel) + (nacin === 'butik' ? '<div class="k-but"><label><input type="radio" name="butik" value="bg" checked><span><b data-ne-prevodi>Beograd</b><small data-ne-prevodi>Knez Mihailova 21</small></span></label><label><input type="radio" name="butik" value="ns"><span><b data-ne-prevodi>Novi Sad</b><small data-ne-prevodi>Zmaj Jovina 12</small></span></label></div>' : polje('adresa', 'Grad i adresa', 'text', 'street-address', unos.adresa)) + '</fieldset>';
+    d.innerHTML = zbir() + '<div class="k-dva"><button type="button" class="dugme" data-korak="0" aria-label="Nazad na korpu">' + ik('stl') + '</button><button class="dugme puno" type="submit">Poručite</button></div><p>Slanjem prihvatate <a href="privatnost.html">politiku privatnosti</a>.</p>';
   }
+  function otvori(novi) { crtaj(novi); if (!dlg.open) { dlg.showModal(); H.style.overflow = 'hidden'; } $('.k-telo', dlg).scrollTop = 0; }
+  function zatvori() { if (mirno) { dlg.close(); return; } dlg.classList.add('ide-van'); setTimeout(function () { dlg.classList.remove('ide-van'); dlg.close(); }, 280); }
   function korpaRadi() {
-    jav = document.createElement('div'); jav.className = 'javi'; jav.setAttribute('role', 'status'); document.body.appendChild(jav);
-    dlg = document.createElement('dialog'); dlg.className = 'korpa'; dlg.setAttribute('aria-label', 'Korpa');
-    dlg.innerHTML = '<form novalidate><div class="k-vrh"><h2>Korpa</h2><button type="button" class="k-x" aria-label="Zatvori">' + X + '</button></div><div class="k-telo"></div><div class="k-dno"></div></form>';
-    document.body.appendChild(dlg); sacuvaj();
-    $$('[data-korpa]').forEach(function (b) { b.addEventListener('click', function () { crtajKorpu(); dlg.showModal(); H.style.overflow = 'hidden'; }); });
-    dlg.addEventListener('close', function () { H.style.overflow = ''; });
-    dlg.addEventListener('input', function (e) { if (e.target.name && e.target.name !== 'nacin') { unos[e.target.name] = e.target.value; e.target.removeAttribute('aria-invalid'); $('.greska', dlg).hidden = true; } });
-    dlg.addEventListener('change', function (e) { if (e.target.name === 'nacin') { nacin = e.target.value; crtajKorpu(); $('[value=' + nacin + ']', dlg).focus(); } });
+    dlg = D.createElement('dialog'); dlg.className = 'korpa'; dlg.setAttribute('aria-label', 'Korpa');
+    dlg.innerHTML = '<form novalidate><div class="k-vrh"><h2>Korpa</h2><button type="button" class="k-x" data-zatvori aria-label="Zatvori">' + ik('x') + '</button></div><ol class="k-kor"><li>Izbor</li><li>Dostava</li><li>Potvrda</li></ol><div class="k-telo"></div><div class="k-dno"></div></form>';
+    D.body.appendChild(dlg); sacuvaj();
+    D.addEventListener('click', function (e) { var b = e.target.closest('[data-dodaj]'); if (b) { dodaj(b.dataset.dodaj, +b.dataset.ml || sr(b.dataset.dodaj)[0]); return; } if (e.target.closest('[data-korpa]')) { korak = 0; otvori(); } });
+    dlg.addEventListener('close', function () { H.style.overflow = ''; if (korak === 2) korak = 0; }); dlg.addEventListener('cancel', function (e) { e.preventDefault(); zatvori(); });
+    var f = $('form', dlg); polja(f);
+    dlg.addEventListener('input', function (e) { if (/^(ime|tel|adresa)$/.test(e.target.name)) unos[e.target.name] = e.target.value; });
+    dlg.addEventListener('change', function (e) { if (e.target.name === 'nacin') { nacin = e.target.value; crtaj(); $('[value=' + nacin + ']', dlg).focus(); } else if (e.target.name === 'uzorak') uzorak = e.target.value; });
     dlg.addEventListener('click', function (e) {
-      if (e.target === dlg || e.target.closest('.k-x')) { dlg.close(); return; }
-      var k = e.target.closest('[data-kol]'), u = e.target.closest('[data-ukl]'), i;
-      if (k) { i = +k.dataset.kol; korpa[i].k += +k.dataset.d; if (korpa[i].k < 1) korpa.splice(i, 1); } else if (u) korpa.splice(+u.dataset.ukl, 1); else return;
-      sacuvaj(); crtajKorpu(); (k && $('[data-kol="' + k.dataset.kol + '"][data-d="' + k.dataset.d + '"]', dlg) || $('.k-x', dlg)).focus();
+      if (e.target === dlg || e.target.closest('[data-zatvori]')) { zatvori(); return; }
+      var k = e.target.closest('[data-kol]'), u = e.target.closest('[data-ukl]'), g = e.target.closest('[data-korak]'), i;
+      if (g) { korak = +g.dataset.korak; crtaj(); $('.k-telo', dlg).scrollTop = 0; $('.k-telo', dlg).classList.toggle('nazad', !korak); return; }
+      if (k) { i = +k.dataset.kol; korpa[i].k += +k.dataset.z; if (korpa[i].k < 1) korpa.splice(i, 1); } else if (u) korpa.splice(+u.dataset.ukl, 1); else return;
+      sacuvaj(); crtaj(); (k && $('[data-kol="' + k.dataset.kol + '"][data-z="' + k.dataset.z + '"]', dlg) || $('.k-x', dlg)).focus();
     });
-    $('form', dlg).addEventListener('submit', function (e) {
-      e.preventDefault(); var f = e.target, g = $('.greska', f); if (!g) return;
-      function lose(n, t) { var p = f.elements[n]; p.setAttribute('aria-invalid', 'true'); g.textContent = t; g.hidden = false; p.focus(); }
-      if (!f.elements.ime.value.trim()) return lose('ime', 'Unesite ime i prezime.');
-      if (f.elements.tel.value.replace(/\D/g, '').length < 8) return lose('tel', 'Upišite broj na koji možemo da vam se javimo.');
-      if (nacin !== 'butik' && !f.elements.adresa.value.trim()) return lose('adresa', 'Unesite grad i adresu.');
-      korpa = []; sacuvaj();
-      crtajKorpu(nacin === 'butik' ? 'Bočica vas čeka u butiku za 2 sata.' : nacin === 'kurir' ? 'Kurir bi vas pozvao sat vremena pre dolaska.' : 'Broj za praćenje bi stigao u poruci na vaš telefon.');
-      $('.k-prazno', dlg).focus();
-    });
+    f.addEventListener('submit', function (e) { e.preventDefault(); if (korak !== 1 || !proveri(f)) return; korpa = []; sacuvaj(); korak = 2; crtaj(); });
   }
-  korpaRadi(); katalog(); uvod(); kuca(); podloga(); vreme(); gradovi(); zakazi();
+  $$('.po-b [data-id]').forEach(function (e) { var m = MIR[e.dataset.id]; e.innerHTML = '<small data-ne-prevodi>' + m.b + '</small><b data-ne-prevodi>' + m.n + '</b>'; });
+  strana(); zaglavlje(); korpaRadi(); katalog(); uvod(); sine(); bine(); volite(); kuca(); podloga(); gradovi(); zakazi(); poklon(); dubina(); otkrij();
 })();
 
 /* --- Naslovi: ako se reč prelomi na pola (duge reči u prevodima), slova se smanje dok ne stane cela */
