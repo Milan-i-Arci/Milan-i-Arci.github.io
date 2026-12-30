@@ -11,7 +11,7 @@
   function pusti(v) { if (!v.src || STEDI) return; var q = v.play(); if (q) q.catch(function () { }); }
   function scena(i) { pet.forEach(function (v, j) { v.parentNode.classList.toggle('tu', i === j); if (i === j) { if (vidi) pusti(v); } else { v.pause(); if (v.src && v.currentTime) v.currentTime = 0; } }); }
   function izvori() {
-    var moj = ++krug; pet.forEach(function (v, i) { v.classList.remove('spremna'); v.onloadeddata = function () { v.classList.add('spremna'); }; if (!STEDI && (i === 0)) { v.src = ime(S[0]); v.load(); } }); if (STEDI) return;
+    var moj = ++krug; pet.forEach(function (v, i) { v.onloadeddata = function () { v.classList.add('spremna'); if (i === na && vidi && !x) pusti(v); }; if (i === 0 && v.getAttribute('src') === ime(S[0])) { if (v.readyState > 1) v.onloadeddata(); return; } v.classList.remove('spremna'); if (!STEDI && i === 0) { v.src = ime(S[0]); v.load(); } }); if (STEDI) return;
     var red = ['ab', 'b', 'ba', 'bc', 'c', 'cb'];
     (function dalje() { var k = red.shift(); if (!k || moj !== krug) return; fetch(ime(k), { priority: 'low' }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { if (moj !== krug) return; var a = URL.createObjectURL(b);
       if (k.length === 1) { var v = pet[S.indexOf(k)]; v.src = a; v.preload = 'auto'; v.load(); if (na === S.indexOf(k) && !x) pusti(v); }
