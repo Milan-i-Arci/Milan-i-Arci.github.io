@@ -13,8 +13,6 @@ Sve sa Pexelsa (Pexels licenca: besplatno, bez obaveznog navođenja autora). Fot
 - macka-pregled.jpg: https://www.pexels.com/photo/6816836/
 - zavoj.jpg: https://www.pexels.com/photo/6816862/
 - oko.jpg: https://www.pexels.com/photo/6816861/
-- pregled.mp4: https://www.pexels.com/video/6235187/ (skraćeno)
+- pregled.mp4: https://www.pexels.com/video/6235187/ (jedan kadar: `pregled-poster.webp`)
 
-Video: napravljen iz originala u 4K, verzije 1920 (`pregled.mp4`) i 2560 px (`pregled-v.mp4`).
-`three.js`: Three.js, MIT licenca, ista verzija kao u `nfc/`.
 Obaveza vakcine protiv besnila za pse i mačke starije od tri meseca: Pravilnik o programu mera zdravstvene zaštite životinja, Službeni glasnik RS 23/23.

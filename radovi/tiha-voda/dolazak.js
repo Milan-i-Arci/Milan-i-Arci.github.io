@@ -1,0 +1,22 @@
+/* Zakazivanje dolaska: usluga, dan u kalendaru i sat. Radnja je izmišljena, pa se zahtev ne šalje. */
+(function () {
+  var $ = function (s, k) { return (k || document).querySelector(s); }, $$ = function (s, k) { return [].slice.call((k || document).querySelectorAll(s)); }, F = $('[data-dolazak]'), izb = { u: '', d: null, s: '' }, sad = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Belgrade' })), dns = new Date(sad.getFullYear(), sad.getMonth(), sad.getDate()), mes = new Date(dns.getFullYear(), dns.getMonth(), 1), kr = new Date(dns.getFullYear(), dns.getMonth(), dns.getDate() + 60);
+  var MES = ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Jun', 'Jul', 'Avgust', 'Septembar', 'Oktobar', 'Novembar', 'Decembar'];
+  function el(t, c, k) { var e = document.createElement(t); if (c) e.className = c; if (k != null) e.textContent = k; return e; }
+  function moze(d) { return d > dns && d <= kr && d.getDay() !== 0; }
+  /* svaki dan ima poneki zauzet sat, uvek isti za isti datum */
+  function sati(d) { var o = d.getDay() === 6 ? [10, 12] : [10, 12, 14, 16, 18], x = d.getDate() * 7 + d.getMonth() * 3; return o.map(function (h, i) { return { h: h, z: o.length > 2 && (x + i * 5) % 7 < 2 }; }); }
+  function kal() {
+    $('[data-mesec]').textContent = MES[mes.getMonth()]; $('[data-god]').textContent = ' ' + mes.getFullYear(); var m = $('[data-mreza]'), p = (mes.getDay() + 6) % 7, n = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate(); m.textContent = '';
+    for (var i = 0; i < p; i++) m.append(el('span')); for (i = 1; i <= n; i++) (function (i) { var d = new Date(mes.getFullYear(), mes.getMonth(), i), b = el('button', d - dns === 0 ? 'danas' : '', i); b.type = 'button'; b.disabled = !moze(d); b.setAttribute('aria-pressed', !!izb.d && d - izb.d === 0); b.setAttribute('data-ne-prevodi', ''); b.addEventListener('click', function () { izb.d = d; izb.s = ''; kal(); sat(); rez(); }); m.append(b); })(i);
+    $('[data-pre]').disabled = mes <= dns; $('[data-posle]').disabled = new Date(mes.getFullYear(), mes.getMonth() + 1, 1) > kr;
+  }
+  function sat() { var m = $('[data-sati]'); m.textContent = ''; $('[data-prvo]').hidden = !!izb.d; if (!izb.d) return; sati(izb.d).forEach(function (x) { var b = el('button', '', x.h + ':00'); b.type = 'button'; b.disabled = x.z; b.setAttribute('data-ne-prevodi', ''); b.setAttribute('aria-pressed', izb.s === x.h + ':00'); b.addEventListener('click', function () { izb.s = x.h + ':00'; sat(); rez(); }); m.append(b); }); }
+  function rez() { $('[data-ru]').textContent = izb.u || 'Izaberite uslugu'; $('[data-rd]').textContent = izb.d ? izb.d.getDate() + '.' + (izb.d.getMonth() + 1) + '.' : '–'; $('[data-rs]').textContent = izb.s || '–'; $('[data-rc]').textContent = izb.c || '–'; F.classList.toggle('sve', !!(izb.u && izb.d && izb.s)); ['u', 'd', 's'].forEach(function (k) { if (izb[k]) { var g = $('#g-' + k); g.hidden = true; } }); }
+  $$('input[name=usluga]').forEach(function (r) { r.addEventListener('change', function () { izb.u = r.value; izb.c = r.dataset.cena; rez(); }); if (location.hash.slice(1) === r.id) { r.checked = true; izb.u = r.value; izb.c = r.dataset.cena; } });
+  $('[data-pre]').addEventListener('click', function () { mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1); kal(); }); $('[data-posle]').addEventListener('click', function () { mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1); kal(); });
+  if (dns.getMonth() !== new Date(dns.getTime() + 864e5 * 2).getMonth()) mes = new Date(dns.getFullYear(), dns.getMonth() + 1, 1);
+  var po = $$('.polje input', F); function ok(e) { var v = e.value.trim(), d = !!v && (e.type !== 'tel' || v.replace(/\D/g, '').length >= 6); $('#g-' + e.name).hidden = d; e.setAttribute('aria-invalid', !d); return d; } po.forEach(function (e) { e.addEventListener('input', function () { if (e.getAttribute('aria-invalid') === 'true') ok(e); }); });
+  F.addEventListener('submit', function (e) { e.preventDefault(); var g = null; ['u', 'd', 's'].forEach(function (k) { var x = $('#g-' + k); x.hidden = !!izb[k]; if (!izb[k] && !g) g = x; }); var l = po.filter(function (x) { return !ok(x); }); if (g) return g.closest('fieldset').scrollIntoView({ block: 'center', behavior: 'smooth' }); if (l.length) return l[0].focus(); var q = $('[data-gotovo]'); q.hidden = false; q.focus(); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  kal(); sat(); rez();
+})();
