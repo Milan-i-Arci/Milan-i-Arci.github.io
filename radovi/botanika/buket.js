@@ -27,6 +27,8 @@
     })(redL.shift());
   }
   function list(v, b, n, gotovo, preko) { var k = v + '/' + b + '/' + n, l = listovi[k]; if (!l) { l = listovi[k] = { k: k, u: 'img/cv/' + v + '/' + n + '.webp', l: lut(b), ceka: [] }; if (preko) redL.unshift(l); else redL.push(l); daljeL(); } if (!l.ok && !l.los && gotovo && l.ceka.indexOf(gotovo) < 0) l.ceka.push(gotovo); return l; }
+  /* jedan ugao se iseče iz lista samo prvi put: crtanje malog platna je višestruko brže nego isečak velike slike */
+  function slicica(l, kd, z) { var f = l.f || (l.f = []), c = f[kd]; if (!c) { c = f[kd] = document.createElement('canvas'); c.width = c.height = Math.floor(z); c.getContext('2d').drawImage(l.b, (kd % 6) * z, (kd / 6 | 0) * z, z, z, 0, 0, c.width, c.height); } return c; }
   function kadar(grana, al, psi) { var K = grana ? 18 : 10, N = grana ? NAGG : NAG, r = Math.max(0, Math.min(N.length - 1, Math.round(al / RAD / K))), n = N[r], i = ((Math.round(psi / (2 * PI) * n) % n) + n) % n, u = 0; for (var j = 0; j < r; j++) u += N[j]; return [u + i, r]; }
   /* Hartija: iseče se samo ispunjeni deo i raspakuje jednom, u pozadini, najviše tri odjednom, da okretanje ne čeka */
   var ISEC = { b18: [110, 80, 580, 686], f18: [118, 148, 572, 618], b68: [110, 44, 580, 597] }, harte = {}, red = [], uTok = 0;
@@ -135,7 +137,7 @@
         /* senka koju cvet baca na ono iza sebe */
         if (!V.g) { X.globalCompositeOperation = 'source-atop'; X.globalAlpha = .44 * f; var ss = c * 1.12; X.drawImage(SENKA, x - ss / 2, y - ss * .44, ss, ss); X.globalCompositeOperation = 'source-over'; }
         X.globalAlpha = Math.min(1, (f - .3) * 2.2); if (s.ode) X.globalAlpha = Math.max(0, 1 - (t - s.ode) / 320);
-        X.translate(x, y); X.rotate(ro); X.drawImage(l.b, (kd % 6) * zf, (kd / 6 | 0) * zf, zf, zf, -c / 2, -c / 2, c, c); X.setTransform(g, 0, 0, g, 0, 0);
+        X.translate(x, y); X.rotate(ro); X.drawImage(slicica(l, kd, zf), -c / 2, -c / 2, c, c); X.setTransform(g, 0, 0, g, 0, 0);
         if (s.l) { X.globalCompositeOperation = 'source-atop'; X.globalAlpha = .5; X.drawImage(SENKA, x - c * .5, y - c * .5, c, c); X.globalCompositeOperation = 'source-over'; }
         X.globalAlpha = 1;
       });
