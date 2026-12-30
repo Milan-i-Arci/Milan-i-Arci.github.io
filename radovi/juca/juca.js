@@ -40,38 +40,56 @@
   }
 
   /* --- Početni ekran: osoba stigne mutna, zlatno sočivo doplovi do njenih naočara, zastane, pa naraste dok sve ne postane oštro.
-     Zamućenje je gotova sličica, a oštra slika se samo otkriva krugom, pa ide glatko i bez grafičke kartice. */
+     Zamućenje je gotova sličica, a oštra slika se docrtava na platnu, samo tamo gde se nešto menja, pa ide glatko i bez grafičke kartice. */
   function izlog() {
     var o = $('[data-izlog]'); if (!o) return;
     var L = $$('.lice', o), B = $$('[data-biraj]'), prsten = $('.prsten', o), na = 0, krug = 0, sat = 0, vidi = true, izabrano = false, ide = false;
+    /* dva platna: malo ide uz sočivo, celo služi samo dok sočivo raste */
+    var platna = [0, 1].map(function () { var c = document.createElement('canvas'); c.hidden = true; o.insertBefore(c, prsten); return c; });
+    function sprema(c, m, T, D) {
+      var t = innerWidth <= 820, sw = t ? 900 : 2400, sv = t ? 1500 : 1240; c.width = Math.round(T.w * D); c.height = Math.round(T.v * D);
+      var k = Math.max(c.width / sw, c.height / sv), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+      if (m.naturalWidth) g.drawImage(m, (c.width - sw * k) * (t ? .5 : 1), (c.height - sv * k) * (t ? 1 : .12), sw * k, sv * k); return c;
+    }
     /* gde su naočare na slici: računar (2400×1240), telefon (900×1500) */
     var MESTA = [[[1660, 480], [450, 850]], [[1552, 653], [281, 1138]], [[1558, 447], [279, 853]]];
     function tacka(i) {
       var t = innerWidth <= 820, w = o.clientWidth, v = o.clientHeight, sw = t ? 900 : 2400, sv = t ? 1500 : 1240, k = Math.max(w / sw, v / sv), p = MESTA[i][t ? 1 : 0];
       return { x: p[0] * k + (w - sw * k) * (t ? .5 : 1), y: p[1] * k + (v - sv * k) * (t ? 1 : .12), w: w, v: v };
     }
-    function gotovo(i) { L.forEach(function (l, n) { l.hidden = n !== i; l.style.zIndex = ''; l.style.opacity = ''; }); var a = $('.ostro', L[i]); a.style.clipPath = ''; prsten.style.opacity = 0; ide = false; dalje(); }
+    function gotovo(i) { L.forEach(function (l, n) { l.hidden = n !== i; l.style.zIndex = ''; l.style.opacity = ''; l.classList.remove('mutna'); }); platna.forEach(function (c) { c.hidden = true; }); prsten.style.opacity = 0; ide = false; dalje(); }
     function dalje() { clearTimeout(sat); if (!mirno && !izabrano) sat = setTimeout(function () { if (vidi && !document.hidden) pokazi((na + 1) % L.length); else dalje(); }, 5200); }
     function pokazi(i, prvi) {
-      var moj = ++krug, l = L[i], a = $('.ostro', l), img = $('img', a); clearTimeout(sat);
+      var moj = ++krug, l = L[i], img = $('.ostro img', l), mut = $('.mutno img', l); clearTimeout(sat);
       na = i; B.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); });
       $$('img', l).forEach(function (m) { m.loading = 'eager'; });
       if (mirno) return gotovo(i);
-      ide = true; a.style.clipPath = 'circle(0px at 0 0)'; prsten.style.opacity = 0;
-      L.forEach(function (x, n) { x.style.zIndex = n === i ? 1 : 0; }); l.style.opacity = prvi ? 1 : 0; l.hidden = false;
-      var slika = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
-      slika.then(function () {
+      ide = true; prsten.style.opacity = 0; platna.forEach(function (c) { c.hidden = true; });
+      L.forEach(function (x, n) { x.style.zIndex = n === i ? 1 : 0; }); l.classList.add('mutna'); l.style.opacity = prvi ? 1 : 0; l.hidden = false;
+      function cela(m) { return m.decode ? m.decode().catch(function () {}) : Promise.resolve(); }
+      Promise.all([cela(img), cela(mut)]).then(function () {
         if (moj !== krug) return;
-        var od = 0, T = tacka(i), r0 = Math.min(T.w, T.v * 1.3) * (T.w < 820 ? .29 : .2), R = Math.hypot(Math.max(T.x, T.w - T.x), Math.max(T.y, T.v - T.y)) + 20, poc = prvi ? 250 : 450;
-        prsten.style.zIndex = 2;
+        var od = 0, T = tacka(i), D = Math.min(2, window.devicePixelRatio || 1), r0 = Math.min(T.w, T.v * 1.3) * (T.w < 820 ? .29 : .2), R = Math.hypot(Math.max(T.x, T.w - T.x), Math.max(T.y, T.v - T.y)) + 20, poc = prvi ? 250 : 450;
+        var O = sprema(document.createElement('canvas'), img, T, D), pola = Math.ceil((r0 + 14) * D), malo = platna[0], celo = platna[1], m = malo.getContext('2d'), c = null, bilo = 0;
+        sprema(celo, mut, T, D); malo.width = malo.height = pola * 2; malo.style.width = malo.style.height = pola * 2 / D + 'px';
         (function kadar(s) {
           if (moj !== krug) return; if (!od) od = s; var ms = s - od;
           if (!prvi) l.style.opacity = Math.min(1, ms / 450);
           var u = Math.max(0, Math.min(1, (ms - poc) / 1150)), e = 1 - Math.pow(1 - u, 4), g = Math.max(0, Math.min(1, (ms - poc - 1500) / 1000)), z = g < .5 ? 4 * g * g * g : 1 - Math.pow(-2 * g + 2, 3) / 2;
-          var x = -r0 * 1.2 + (T.x + r0 * 1.2) * e, y = T.v * .82 + (T.y - T.v * .82) * e, r = r0 + (R - r0) * z;
+          var x = Math.round((-r0 * 1.2 + (T.x + r0 * 1.2) * e) * D), y = Math.round((T.v * .82 + (T.y - T.v * .82) * e) * D), r = r0 + (R - r0) * z;
           if (g >= 1) return gotovo(i);
-          a.style.clipPath = 'circle(' + r.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
-          prsten.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (r / 96).toFixed(3) + ')'; prsten.style.opacity = Math.max(0, 1 - z * 2.2);
+          if (!g) {
+            /* sočivo putuje: menja se samo mali kvadrat oko njega */
+            if (u > 0 && (u < 1 || malo.hidden)) {
+              m.clearRect(0, 0, pola * 2, pola * 2); m.save(); m.beginPath(); m.arc(pola, pola, r0 * D, 0, 7); m.clip(); m.drawImage(O, pola - x, pola - y); m.restore();
+              malo.style.transform = 'translate(' + (x - pola) / D + 'px,' + (y - pola) / D + 'px)'; malo.hidden = false;
+            }
+          } else {
+            /* sočivo raste: docrtava se samo novi prsten slike, ne cela slika */
+            if (!c) { c = celo.getContext('2d'); celo.hidden = false; malo.hidden = true; }
+            c.save(); c.beginPath(); c.arc(x, y, r * D, 0, 7); if (bilo > 3) { c.moveTo(x + bilo - 3, y); c.arc(x, y, bilo - 3, 0, 7, true); } c.clip('evenodd'); c.drawImage(O, 0, 0); c.restore(); bilo = r * D;
+          }
+          if (u > 0) { prsten.style.transform = 'translate(' + x / D + 'px,' + y / D + 'px) scale(' + (r / 96).toFixed(3) + ')'; prsten.style.opacity = Math.max(0, 1 - z * 2.2); }
           requestAnimationFrame(kadar);
         })(performance.now());
       });
