@@ -390,3 +390,4 @@ html[lang=de] .dan-p small{font-size:12px;letter-spacing:-.02em}
 @media(max-width:400px){.burger{width:44px;height:44px}}
 @media(max-width:350px){.traka{gap:4px;padding:6px}.traka .dugme{padding:0 8px;font-size:15px}.vrh{gap:5px}.vrh .radi{gap:6px;font-size:15px;margin-right:0}}
 @media(max-width:350px){html:is([lang=de],[lang=ru]) .traka{grid-template-columns:auto auto auto}html:is([lang=de],[lang=ru]) .traka .dugme{font-size:13px;padding:0 7px}.nazad{font-size:15px;padding:0 6px!important;gap:5px!important}}
+@media(max-width:480px){.karta .red{display:block}.karta .red .cena{display:block;margin-top:1px;color:var(--mesing-tamni)}}
