@@ -92,6 +92,8 @@ html.zatvoreno :is(.dugmad,.traka) .vib:hover{background:#ebc684}
 .meni :focus-visible{outline-color:var(--somot)}
 .meni-red{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,64px) 7vw;margin-top:clamp(32px,4vw,56px);align-items:start}
 .meni h3{font-size:32px;color:var(--mesing-tamni);margin-bottom:10px}
+.meni .jos{margin-top:clamp(40px,5vw,64px)}
+.jela .oznake{color:#2d5a43;font-weight:500;margin-top:4px}
 .jela li{padding:15px 0;border-top:1px solid #c9bb98}
 .jela .red{display:flex;align-items:baseline;gap:16px;justify-content:space-between;font-weight:600;font-size:18px;line-height:1.35}
 .jela .cena{font-variant-numeric:tabular-nums;white-space:nowrap}

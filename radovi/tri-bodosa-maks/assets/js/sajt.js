@@ -54,7 +54,7 @@
   pokusaj(function () {
     $$('[data-dan]').forEach(function (e) { var v = (D.radnoVreme || {})[e.dataset.dan], r = raspon(v); $('dd', e).textContent = r ? odDo(r) : TB.zatv; });
     var t = sada().datum, sl = (D.praznici || []).filter(function (x) { return x && x.datum >= t && x.datum <= pomeri(t, 21); }).sort(function (a, b) { return a.datum < b.datum ? -1 : 1; });
-    if (sl.length) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); var d = +x.datum.slice(8), m = +x.datum.slice(5, 7); return ('en ru ro'.indexOf(J) >= 0 ? d + '\u00a0' + TB.mes[m - 1] : J === 'hu' ? TB.mes[m - 1] + '\u00a0' + d + '.' : d + '.\u00a0' + m + '.') + ' ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
+    if (sl.length && $('[data-izuzetak]')) { var e = $('[data-izuzetak]'); e.hidden = false; e.textContent = sl.map(function (x) { var r = raspon(x.radi); var d = +x.datum.slice(8), m = +x.datum.slice(5, 7); return ('en ru ro'.indexOf(J) >= 0 ? d + '\u00a0' + TB.mes[m - 1] : J === 'hu' ? TB.mes[m - 1] + '\u00a0' + d + '.' : d + '.\u00a0' + m + '.') + ' ' + (x.naziv ? (x[J] || x.naziv) + ', ' : '') + (r ? odDo(r) : TB.nr); }).join('; ') + '.'; }
   });
   /* Jela dobijaju redni broj po redosledu u meniju, isti u strani i u korpi. */
   function novac(x, srpski) { return TBM.novac(x, srpski ? 'sr' : J); }
@@ -183,7 +183,7 @@
 
   /* --- Zahtev za sto: samo dani i termini u kojima se stvarno radi */
   pokusaj(function () {
-    var f = $('[data-rez]'), e = f.elements, R = D.rezervacije || {}, max = R.najviseGostiju || 40, unapred = Math.min(60, R.danaUnapred || 21), kraj = R.krajPre || 1.5, dE = $('[data-dani]'), vE = $('[data-vremena]'), ode = 2, dat = '', vr = '';
+    var f = $('[data-rez]'); if (!f) return; var e = f.elements, R = D.rezervacije || {}, max = R.najviseGostiju || 40, unapred = Math.min(60, R.danaUnapred || 21), kraj = R.krajPre || 1.5, dE = $('[data-dani]'), vE = $('[data-vremena]'), ode = 2, dat = '', vr = '';
     try { var iz = new URLSearchParams(location.search), mz = iz.get('mesto'); if (mz) $$('[name=mesto]', f).forEach(function (r) { r.checked = r.value === mz; }); if (iz.get('povod')) $$('[name=povod]', f).forEach(function (r) { r.checked = r.value === iz.get('povod'); }); if (+iz.get('osoba') > 0) ode = Math.min(max, Math.round(iz.get('osoba'))); if (/^\d{1,2}$/.test(iz.get('sto') || '')) e.napomena.value = 'Sto ' + iz.get('sto'); } catch (x) {}
     function slobodni(d) { var s = sati(d), t = sada(), l = []; if (s) for (var x = s[0]; x <= s[1] - kraj; x += .5) if (d !== t.datum || x > t.sat + .5) l.push(x); return l; }
     function radio(n, v, ck, dis) { var l = document.createElement('label'), i = document.createElement('input'); i.type = 'radio'; i.name = n; i.value = v; i.checked = ck; i.disabled = dis; l.append(i); return l; }

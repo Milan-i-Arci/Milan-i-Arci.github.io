@@ -69,7 +69,7 @@
   (function () {
     var k = $('[data-plan]'); if (!k) return; var Z = TN.zone, pn = $('[data-p-panel]', k), ok = $('[data-p-slika]', pn), izb = null;
     function pokazi() {
-      var z = izb.dataset.zona, n = +izb.dataset.mesta, br = izb.dataset.sto, o = Z[z]; $('h3', pn).textContent = p(o[0] + (br ? ', ' + TN.sto.toLowerCase() + ' ' + br : '')); $('[data-p-opis]', pn).textContent = p(o[1]); var m = $('[data-p-mesta]', pn); m.hidden = !n; m.textContent = p(TN.do[n] || '');
+      var z = izb.dataset.zona, n = +izb.dataset.mesta, br = izb.dataset.sto, o = Z[z]; $('h3', pn).textContent = p(o[0] + (br ? ', ' + (J === 'de' ? TN.sto : TN.sto.toLowerCase()) + ' ' + br : '')); $('[data-p-opis]', pn).textContent = p(o[1]); var m = $('[data-p-mesta]', pn); m.hidden = !n; m.textContent = p(TN.do[n] || '');
       $('a', pn).href = TN.kontakt + '?mesto=' + encodeURIComponent(o[2]) + (br ? '&sto=' + br : '') + '&osoba=' + (n > 2 ? n : 2) + '#rezervacija';
       var st = $('img', ok); if (st && st.dataset.z === z) return; var im = new Image(); im.alt = ''; im.dataset.z = z; im.src = 'assets/img/mesto-' + z + '.webp'; im.decode().catch(function () {}).then(function () { if (izb.dataset.zona !== z) return; ok.append(im); if (mirno) return ok.replaceChildren(im); im.animate([{ clipPath: 'circle(0% at 50% 60%)' }, { clipPath: 'circle(120% at 50% 60%)' }], { duration: 760, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = function () { $$('img', ok).forEach(function (x) { if (x !== im && im.parentNode) x.remove(); }); }; });
     }
@@ -89,13 +89,13 @@
   (function () {
     var k = $('[data-galerija]'); if (!k) return; var sve = $$('button[data-v]', k), vidljive = sve, W0 = 0, d = $('[data-g-d]'), na = 0;
     function slozi() {
-      var W = k.clientWidth, G = W < 700 ? 8 : 14, cilj = W < 700 ? 190 : W < 1200 ? 280 : 340, r = vidljive.map(function (b) { return +b.dataset.r; }), N = r.length; if (!N) return; W0 = W;
+      var W = k.getBoundingClientRect().width, G = W < 700 ? 8 : 14, cilj = W < 700 ? 190 : W < 1200 ? 280 : 340, r = vidljive.map(function (b) { return +b.dataset.r; }), N = r.length; if (!N) return; W0 = W;
       /* najbolji prelom u redove: svaki red puni širinu, a visine su što bliže željenoj */
       var B = [0], od = [0], i, j; for (i = 1; i <= N; i++) { B[i] = Infinity; for (j = i - 1; j >= 0 && i - j < 9; j--) { var z = r.slice(j, i).reduce(function (a, b) { return a + b; }, 0), h = (W - G * (i - j - 1)) / z, c = B[j] + Math.pow((h - cilj) / cilj, 2) + (h > cilj * 1.9 ? 4 : 0); if (c < B[i]) { B[i] = c; od[i] = j; } } }
       for (i = N; i > 0; i = od[i]) { j = od[i]; var zz = r.slice(j, i).reduce(function (a, b) { return a + b; }, 0), hh = (W - G * (i - j - 1)) / zz; for (var q = j; q < i; q++) { vidljive[q].style.width = Math.floor(hh * r[q] * 100) / 100 - .02 + 'px'; vidljive[q].style.height = hh + 'px'; } }
       k.style.gap = G + 'px';
     }
-    slozi(); new ResizeObserver(function () { if (k.clientWidth !== W0) slozi(); }).observe(k);
+    slozi(); new ResizeObserver(function () { if (k.getBoundingClientRect().width !== W0) slozi(); }).observe(k);
     $$('[data-vrsta]').forEach(function (b) { b.addEventListener('click', function () { $$('[data-vrsta]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); vidljive = sve.filter(function (x) { x.hidden = !!b.dataset.vrsta && x.dataset.v !== b.dataset.vrsta; return !x.hidden; }); slozi(); if (!mirno) vidljive.forEach(function (x, n) { x.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: Math.min(n, 9) * 28, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' }); }); }); });
     if (!d || !d.showModal) return; var ok = $('[data-g-slika]', d);
     function prikazi(n, smer) {
