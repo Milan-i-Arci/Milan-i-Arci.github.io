@@ -50,7 +50,7 @@
   /* --- Montaža: korak na sredini ekrana pusti svoj snimak. Snimak uvek ide do kraja, unazad kad se skroluje naviše. */
   (function () {
     var e = $('[data-mf]'); if (!e) return;
-    var sl = $$('.mf-o>img', e), li = $$('li', e), m = $$('.mf-m i', e), kut = $('.mf-v', e), mali = innerWidth < 821 ? '-m' : '', sad = 0, cilj = 0, ide = false, ucit = false, F = {};
+    var sl = $$('.mf-o>img', e), li = $$('li', e), nas = $$('li h3', e), m = $$('.mf-m i', e), kut = $('.mf-v', e), mali = innerWidth < 821 ? '-m' : '', sad = 0, cilj = 0, ide = false, ucit = false, F = {};
     function mirna(n) { sl.forEach(function (i, j) { i.classList.toggle('on', j === n); }); }
     function spremi() { if (ucit || mirno) return; ucit = true; ['1f', '2f', '3f', '3n', '2n', '1n'].forEach(function (k) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.src = 'img/film/m' + k + mali + '.mp4'; kut.appendChild(v); F[k] = v; }); }
     function oznaci() { li.forEach(function (i, j) { i.classList.toggle('on', j === cilj); }); m.forEach(function (i, j) { i.classList.toggle('on', j <= cilj); }); }
@@ -64,7 +64,7 @@
       function kreni() { var pokazi = function () { v.classList.add('on'); }; if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(pokazi); else pokazi(); var q = v.play(); if (q) q.catch(gotovo); }
       if (v.currentTime > .01) { v.onseeked = function () { v.onseeked = null; kreni(); }; v.currentTime = 0; } else kreni();
     }
-    function gledaj() { var c = innerHeight * (innerWidth < 821 ? .8 : .62), n = 0; li.forEach(function (l, j) { if (l.getBoundingClientRect().top < c) n = j; }); if (n !== cilj) { cilj = n; oznaci(); dalje(); } }
+    function gledaj() { var c = innerHeight * .9, n = 0; nas.forEach(function (l, j) { if (l.getBoundingClientRect().top < c) n = j; }); if (n !== cilj) { cilj = n; oznaci(); dalje(); } }
     addEventListener('scroll', gledaj, { passive: true }); addEventListener('resize', gledaj); mirna(0); oznaci(); gledaj();
     if (window.IntersectionObserver) new IntersectionObserver(function (z) { if (z[0].isIntersecting) spremi(); }, { rootMargin: '900px' }).observe(e); else spremi();
   })();
