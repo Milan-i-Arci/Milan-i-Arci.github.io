@@ -20,6 +20,7 @@
 <script src="../../js/jezik-rano.js" data-sajt="nebo"></script>
 </head>
 <body class="s-pocetna">
+<script>/* uvodni film ide jednom u poseti; sadržaj čeka film samo kad on stvarno ide */(function(){var v=0;try{v=sessionStorage.getItem("nebo-film")}catch(e){}if(!v&&!/[?&]bez-filma/.test(location.search)&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.body.classList.add("film-ide")})()</script>
 <a class="preskoci" href="#sadrzaj">Pređi na sadržaj</a>
 <p class="napomena-vrh">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</p>
 <header class="vrh">

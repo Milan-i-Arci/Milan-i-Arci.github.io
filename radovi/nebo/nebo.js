@@ -172,14 +172,14 @@
     /* uvod: film kroz sobu. Kamera se podiže ka plafonu, dan prelazi u veče i zvezde se pale. Poslednji kadar je ista slika koja stoji ispod. */
     var f = $('[data-film-uvod]', e);
     function skloni() { if (!f) return; var v = f; f = null; ja.podignuto = true; y = cy = 0; namesti(); document.body.classList.remove('film-ide'); document.body.classList.add('film-gotov'); if (!v.animate) return v.remove(); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease', fill: 'forwards' }).onfinish = function () { v.remove(); }; }
-    if (uvod && f && !mirno && !/[?&]bez-filma/.test(location.search)) {
-      document.body.classList.add('film-ide'); y = cy = .72; namesti();
+    if (uvod && f && !mirno && document.body.classList.contains('film-ide')) {
+      try { sessionStorage.setItem('nebo-film', 1); } catch (x) {} y = cy = .72; namesti();
       f.src = innerWidth < 821 ? f.dataset.mali : f.dataset.velik;
       var cuvar = setTimeout(skloni, 9000), prosla = 0;
       (function prati() { if (!f) return; if (f.duration) { var q = Math.min(1, f.currentTime / f.duration), z = Math.max(0, Math.min(1, (q - .06) / .72)); z = z * z * (3 - 2 * z); y = cy = .72 * (1 - z); namesti(); if (q > .45) document.body.classList.add('film-naslov'); } requestAnimationFrame(prati); })();
       f.addEventListener('playing', function () { clearTimeout(cuvar); cuvar = setTimeout(skloni, 14000); }, { once: true });
       f.addEventListener('ended', skloni); f.addEventListener('error', skloni); var pp = f.play(); if (pp) pp.catch(skloni);
-    } else if (f) { f.remove(); f = null; ja.podignuto = true; y = cy = 0; namesti(); document.body.classList.add('film-gotov'); } else ja.podignuto = true;
+    } else if (f) { f.remove(); f = null; document.body.classList.remove('film-ide'); ja.podignuto = true; y = cy = 0; namesti(); document.body.classList.add('film-gotov'); } else ja.podignuto = true;
   }
   var scene = $$('[data-scena]').map(function (e) { return new Scena(e); }), S = scene[0], vrtnja = null;
   function dugme(t) { return $('.tipovi [data-tip=' + t + '],.vrsta [data-tip=' + t + ']'); }
