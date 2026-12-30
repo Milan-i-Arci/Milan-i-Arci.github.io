@@ -234,6 +234,9 @@
     var e = $('[data-zvezde]'); if (!e) return;
     var n = $('.zv-n', e), trep = $('[data-z=trep]', e), ug = $('[data-z=ugasi]', e), smer = 0;
     (window.ZVEZDE || []).forEach(function (z, i) { var s = document.createElement('i'); s.style.cssText = 'left:' + z[0] + '%;top:' + z[1] + '%;--d:' + (2.2 + i % 7 * .55) + 's;--c:-' + (i * 1.37 % 6).toFixed(2) + 's'; if (z[2] > 2) s.className = 'v'; n.appendChild(s); });
+    /* zvezdice ne zalaze iza teksta */
+    function iznad() { var g = $('.zv-t', e).getBoundingClientRect().top - n.getBoundingClientRect().top - 12, h = n.offsetHeight; $$('i', n).forEach(function (s) { s.style.display = parseFloat(s.style.top) / 100 * h > g ? 'none' : ''; }); }
+    if (window.ResizeObserver) new ResizeObserver(iznad).observe($('.zv-t', e)); addEventListener('resize', iznad); iznad();
     function padalica() {
       if (mirno || !n.animate) return; var s = document.createElement('b'), k = smer++ % 3, w = n.offsetWidth, x = w * [.30, .58, .42][k], y = n.offsetHeight * [.05, .10, .16][k]; n.appendChild(s);
       s.animate([{ transform: 'translate3d(' + x + 'px,' + y + 'px,0) rotate(24deg) scaleX(.1)', opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .6 }, { transform: 'translate3d(' + (x + w * .30) + 'px,' + (y + w * .1335) + 'px,0) rotate(24deg) scaleX(1)', opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(.3,.1,.5,1)' }).onfinish = function () { s.remove(); };

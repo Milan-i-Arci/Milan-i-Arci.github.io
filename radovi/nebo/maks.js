@@ -4,6 +4,8 @@
   function $(s, k) { return (k || document).querySelector(s); }
   function $$(s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
   function vidljiv(e, f, prag) { if (!window.IntersectionObserver) return f(true); new IntersectionObserver(function (z) { f(z[z.length - 1].isIntersecting); }, { threshold: prag || .3 }).observe(e); }
+  var lako = H.classList.contains('lako'), skrol = 0;
+  addEventListener('scroll', function () { skrol = performance.now(); }, { passive: true });
   function steg(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   /* --- Četiri površine: jedan plafon podeljen u četiri polja. Lampa visi sa njega, a odsjaj je njena slika u ogledalu:
@@ -11,7 +13,9 @@
   (function () {
     var e = $('[data-cetiri]'); if (!e) return;
     var s = $('[data-ce-s]', e), p = $('.ce-p', e), polja = $$('.ce-t', e), dug = $$('[data-ce]', e), sv = $('.ce-l', e), la = $('.lampa', e);
-    var g = [0, 1.55, 3.1, 4.65, 6.2], gc = g.slice(), lx = 3.9, ly = 3.7, cx = lx, cy = ly, W = 0, V = 0, raf = 0, dirnuto = 0, skrol = 0, vid = false, sad = 2, VIS = .62;
+    var g = [0, 1.55, 3.1, 4.65, 6.2], gc = g.slice(), lx = 3.9, ly = 3.7, cx = lx, cy = ly, W = 0, V = 0, raf = 0, dirnuto = 0, vid = false, sad = 2, VIS = .62;
+    /* bez grafičke kartice svaki poseban sloj košta pri listanju: tamo se lampa crta u istu sliku */
+    var T3 = lako ? 'translate(' : 'translate3d(', KR = lako ? 'px) ' : 'px,0) ';
     sv.innerHTML = '<path class="a"/><path class="b"/>';
     function mere() { var b = s.getBoundingClientRect(); if (!b.width) return; W = Math.max(b.width, b.height * 1.12 * 4 / 3); V = W * .75; p.style.width = W + 'px'; p.style.height = V + 'px'; p.style.left = (b.width - W) * (b.width < 821 ? .56 : .5) + 'px'; sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none'); crtaj(); }
     function izaberi(i) { sad = i; var sir = innerWidth < 821 ? [.62, .127] : [.49, .17], x = 0; gc = [0]; for (var j = 0; j < 4; j++) { x += SO.x * (j === i ? sir[0] : sir[1]); gc.push(x); } gc[4] = SO.x; dug.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); }); kreni(); }
@@ -20,10 +24,10 @@
       for (i = 0; i < 4; i++) { polja[i].style.clipPath = 'polygon(' + [tacka(g[i], SO.y, SO.z), tacka(g[i + 1], SO.y, SO.z), tacka(g[i + 1], BL, SO.z), tacka(g[i], BL, SO.z)].map(pr).join(',') + ')'; if (i) { var a = tacka(g[i], SO.y, SO.z), b = tacka(g[i], BL, SO.z); d += 'M' + a[0] * 100 + ' ' + a[1] * 100 + 'L' + b[0] * 100 + ' ' + b[1] * 100; } }
       $$('path', sv).forEach(function (q) { q.setAttribute('d', d); });
       var kr = tacka(cx, cy, SO.z), dl = tacka(cx, cy, z), og = tacka(cx, cy, SO.z + VIS), v = .30 * .458 / Math.max(.4, cy - .12) * W, kab = (dl[1] - kr[1]) * V;
-      la.style.transform = 'translate3d(' + dl[0] * W + 'px,' + dl[1] * V + 'px,0) scale(' + (v / 150).toFixed(4) + ')'; $('i', la).style.height = kab / (v / 150) + 'px';
+      la.style.transform = T3 + dl[0] * W + 'px,' + dl[1] * V + KR + 'scale(' + (v / 150).toFixed(4) + ')'; $('i', la).style.height = kab / (v / 150) + 'px';
       polja.forEach(function (q, j) {
         var o = q.lastElementChild, t = q.dataset.t, m = t === 'matte' ? kr : og, r = t === 'matte' ? 5.4 : t === 'satin' ? 3 : 1;
-        o.style.transform = 'translate3d(' + m[0] * W + 'px,' + m[1] * V + 'px,0) scale(' + (v / 150 * r).toFixed(4) + ',' + (v / 150 * r * (t === 'matte' ? .42 : 1)).toFixed(4) + ')';
+        o.style.transform = T3 + m[0] * W + 'px,' + m[1] * V + KR + 'scale(' + (v / 150 * r).toFixed(4) + ',' + (v / 150 * r * (t === 'matte' ? .42 : 1)).toFixed(4) + ')';
       });
     }
     function korak(t) {
@@ -43,7 +47,7 @@
       for (var i = 0; i < 4; i++) if (lx >= g[i] && lx < g[i + 1] && i !== sad) { izaberi(i); break; } kreni();
     }
     s.addEventListener('pointermove', function (v) { if (v.pointerType === 'mouse' || v.buttons) gde(v); });
-    s.addEventListener('pointerdown', gde); addEventListener('scroll', function () { skrol = performance.now(); }, { passive: true });
+    s.addEventListener('pointerdown', gde);
     dug.forEach(function (b, i) { b.addEventListener('click', function () { izaberi(i); dirnuto = performance.now() + 1500; lx = (gc[i] + gc[i + 1]) / 2; ly = 3.6; kreni(); }); });
     izaberi(2); g = gc.slice(); if (window.ResizeObserver) new ResizeObserver(mere).observe(s); mere();
     vidljiv(s, function (v) { vid = v; e.classList.toggle('zivo', v); kreni(); }, .08);
@@ -52,7 +56,7 @@
   /* --- Montaža: korak na sredini ekrana pusti svoj snimak. Snimak uvek ide do kraja, unazad kad se skroluje naviše. */
   (function () {
     var e = $('[data-mf]'); if (!e) return;
-    var sl = $$('.mf-o>img', e), li = $$('li', e), nas = $$('li h3', e), m = $$('.mf-m i', e), kut = $('.mf-v', e), mali = innerWidth < 821 ? '-m' : H.classList.contains('lako') ? '-l' : '', sad = 0, cilj = 0, ide = false, ucit = false, F = {};
+    var sl = $$('.mf-o>img', e), li = $$('li', e), nas = $$('li h3', e), m = $$('.mf-m i', e), kut = $('.mf-v', e), mali = innerWidth < 821 ? '-m' : lako ? '-l' : '', sad = 0, cilj = 0, ide = false, ucit = false, F = {};
     function mirna(n) { sl.forEach(function (i, j) { i.classList.toggle('on', j === n); }); }
     function spremi() { if (ucit || mirno) return; ucit = true; ['1f', '2f', '3f', '3n', '2n', '1n'].forEach(function (k) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.src = 'img/film/m' + k + mali + '.mp4'; kut.appendChild(v); F[k] = v; }); }
     function oznaci() { li.forEach(function (i, j) { i.classList.toggle('on', j === cilj); }); m.forEach(function (i, j) { i.classList.toggle('on', j <= cilj); }); }
@@ -79,7 +83,7 @@
     sv.innerHTML = '<g class="zar"><polyline points="261 551 511 612 1068 559"/><polyline points="261 551 511 612 1068 559"/></g>' + li.map(function (l) { var a = A[l.dataset.sloj]; if (!a) return ''; var d = a[2] > 650 ? 1256 : 44; l.style.setProperty('--y', a[3] / 10.4 + '%'); l.classList.add(d > 650 ? 'd' : 'l'); return '<path data-s="' + l.dataset.sloj + '" pathLength="1" d="M' + a[0] + ' ' + a[1] + 'L' + a[2] + ' ' + a[3] + 'H' + d + '"/><circle data-s="' + l.dataset.sloj + '" cx="' + a[0] + '" cy="' + a[1] + '" r="6"/>'; }).join('');
     function crtaj() { var i = sl[Math.round(k)]; if (i && i.gotova) { x.clearRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0); } }
     function ucitaj() { if (poc) return; poc = true; var mali = innerWidth < 821; if (mali) { c.width = 780; c.height = 624; } for (var i = 0; i < K; i++) (function (i) { var s = new Image(); s.onload = function () { (s.decode ? s.decode() : Promise.resolve()).catch(function () {}).then(function () { s.gotova = true; stig++; if (i === (mirno ? K - 1 : 0)) { k = i; crtaj(); } if (stig === K) kreni(); }); }; s.src = 'img/presek/' + (mali ? 'm' : 'v') + ('0' + i).slice(-2) + '.webp'; sl[i] = s; })(i); }
-    function kreni() { if (stig < K || raf) return; if (mirno) { k = cilj; crtaj(); e.classList.toggle('otvoren', cilj > 0); return; } if (k === cilj) return; e.classList.toggle('otvoren', false); t0 = 0; var od = k, doo = cilj; raf = requestAnimationFrame(function f(t) { t0 = t0 || t; var q = Math.min(1, (t - t0) / 1900); k = od + (doo - od) * q; crtaj(); if (q < 1) raf = requestAnimationFrame(f); else { raf = 0; e.classList.toggle('otvoren', k > 0); if (cilj !== k) kreni(); } }); }
+    function kreni() { if (stig < K || raf) return; if (mirno) { k = cilj; crtaj(); e.classList.toggle('otvoren', cilj > 0); return; } if (k === cilj) return; e.classList.toggle('otvoren', false); t0 = 0; var od = k, doo = cilj; raf = requestAnimationFrame(function f(t) { t0 = t0 || t; var q = Math.min(1, (t - t0) / 1900); k = od + (doo - od) * q; crtaj(); if (q < 1) raf = requestAnimationFrame(f); else { raf = 0; e.classList.toggle('otvoren', k > 0); if (cilj !== k) kreni(); else if (k === K - 1 && innerWidth > 820) { sl[k].className = 'pk-kraj'; sl[k].alt = ''; c.after(sl[k]); requestAnimationFrame(function () { c.style.visibility = 'hidden'; }); } } }); }
     if (window.IntersectionObserver) new IntersectionObserver(function (z) { if (z[0].isIntersecting) ucitaj(); }, { rootMargin: '800px' }).observe(e); else ucitaj();
     vidljiv($('.pk-s', e), function (v) { if (v) { cilj = K - 1; kreni(); } }, innerWidth < 821 ? .2 : .45);
     li.forEach(function (l) { ['pointerenter', 'pointerleave'].forEach(function (n, i) { l.addEventListener(n, function () { e.classList.toggle('biran', !i); $$('[data-s=' + l.dataset.sloj + ']', sv).forEach(function (q) { q.classList.toggle('on', !i); }); }); }); });
@@ -93,6 +97,8 @@
     function dalje() { clearTimeout(sat); if (!vid || mirno) return; sat = setTimeout(function () { stavi((n + 1) % li.length); dalje(); }, KOR); }
     li.forEach(function (l, i) { $('button', l).addEventListener('click', function () { stavi(i); dalje(); }); });
     stavi(0); vidljiv(e, function (x) { vid = x; e.classList.toggle('zivo', x && !mirno); if (x) { if (!mirno) { if (!v.src) v.src = innerWidth < 760 ? v.dataset.mob : innerWidth * (devicePixelRatio || 1) > 2100 ? v.dataset.v : v.dataset.video; var q = v.play(); if (q) q.catch(function () {}); } } else v.pause(); dalje(); }, .25);
+    /* na slabijem računaru snimak zastane dok se lista i odmah nastavi */
+    if (lako && !mirno) { var ps = 0; addEventListener('scroll', function () { if (!vid) return; v.pause(); clearTimeout(ps); ps = setTimeout(function () { if (vid) { var q = v.play(); if (q) q.catch(function () {}); } }, 180); }, { passive: true }); }
   })();
 
   /* --- Vrste: soba stoji, a plafon se menja sa svakom vrstom kroz koju se prolazi */
