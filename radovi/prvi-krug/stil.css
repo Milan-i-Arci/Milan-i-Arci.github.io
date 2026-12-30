@@ -62,3 +62,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;pa
  .traka{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1.300fr 1fr 1fr;background:var(--a);padding-bottom:env(safe-area-inset-bottom)}
  .traka .dugme{border-radius:0;min-height:62px;padding:0 6px;gap:8px}.traka .prvo{background:var(--n);color:var(--a)}
 }
+/* razmak redova: da se kvačice i repovi slova ne dodiruju sa susednim redom, na svim jezicima */
+html:not([lang^="sr"]) body h1{line-height:1.09}
