@@ -82,13 +82,20 @@
   /* svetla: mračna slika plus po jedan sloj svetla za svakog gosta */
   var sv = $('[data-svetla]');
   if (sv) {
-    var P = [[0,427],[0,409],[0,361],[0,324],[31,290],[296,276],[310,272],[352,269],[374,263],[398,259],[398,264],[398,276],[398,320],[414,348],[430,377],[453,405],[469,441],[498,475],[557,495],[604,495],[671,494],[716,491],[0,427],[0,510],[0,486],[0,464],[0,406],[284,419],[694,498]], pl = $('canvas', sv), c = pl.getContext('2d'), kl = $('input', sv), izlaz = $('[data-sv-n]', sv), sl = [], mrak = new Image(), jac = P.map(function () { return 0; }), cilj = 0, radi = false, zadnje = 0, spremno = false;
-    var red2 = P.map(function (p, i) { return i; }).sort(function (a, b) { return (a * 11 + 9) % 29 - (b * 11 + 9) % 29; });
+    var P = [[0,427],[0,409],[0,361],[0,324],[31,290],[296,276],[310,272],[352,269],[374,263],[398,259],[398,264],[398,276],[398,320],[414,348],[430,377],[453,405],[469,441],[498,475],[557,495],[604,495],[671,494],[716,491],[0,427],[0,510],[0,486],[0,464],[0,406],[284,419],[694,498]], pl = $('canvas', sv), c = pl.getContext('2d', { alpha: false }), kl = $('input', sv), izlaz = $('[data-sv-n]', sv), sl = [], mrak = new Image(), jac = P.map(function () { return 0; }), cilj = 0, radi = false, zadnje = 0, spremno = false;
+    var podloga = document.createElement('canvas'), kes = ''; podloga.width = pl.width; podloga.height = pl.height; var pc = podloga.getContext('2d', { alpha: false });
+    var red2 = [26,9,13,3,27,16,0,25,18,6,11,22,1,20,24,8,14,4,28,2,12,17,23,10,19,5,15,7,21];
     var crtaj = function (t) {
       var dt = Math.min(60, t - zadnje || 16); zadnje = t; var jos = false;
-      red2.forEach(function (i, r) { var h = r < cilj ? 1 : 0; if (jac[i] !== h) { jac[i] = MIRNO ? h : h ? Math.min(1, jac[i] + dt / 420) : Math.max(0, jac[i] - dt / 260); if (jac[i] !== h) jos = true; } });
-      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.drawImage(mrak, 0, 0); c.globalCompositeOperation = 'lighter';
-      P.forEach(function (p, i) { if (jac[i] > 0 && sl[i]) { c.globalAlpha = jac[i] * jac[i] * (3 - 2 * jac[i]); c.drawImage(sl[i], p[0], p[1]); } });
+      var uToku = 0; red2.forEach(function (i, r) { var h = r < cilj ? 1 : 0; if (jac[i] !== h) { if (!MIRNO && ++uToku > 5) { jos = true; return; } jac[i] = MIRNO ? h : h ? Math.min(1, jac[i] + dt / 300) : Math.max(0, jac[i] - dt / 200); if (jac[i] !== h) jos = true; } });
+      /* svetla koja su već upaljena stoje u jednoj slici, pa se u svakoj sličici crtaju samo ona koja se menjaju */
+      var puna = P.map(function (p, i) { return jac[i] === 1 && sl[i] ? 1 : 0; });
+      if (puna.join('') !== kes) {
+        kes = puna.join(''); pc.globalCompositeOperation = 'source-over'; pc.drawImage(mrak, 0, 0); pc.globalCompositeOperation = 'lighter';
+        P.forEach(function (p, i) { if (puna[i]) pc.drawImage(sl[i], p[0], p[1]); });
+      }
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.drawImage(podloga, 0, 0); c.globalCompositeOperation = 'lighter';
+      P.forEach(function (p, i) { if (jac[i] > 0 && jac[i] < 1 && sl[i]) { c.globalAlpha = jac[i] * jac[i] * (3 - 2 * jac[i]); c.drawImage(sl[i], p[0], p[1]); } });
       radi = jos; if (jos) requestAnimationFrame(crtaj);
     };
     var brojSv = function (n) {
