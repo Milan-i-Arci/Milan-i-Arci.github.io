@@ -14,6 +14,8 @@ Sve su sa Pexelsa (Pexels License), boje su prilagođene sajtu.
 | film/s2 (neon Don’t quit) | https://www.pexels.com/photo/27924229/ |
 | img/red | https://www.pexels.com/photo/29224211/ |
 | img/pod | https://www.pexels.com/photo/17211446/ |
+| img/forma-jutro, -dan, -vece, -noc (ista slika kao img/pod, četiri svetla) | https://www.pexels.com/photo/17211446/ |
+| img/forma-bucice | https://www.pexels.com/photo/4162451/ |
 | img/put, put-m | https://www.pexels.com/photo/4164450/ |
 | sala/pult-* | https://www.pexels.com/photo/39492293/ |
 | sala/kardio-* | https://www.pexels.com/photo/40371861/ |
@@ -29,7 +31,7 @@ Teretana je odobrila upotrebu (preneo Milan, 26.12.2026.).
 
 | Fajl | Izvor |
 |---|---|
-| img/laura, img/sasa, img/sasa-pehar | https://magicfitgym.rs |
+| img/laura, img/sasa, img/tr-*, img/sasa-pehar | https://magicfitgym.rs |
 | img/dan, noc, sala/ulaz-*, sala/terasa-* | Google mape, „Teretana Sombor MFG“ |
 | img/sumrak | ista fotografija kao img/dan, boje sumraka su naše |
 | para u prelazu i u sauna.mp4 | https://www.pexels.com/video/9694807/ (Pexels License) |

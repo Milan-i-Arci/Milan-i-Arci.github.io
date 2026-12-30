@@ -10,7 +10,7 @@
     dugme.addEventListener('click', function () { stanje(dugme.getAttribute('aria-expanded') !== 'true'); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') { stanje(false); dugme.focus(); } });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) stanje(false); });
-    matchMedia('(min-width:1001px)').addEventListener('change', function () { stanje(false); });
+    matchMedia('(min-width:1381px)').addEventListener('change', function () { stanje(false); });
   }
 
   /* slike se otkriju kad uđu u ekran; prelaz ide po vremenu, pa se uvek završi.
@@ -21,14 +21,14 @@
   }
 
   /* galerija */
-  var slike = $$('[data-galerija] a'), okvir = $('.uvecano');
+  var slike = $$('[data-galerija] a'), sve = slike, okvir = $('.uvecano');
   if (slike.length && okvir) {
     var gde = 0, velika = $('img', okvir), opis = $('p', okvir);
     var prikazi = function (i) {
       gde = (i + slike.length) % slike.length; var m = $('img', slike[gde]);
-      velika.src = slike[gde].href; velika.alt = m.alt; opis.textContent = m.alt;
+      velika.src = slike[gde].href; velika.alt = m.alt; opis.textContent = m.alt; velika.classList.remove('nova'); void velika.offsetWidth; velika.classList.add('nova');
     };
-    slike.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); prikazi(i); okvir.showModal(); }); });
+    sve.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); slike = sve.filter(function (x) { return !x.hidden; }); prikazi(slike.indexOf(a)); okvir.showModal(); }); });
     $('[data-nazad]', okvir).addEventListener('click', function () { prikazi(gde - 1); });
     $('[data-napred]', okvir).addEventListener('click', function () { prikazi(gde + 1); });
     $('[data-zatvori]', okvir).addEventListener('click', function () { okvir.close(); });
@@ -51,11 +51,11 @@
       var g = document.getElementById('g-' + e.name); if (g) g.hidden = ok; e.setAttribute('aria-invalid', !ok); if (g) ok ? e.removeAttribute('aria-describedby') : e.setAttribute('aria-describedby', g.id);
       return ok;
     }
-    var polja = $$('input,select,textarea', f);
+    var polja = $$('[data-p]', f);
     polja.forEach(function (e) { e.addEventListener('input', function () { if (e.getAttribute('aria-invalid') === 'true') proveri(e); }); });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var lose = polja.filter(function (e) { return !proveri(e); }); if (lose.length) { lose[0].focus(); return; }
+      var lose = polja.filter(function (e) { return !proveri(e); }); if (lose.length) { var pr = lose[0], ka = pr.closest('.kal'); if (ka) { ka.scrollIntoView({ block: 'center' }); (ka.querySelector('.kal-m button:not(:disabled)') || ka).focus({ preventScroll: true }); } else pr.focus(); return; }
       var redovi = [f.dataset.upit];
       polja.forEach(function (e) {
         var v = e.tagName === 'SELECT' ? (e.selectedOptions[0].dataset.sr || '') : e.type === 'date' && e.value ? e.value.split('-').reverse().map(Number).join('.') + '.' : e.value.trim();

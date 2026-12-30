@@ -10,7 +10,7 @@
     dugme.addEventListener('click', function () { stanje(dugme.getAttribute('aria-expanded') !== 'true'); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') { stanje(false); dugme.focus(); } });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) stanje(false); });
-    matchMedia('(min-width:1001px)').addEventListener('change', function () { stanje(false); });
+    matchMedia('(min-width:1181px)').addEventListener('change', function () { stanje(false); });
   }
 
   /* slike se otkriju kad uđu u ekran; prelaz ide po vremenu, pa se uvek završi.
@@ -25,7 +25,7 @@
   if (slike.length && okvir) {
     var gde = 0, velika = $('img', okvir), opis = $('p', okvir);
     var prikazi = function (i) {
-      gde = (i + slike.length) % slike.length; var m = $('img', slike[gde]);
+      var korak = i < gde ? -1 : 1; gde = (i + slike.length) % slike.length; for (var n = 0; n < slike.length && slike[gde].classList.contains('van'); n++) gde = (gde + korak + slike.length) % slike.length; var m = $('img', slike[gde]);
       velika.src = slike[gde].href; velika.alt = m.alt; opis.textContent = m.alt;
     };
     slike.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); prikazi(i); okvir.showModal(); }); });
