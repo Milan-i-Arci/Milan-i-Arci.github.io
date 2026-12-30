@@ -62,7 +62,7 @@
   function uvod() {
     var k = $('[data-uvod]'); if (!k) return;
     var S = 6.6, T = 2.2, P = $$('.prica', k), B = $$('[data-ide]', k), v = $('video', k), pl = $('.platno', k), sad = 0, vidi = true, n = P.length;
-    var vr = innerWidth <= 820 ? 'm' : 'd';
+    var vr = innerWidth <= 820 ? 'm' : innerWidth * (devicePixelRatio || 1) > 2300 ? 'v' : 'd';
     function pokazi(i) { if (i === sad) return; sad = i; P.forEach(function (e, j) { e.classList.toggle('vidi', j === i); }); B.forEach(function (e, j) { e.setAttribute('aria-pressed', j === i); }); }
     function sat() {
       if (vidi && !v.paused) { var t = v.currentTime + T * .52, i = Math.floor(t / S) % n; if (!pl.classList.contains('skok-u')) { pokazi(i); B[i].style.setProperty('--p', (t % S) / S); } }
