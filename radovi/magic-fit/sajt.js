@@ -50,15 +50,32 @@
       var lose = polja.filter(function (e) { return !proveri(e); }); if (lose.length) { lose[0].focus(); return; }
       var redovi = [f.dataset.upit];
       polja.forEach(function (e) {
+        if (e.type === 'radio') { if (e.checked) redovi.push(e.dataset.p + ': ' + e.dataset.sr); return; }
         var v = e.tagName === 'SELECT' ? (e.selectedOptions[0].dataset.sr || '') : e.type === 'date' && e.value ? e.value.split('-').reverse().map(Number).join('.') + '.' : e.value.trim();
         if (v) redovi.push(e.dataset.p + ': ' + v);
       });
       var t = redovi.join('\n'), nacin = ev.submitter ? ev.submitter.value : 'viber', broj = f.dataset.tel, q = encodeURIComponent(t);
-      var sp = $('[data-spremno]', f); $('pre', sp).textContent = t; sp.hidden = false; sp.focus();
+      var sp = $('[data-spremno]', f); $('pre', sp).textContent = t; sp.hidden = false; sp.focus(); f.classList.add('gotova');
       location.href = nacin === 'sms' ? 'sms:' + broj + (/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?') + 'body=' + q
         : nacin === 'mejl' ? 'mailto:' + f.dataset.mejl + '?subject=' + encodeURIComponent(f.dataset.upit) + '&body=' + q
         : 'viber://chat?number=' + encodeURIComponent(broj) + '&draft=' + q;
     });
+    /* propusnica: ono što se bira i piše odmah stoji na njoj, a svetlo u sali prati izabrano doba dana */
+    var deo = f.parentNode, im = $('[data-pr=ime]', f), pr = $('[data-pr-prazno]', f), kartica = $('.prop', f), nosac = $('[data-nosac]', f);
+    function ispis(e) {
+      f.classList.remove('gotova');
+      if (e.type === 'radio') {
+        var d = $('[data-pr=' + e.name + ']', f); if (e.checked && d) { d.textContent = e.dataset.sr; d.classList.remove('nov'); void d.offsetWidth; d.classList.add('nov'); }
+        var s = e.checked && $('.u-fon [data-svetlo="' + e.value + '"]', deo); if (s) $$('.u-fon picture', deo).forEach(function (x) { x.classList.toggle('da', x === s); });
+      } else if (e.name === 'ime') { var t = e.value.trim(); im.textContent = t; im.hidden = !t; pr.hidden = !!t; velicina(); }
+    }
+    function velicina() { var p = im.parentNode, x = im.hidden ? pr : im; p.style.fontSize = ''; var o = p.clientWidth / x.scrollWidth; if (o < 1) p.style.fontSize = Math.max(20, parseFloat(getComputedStyle(p).fontSize) * o * .97) + 'px'; }
+    polja.forEach(function (e) { e.addEventListener(e.type === 'radio' ? 'change' : 'input', function () { ispis(e); }); if (e.type !== 'radio' ? e.value : e.checked && !e.defaultChecked) ispis(e); });
+    document.fonts.ready.then(velicina); addEventListener('resize', velicina); new MutationObserver(function () { setTimeout(velicina, 80); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      nosac.classList.add('ceka'); new IntersectionObserver(function (l, o) { if (l[0].isIntersecting) { o.disconnect(); nosac.classList.replace('ceka', 'stigla'); } }, { threshold: .35 }).observe(nosac);
+      if (matchMedia('(hover:hover)').matches) deo.addEventListener('pointermove', function (e) { var r = nosac.getBoundingClientRect(); kartica.style.setProperty('--ry', Math.max(-9, Math.min(9, (e.clientX - r.left - r.width / 2) / 60)).toFixed(2) + 'deg'); kartica.style.setProperty('--rx', Math.max(-7, Math.min(7, (r.top + r.height / 2 - e.clientY) / 70)).toFixed(2) + 'deg'); }, { passive: true });
+    }
     var k = $('[data-kopiraj]', f);
     k.addEventListener('click', function () {
       var pre = $('[data-spremno] pre', f), gotovo = function () { k.classList.add('jeste'); setTimeout(function () { k.classList.remove('jeste'); }, 1800); };
